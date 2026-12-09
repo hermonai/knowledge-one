@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/collaboration"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/hermonai/knowledge-one/internal/agent/collaboration"
+	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
 )
 
 // publishStatus only exposes the explicit public projection. A snapshot may

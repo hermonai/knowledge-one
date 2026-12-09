@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // ErrPlacementConflict is returned when the session's pin changed between the

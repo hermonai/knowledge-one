@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // sessionConfigReader reads the session sandbox pin. *SessionSandboxPinner

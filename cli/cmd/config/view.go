@@ -8,13 +8,13 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/config"
-	"github.com/Tencent/WeKnora/cli/internal/format"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	"github.com/Tencent/WeKnora/cli/internal/projectlink"
-	"github.com/Tencent/WeKnora/cli/internal/secrets"
-	"github.com/Tencent/WeKnora/cli/internal/xdg"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/config"
+	"github.com/hermonai/knowledge-one/cli/internal/format"
+	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	"github.com/hermonai/knowledge-one/cli/internal/projectlink"
+	"github.com/hermonai/knowledge-one/cli/internal/secrets"
+	"github.com/hermonai/knowledge-one/cli/internal/xdg"
 )
 
 // viewFields enumerates the fields surfaced for `--format json` discovery on

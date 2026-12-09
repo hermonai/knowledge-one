@@ -14,14 +14,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models"
-	"github.com/Tencent/WeKnora/internal/models/api"
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/hermonai/knowledge-one/internal/application/repository"
+	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/models"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
+	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
 )
 
 // ErrInvalidCatalog marks overlays rejected by validation or compilation.

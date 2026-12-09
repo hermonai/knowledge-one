@@ -3,10 +3,10 @@ package router
 import (
 	"net/http"
 
-	"github.com/Tencent/WeKnora/internal/handler"
-	"github.com/Tencent/WeKnora/internal/mcpserver"
-	"github.com/Tencent/WeKnora/internal/middleware"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/hermonai/knowledge-one/internal/handler"
+	"github.com/hermonai/knowledge-one/internal/mcpserver"
+	"github.com/hermonai/knowledge-one/internal/middleware"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
 	"github.com/gin-gonic/gin"
 )
 

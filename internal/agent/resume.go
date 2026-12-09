@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/event"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/models/chat"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // Resume continues a run that was suspended on a prompt, now answered. It

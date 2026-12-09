@@ -15,10 +15,10 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/sandbox/admission"
-	"github.com/Tencent/WeKnora/internal/sandbox/allocation"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
+	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 func TestExecutionOutputDir(t *testing.T) {

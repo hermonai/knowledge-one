@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/event"
+	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermonai/knowledge-one/internal/event"
 	"github.com/stretchr/testify/require"
 )
 

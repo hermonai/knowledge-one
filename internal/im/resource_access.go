@@ -4,10 +4,10 @@ import (
 	"context"
 	"slices"
 
-	"github.com/Tencent/WeKnora/internal/application/access"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/application/access"
+	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 )
 
 // authorizeOutboundResource checks actual file ownership and live KB sharing.

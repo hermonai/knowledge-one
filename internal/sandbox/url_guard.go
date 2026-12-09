@@ -30,8 +30,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/ipclass"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/ipclass"
+	"github.com/hermonai/knowledge-one/internal/utils"
 )
 
 // ErrUnsafeOutboundURL is returned for any endpoint that uses an unsupported

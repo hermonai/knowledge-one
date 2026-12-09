@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/cli/cmd"
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/hermonai/knowledge-one/cli/cmd"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	sdk "github.com/hermonai/knowledge-one/client"
 )
 
 func TestChunkList_HasMoreReportsActualLimitTruncation(t *testing.T) {

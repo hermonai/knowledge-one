@@ -14,13 +14,13 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/application/service/sandboxalloc"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/sandbox/admission"
-	"github.com/Tencent/WeKnora/internal/sandbox/allocation"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/hermonai/knowledge-one/internal/application/repository"
+	"github.com/hermonai/knowledge-one/internal/application/service/sandboxalloc"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
+	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
 )
 
 // userDeleteSessionID is a canonical UUID. Place refuses user mode for any

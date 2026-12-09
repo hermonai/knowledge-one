@@ -8,13 +8,13 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/application/access"
-	filesvc "github.com/Tencent/WeKnora/internal/application/service/file"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/storageurl"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/application/access"
+	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/storageurl"
+	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 

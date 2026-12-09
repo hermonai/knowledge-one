@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/agent/tools"
-	filesvc "github.com/Tencent/WeKnora/internal/application/service/file"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/agent/tools"
+	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
+	"github.com/hermonai/knowledge-one/internal/models/chat"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 	"github.com/xuri/excelize/v2"
 )

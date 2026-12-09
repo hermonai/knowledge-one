@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/utils/ollama"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models/utils/ollama"
+	"github.com/hermonai/knowledge-one/internal/types"
 	ollamaapi "github.com/ollama/ollama/api"
 	"github.com/stretchr/testify/require"
 )

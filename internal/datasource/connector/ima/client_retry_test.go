@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
+	"github.com/hermonai/knowledge-one/internal/datasource"
 )
 
 func TestCallAPI_RetriesRateLimitedForbidden(t *testing.T) {

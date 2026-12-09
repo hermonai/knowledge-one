@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // CredentialVaultRepository persists saved logins. Every method is scoped by

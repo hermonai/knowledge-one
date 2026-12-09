@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/models/embedding"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // Image vectors share one vector search with text, but they do not score

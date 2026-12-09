@@ -7,9 +7,9 @@ import (
 
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/output"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/output"
+	sdk "github.com/hermonai/knowledge-one/client"
 )
 
 // TestToolErrorResult_TypedError_PopulatesStructuredContent verifies the

@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/agent/approval"
-	"github.com/Tencent/WeKnora/internal/agent/operations"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/modelcontext"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/agent/approval"
+	"github.com/hermonai/knowledge-one/internal/agent/operations"
+	"github.com/hermonai/knowledge-one/internal/event"
+	"github.com/hermonai/knowledge-one/internal/modelcontext"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

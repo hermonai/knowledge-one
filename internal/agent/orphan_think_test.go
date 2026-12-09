@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	agenttools "github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/types"
+	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
+	"github.com/hermonai/knowledge-one/internal/event"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

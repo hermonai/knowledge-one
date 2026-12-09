@@ -6,8 +6,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // Opening the terminal panel issues a GET, and a GET must not create billable

@@ -6,8 +6,8 @@ import (
 	"io"
 	"testing"
 
-	filesvc "github.com/Tencent/WeKnora/internal/application/service/file"
-	"github.com/Tencent/WeKnora/internal/types"
+	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 func TestIngestItem_QuotedFilename(t *testing.T) {

@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	filesvc "github.com/Tencent/WeKnora/internal/application/service/file"
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
+	apperrors "github.com/hermonai/knowledge-one/internal/errors"
+	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )

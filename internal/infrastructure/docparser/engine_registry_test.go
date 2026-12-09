@@ -3,9 +3,9 @@ package docparser
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/infrastructure/docparser/anydoc"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser/anydoc"
+	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermonai/knowledge-one/internal/utils"
 )
 
 // Locally advertised parser formats must pass the shared import gate used by

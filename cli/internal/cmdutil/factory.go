@@ -12,12 +12,12 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/config"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	"github.com/Tencent/WeKnora/cli/internal/projectlink"
-	"github.com/Tencent/WeKnora/cli/internal/prompt"
-	"github.com/Tencent/WeKnora/cli/internal/secrets"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/hermonai/knowledge-one/cli/internal/config"
+	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	"github.com/hermonai/knowledge-one/cli/internal/projectlink"
+	"github.com/hermonai/knowledge-one/cli/internal/prompt"
+	"github.com/hermonai/knowledge-one/cli/internal/secrets"
+	sdk "github.com/hermonai/knowledge-one/client"
 )
 
 // Factory is the dependency container injected at command construction. Each

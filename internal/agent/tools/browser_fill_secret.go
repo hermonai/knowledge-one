@@ -9,9 +9,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/sandbox"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // SecretHandles resolves credential handles for the caller that created them.

@@ -6,11 +6,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models"
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/providers"
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/models/providers"
+	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

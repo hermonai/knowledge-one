@@ -14,8 +14,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/datasource"
+	"github.com/hermonai/knowledge-one/internal/logger"
 )
 
 // Client wraps the Feishu Open Platform API for document/wiki operations.

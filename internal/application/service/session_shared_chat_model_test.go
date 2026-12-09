@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/application/access"
-	chatpipeline "github.com/Tencent/WeKnora/internal/application/service/chat_pipeline"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/application/access"
+	chatpipeline "github.com/hermonai/knowledge-one/internal/application/service/chat_pipeline"
+	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermonai/knowledge-one/internal/event"
+	"github.com/hermonai/knowledge-one/internal/models/chat"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

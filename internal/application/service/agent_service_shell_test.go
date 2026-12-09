@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
 	"github.com/stretchr/testify/assert"
 )
 

@@ -31,8 +31,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/datasource"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/mmcdole/gofeed"
 )
 

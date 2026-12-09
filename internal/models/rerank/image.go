@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/imageprep"
-	"github.com/Tencent/WeKnora/internal/tracing/langfuse"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/models/imageprep"
+	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
 	"golang.org/x/sync/errgroup"
 )
 

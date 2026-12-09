@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/browserskill"
+	"github.com/hermonai/knowledge-one/internal/browserskill"
 	"github.com/stretchr/testify/require"
 )
 

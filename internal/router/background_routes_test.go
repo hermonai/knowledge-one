@@ -4,9 +4,9 @@ package router
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/handler"
-	sessionhandler "github.com/Tencent/WeKnora/internal/handler/session"
+	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermonai/knowledge-one/internal/handler"
+	sessionhandler "github.com/hermonai/knowledge-one/internal/handler/session"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )

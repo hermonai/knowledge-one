@@ -9,8 +9,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/errors"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 func createKnowledgeBaseProbe(t *testing.T, body string) *gin.Context {

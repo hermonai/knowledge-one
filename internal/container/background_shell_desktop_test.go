@@ -7,8 +7,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/internal/application/service"
-	"github.com/Tencent/WeKnora/internal/background"
+	"github.com/hermonai/knowledge-one/internal/application/service"
+	"github.com/hermonai/knowledge-one/internal/background"
 )
 
 func TestDesktopWithoutHostManagerStaysRemoteOnly(t *testing.T) {

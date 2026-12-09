@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	docs "github.com/Tencent/WeKnora/docs"
-	"github.com/Tencent/WeKnora/internal/types"
+	docs "github.com/hermonai/knowledge-one/docs"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"gopkg.in/yaml.v3"
 )
 

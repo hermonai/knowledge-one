@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/agent/operations"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/handler"
-	"github.com/Tencent/WeKnora/internal/handler/session"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/agent/operations"
+	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermonai/knowledge-one/internal/handler"
+	"github.com/hermonai/knowledge-one/internal/handler/session"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 )
 

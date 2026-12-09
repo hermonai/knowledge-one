@@ -6,7 +6,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/sandbox/workspace"
+	"github.com/hermonai/knowledge-one/internal/sandbox/workspace"
 )
 
 const (

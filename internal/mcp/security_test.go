@@ -3,7 +3,7 @@ package mcp
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 func TestValidateServiceOutboundURLsRejectsOAuthMetadataSSRF(t *testing.T) {

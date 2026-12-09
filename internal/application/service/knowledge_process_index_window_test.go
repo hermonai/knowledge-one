@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models/embedding"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

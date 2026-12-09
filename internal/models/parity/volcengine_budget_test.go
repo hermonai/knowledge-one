@@ -3,10 +3,10 @@ package parity
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/models/chat"
+	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

@@ -3,7 +3,7 @@ package rerank
 import (
 	"context"
 
-	"github.com/Tencent/WeKnora/internal/tracing/langfuse"
+	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
 )
 
 const (

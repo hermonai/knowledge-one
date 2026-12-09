@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/datasource"
+	"github.com/hermonai/knowledge-one/internal/logger"
 )
 
 // fakeYuque sets up an httptest server emulating Yuque API endpoints.

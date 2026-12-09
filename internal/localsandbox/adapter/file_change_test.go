@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
 )
 
 type approveAll struct{ calls int }

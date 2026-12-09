@@ -7,7 +7,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
+	"github.com/hermonai/knowledge-one/internal/datasource"
 )
 
 func knowledgeFileName(p string) string {

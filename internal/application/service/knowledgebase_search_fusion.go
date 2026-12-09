@@ -6,8 +6,8 @@ import (
 	"math"
 	"slices"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // classifyRetrievalResults separates retrieval results by retriever type

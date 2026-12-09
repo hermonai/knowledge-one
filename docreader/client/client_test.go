@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/docreader/proto"
+	"github.com/hermonai/knowledge-one/docreader/proto"
 	"google.golang.org/grpc/resolver"
 )
 

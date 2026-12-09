@@ -13,7 +13,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/models/api"
 )
 
 // Config is everything the client needs, already resolved by the api.

@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/handler"
-	"github.com/Tencent/WeKnora/internal/mcpserver"
+	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermonai/knowledge-one/internal/handler"
+	"github.com/hermonai/knowledge-one/internal/mcpserver"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )

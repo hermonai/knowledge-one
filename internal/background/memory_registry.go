@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
 )
 
 // Clock abstracts time so tests can move it.

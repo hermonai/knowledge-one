@@ -9,7 +9,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/logger"
 	"github.com/gin-gonic/gin"
 )
 

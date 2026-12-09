@@ -9,11 +9,11 @@ import (
 
 	"github.com/hibiken/asynq"
 
-	"github.com/Tencent/WeKnora/internal/application/service/retriever"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/types"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/application/service/retriever"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/models/embedding"
+	"github.com/hermonai/knowledge-one/internal/types"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 )
 
 // reembedWindow bounds how many chunks are re-read, deleted and re-indexed

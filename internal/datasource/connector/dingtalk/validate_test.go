@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
+	"github.com/hermonai/knowledge-one/internal/datasource"
 )
 
 func TestValidateCredentialsDoesNotProbeDocumentContent(t *testing.T) {

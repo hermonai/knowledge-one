@@ -3,9 +3,9 @@ package approval
 import (
 	"context"
 
-	"github.com/Tencent/WeKnora/internal/agent/policy"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/agent/policy"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // RiskChecker reads and records the risk policy of MCP tools. A Checker that

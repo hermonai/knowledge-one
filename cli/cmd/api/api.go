@@ -23,9 +23,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	sdk "github.com/hermonai/knowledge-one/client"
 )
 
 // apiFields is intentionally a marker - api wraps arbitrary HTTP responses

@@ -8,7 +8,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
 )
 
 // TestEveryLeafCommandHasAgentHelp enforces the agent-first contract: every

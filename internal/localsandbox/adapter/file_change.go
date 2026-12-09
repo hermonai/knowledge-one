@@ -5,8 +5,8 @@ import (
 	"crypto/sha256"
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/localsandbox"
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/localsandbox"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
 )
 
 var _ sandbox.SessionFileChangeAuthorizer = (*Adapter)(nil)

@@ -51,8 +51,8 @@ package providers
 import (
 	_ "embed"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 //go:embed assets/minimax.svg

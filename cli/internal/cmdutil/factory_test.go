@@ -14,11 +14,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Tencent/WeKnora/cli/internal/config"
-	"github.com/Tencent/WeKnora/cli/internal/projectlink"
-	"github.com/Tencent/WeKnora/cli/internal/prompt"
-	"github.com/Tencent/WeKnora/cli/internal/secrets"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/hermonai/knowledge-one/cli/internal/config"
+	"github.com/hermonai/knowledge-one/cli/internal/projectlink"
+	"github.com/hermonai/knowledge-one/cli/internal/prompt"
+	"github.com/hermonai/knowledge-one/cli/internal/secrets"
+	sdk "github.com/hermonai/knowledge-one/client"
 )
 
 // TestFactory_Lazy ensures none of the closures execute work at construction

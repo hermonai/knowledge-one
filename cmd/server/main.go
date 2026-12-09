@@ -7,7 +7,7 @@
 // @termsOfService  http://swagger.io/terms/
 //
 // @contact.name   WeKnora Github
-// @contact.url    https://github.com/Tencent/WeKnora
+// @contact.url    https://github.com/hermonai/knowledge-one
 //
 // @BasePath  /api/v1
 //
@@ -32,14 +32,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/Tencent/WeKnora/internal/application/service"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/container"
-	"github.com/Tencent/WeKnora/internal/envfile"
-	"github.com/Tencent/WeKnora/internal/handler"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/runtime"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/hermonai/knowledge-one/internal/application/service"
+	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermonai/knowledge-one/internal/container"
+	"github.com/hermonai/knowledge-one/internal/envfile"
+	"github.com/hermonai/knowledge-one/internal/handler"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/runtime"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
 )
 
 func main() {

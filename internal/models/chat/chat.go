@@ -10,15 +10,15 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/api/anthropicmessages"
-	"github.com/Tencent/WeKnora/internal/models/api/googlegenai"
-	"github.com/Tencent/WeKnora/internal/models/api/openaicompletions"
-	"github.com/Tencent/WeKnora/internal/models/api/openairesponses"
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
-	"github.com/Tencent/WeKnora/internal/models/utils/ollama"
-	"github.com/Tencent/WeKnora/internal/types"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/models/api/anthropicmessages"
+	"github.com/hermonai/knowledge-one/internal/models/api/googlegenai"
+	"github.com/hermonai/knowledge-one/internal/models/api/openaicompletions"
+	"github.com/hermonai/knowledge-one/internal/models/api/openairesponses"
+	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
+	"github.com/hermonai/knowledge-one/internal/models/utils/ollama"
+	"github.com/hermonai/knowledge-one/internal/types"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 )
 
 // Message and the other aliases below re-export the request model defined

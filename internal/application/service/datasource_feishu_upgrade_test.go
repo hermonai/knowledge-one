@@ -7,12 +7,12 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/datasource/connector/feishu/core"
-	"github.com/Tencent/WeKnora/internal/datasource/connector/feishu/drive"
-	"github.com/Tencent/WeKnora/internal/datasource/connector/feishu/wiki"
-	"github.com/Tencent/WeKnora/internal/types"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/datasource"
+	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/drive"
+	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/wiki"
+	"github.com/hermonai/knowledge-one/internal/types"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 )
 
 func TestStreamingFetch_FeishuUpgradeKeepsDeletionBaseline(t *testing.T) {

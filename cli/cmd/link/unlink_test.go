@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	"github.com/Tencent/WeKnora/cli/internal/projectlink"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	"github.com/hermonai/knowledge-one/cli/internal/projectlink"
 )
 
 // mkLinkFile seeds .weknora/project.yaml in dir so the unlink path has

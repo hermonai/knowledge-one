@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sort"
 
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/types"
+	apperrors "github.com/hermonai/knowledge-one/internal/errors"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 func sortedFAQIDs[V any](values map[int64]V) []int64 {

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/Tencent/WeKnora/cli/internal/secrets"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/hermonai/knowledge-one/cli/internal/secrets"
+	sdk "github.com/hermonai/knowledge-one/client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

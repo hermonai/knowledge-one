@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	werrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
+	werrors "github.com/hermonai/knowledge-one/internal/errors"
+	"github.com/hermonai/knowledge-one/internal/logger"
 )
 
 // faqCreateGuardTTL bounds how long one CreateFAQEntry may hold the

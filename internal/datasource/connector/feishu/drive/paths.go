@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
-	"github.com/Tencent/WeKnora/internal/datasource/connector/feishu/core"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/datasource"
+	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // This file implements the P1 directory mapping for the Drive connector:

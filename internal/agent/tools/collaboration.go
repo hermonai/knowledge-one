@@ -8,8 +8,8 @@ import (
 	"io"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/collaboration"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/agent/collaboration"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // CollaborationToolNames lists the six runtime collaboration tools.

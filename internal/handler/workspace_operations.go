@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/Tencent/WeKnora/internal/handler/dto"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/handler/dto"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 )
 

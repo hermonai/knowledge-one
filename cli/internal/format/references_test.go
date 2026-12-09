@@ -3,7 +3,7 @@ package format
 import (
 	"testing"
 
-	sdk "github.com/Tencent/WeKnora/client"
+	sdk "github.com/hermonai/knowledge-one/client"
 )
 
 func TestIndexReferences_ProjectsLookupFieldsWithoutMutation(t *testing.T) {

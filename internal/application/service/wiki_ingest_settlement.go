@@ -7,8 +7,8 @@ import (
 	"sort"
 	"sync"
 
-	apprepo "github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/types"
+	apprepo "github.com/hermonai/knowledge-one/internal/application/repository"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // wikiDocumentSettlement 只管理本批次的文档结算；页面与回执仍以数据库为准。

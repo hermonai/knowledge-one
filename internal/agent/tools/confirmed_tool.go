@@ -7,12 +7,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/agent/approval"
-	"github.com/Tencent/WeKnora/internal/agent/hitl"
-	"github.com/Tencent/WeKnora/internal/agent/operations"
-	"github.com/Tencent/WeKnora/internal/agent/policy"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/agent/approval"
+	"github.com/hermonai/knowledge-one/internal/agent/hitl"
+	"github.com/hermonai/knowledge-one/internal/agent/operations"
+	"github.com/hermonai/knowledge-one/internal/agent/policy"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // ConfirmedTool asks the user before running a tool that changes data, the

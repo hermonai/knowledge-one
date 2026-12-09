@@ -10,12 +10,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Tencent/WeKnora/cli/cmd"
-	"github.com/Tencent/WeKnora/cli/cmd/doctor"
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	"github.com/Tencent/WeKnora/cli/internal/secrets"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/hermonai/knowledge-one/cli/cmd"
+	"github.com/hermonai/knowledge-one/cli/cmd/doctor"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	"github.com/hermonai/knowledge-one/cli/internal/secrets"
+	sdk "github.com/hermonai/knowledge-one/client"
 )
 
 // TestMain pins the doctor credential-storage outcome for the whole suite.

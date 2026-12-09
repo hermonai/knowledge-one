@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/datasource"
+	"github.com/hermonai/knowledge-one/internal/datasource"
 )
 
 func TestConnectorResources(t *testing.T) {

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/im"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 	"github.com/stretchr/testify/require"
 )
 

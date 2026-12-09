@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/im"
+	"github.com/hermonai/knowledge-one/internal/im"
 	larkim "github.com/larksuite/oapi-sdk-go/v3/service/im/v1"
 )
 

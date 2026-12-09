@@ -8,7 +8,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
 )
 
 const skillInstallRuntimeInstructions = `

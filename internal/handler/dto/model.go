@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
+	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // VendorRef identifies the vendor a set of model parameters belongs to.

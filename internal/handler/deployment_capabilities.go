@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
 	"github.com/gin-gonic/gin"
 )
 

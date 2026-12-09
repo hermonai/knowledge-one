@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/searchutil"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/searchutil"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // faqMaxSimilarQuestionsDisplay caps similar_question rows in tool output.

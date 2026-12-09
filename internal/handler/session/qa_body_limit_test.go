@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
+	apperrors "github.com/hermonai/knowledge-one/internal/errors"
 )
 
 // parseQARequestWithBody drives the shared QA entry point with one body, so the

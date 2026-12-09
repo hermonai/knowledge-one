@@ -7,8 +7,8 @@ import (
 	"testing"
 	"text/template"
 
-	"github.com/Tencent/WeKnora/internal/agent"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/agent"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // Wiki work is enqueued from background paths (clone/move, reparse, internal

@@ -7,11 +7,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
-	"github.com/Tencent/WeKnora/cli/internal/output"
-	"github.com/Tencent/WeKnora/cli/internal/sse"
-	sdk "github.com/Tencent/WeKnora/client"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	"github.com/hermonai/knowledge-one/cli/internal/output"
+	"github.com/hermonai/knowledge-one/cli/internal/sse"
+	sdk "github.com/hermonai/knowledge-one/client"
 )
 
 // sessionAskFields enumerates the fields surfaced for `--jq` projection

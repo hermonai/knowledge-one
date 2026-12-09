@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/sourceloc"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/sourceloc"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 func TestParentChildTableSourceOffsets(t *testing.T) {

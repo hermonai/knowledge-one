@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermonai/knowledge-one/internal/logger"
 	ws "github.com/gorilla/websocket"
 )
 

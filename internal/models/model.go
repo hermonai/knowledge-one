@@ -4,8 +4,8 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // ModelCost is priced per million tokens, in USD unless Currency says otherwise.

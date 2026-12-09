@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"strings"
 
-	agenttools "github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/models/chat"
+	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
+	"github.com/hermonai/knowledge-one/internal/models/chat"
 )
 
 const (

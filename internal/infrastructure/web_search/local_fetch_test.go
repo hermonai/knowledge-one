@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	webfetch "github.com/Tencent/WeKnora/internal/infrastructure/web_fetch"
-	"github.com/Tencent/WeKnora/internal/types"
+	webfetch "github.com/hermonai/knowledge-one/internal/infrastructure/web_fetch"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 func TestFetchLocalRejectsEmptyURL(t *testing.T) {

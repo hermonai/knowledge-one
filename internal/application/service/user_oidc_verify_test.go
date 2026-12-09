@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/config"
+	"github.com/hermonai/knowledge-one/internal/config"
 	"github.com/golang-jwt/jwt/v5"
 )
 

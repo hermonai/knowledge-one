@@ -5,8 +5,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/sourceloc"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/sourceloc"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // paddleOCRVLPage is one page of a PaddleOCR-VL layout-parsing result.

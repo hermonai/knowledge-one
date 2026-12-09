@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/handler"
-	sessionhandler "github.com/Tencent/WeKnora/internal/handler/session"
-	"github.com/Tencent/WeKnora/internal/middleware"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/handler"
+	sessionhandler "github.com/hermonai/knowledge-one/internal/handler/session"
+	"github.com/hermonai/knowledge-one/internal/middleware"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 )
 

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
 )
 
 // artifactOutputEnvVar is the name of the environment variable that WeKnora

@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/logger"
 )
 
 // WorkspaceKind distinguishes a user-picked project from an auto-allocated session dir.

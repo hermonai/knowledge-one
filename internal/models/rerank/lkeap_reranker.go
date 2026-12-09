@@ -3,9 +3,9 @@ package rerank
 import (
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/api/tencentlkeap"
-	modelruntime "github.com/Tencent/WeKnora/internal/models/runtime"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/models/api/tencentlkeap"
+	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
 )
 
 // Tencent action defaults retained for existing callers.

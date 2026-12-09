@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/datasource/connector/feishu/core"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // statefulFeishu is a fake Feishu server whose per-node export outcome can be

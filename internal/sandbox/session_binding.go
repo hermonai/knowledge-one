@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/Tencent/WeKnora/internal/background"
-	"github.com/Tencent/WeKnora/internal/sandbox/allocation"
-	"github.com/Tencent/WeKnora/internal/sandbox/workspace"
+	"github.com/hermonai/knowledge-one/internal/background"
+	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermonai/knowledge-one/internal/sandbox/workspace"
 )
 
 // SessionSandboxBindingVersion is the schema of a per-session machine binding.

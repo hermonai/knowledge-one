@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/models/api"
 )
 
 var dsmlTestOptions = &api.Options{Tools: []api.Tool{{

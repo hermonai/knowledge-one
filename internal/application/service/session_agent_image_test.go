@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/agent"
+	"github.com/hermonai/knowledge-one/internal/agent"
 )
 
 // The QA path type-asserts the engine. This fails the build if that method moves.

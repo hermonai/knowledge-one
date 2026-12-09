@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/cli/internal/projectlink"
+	"github.com/hermonai/knowledge-one/cli/internal/projectlink"
 )
 
 func TestDiscover_FoundInCwd(t *testing.T) {

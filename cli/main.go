@@ -7,7 +7,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/Tencent/WeKnora/cli/cmd"
+	"github.com/hermonai/knowledge-one/cli/cmd"
 )
 
 func main() {

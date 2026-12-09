@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/browserskill"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/browserskill"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 )
 

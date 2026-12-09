@@ -4,8 +4,8 @@ import (
 	"context"
 	"sort"
 
-	"github.com/Tencent/WeKnora/internal/searchutil"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/searchutil"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // PluginFilterTopK is a plugin that filters search results to keep only the top K items

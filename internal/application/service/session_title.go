@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/chat"
+	"github.com/hermonai/knowledge-one/internal/models/chat"
 )
 
 // maxSessionTitleRunes keeps model output compact enough for the sidebar.

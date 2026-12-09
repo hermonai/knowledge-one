@@ -6,9 +6,9 @@ package handler
 import (
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/handler/dto"
-	"github.com/Tencent/WeKnora/internal/im"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/handler/dto"
+	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // RefreshTokenResponse is the JSON body written by this handler.

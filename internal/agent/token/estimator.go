@@ -26,7 +26,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/Tencent/WeKnora/internal/models/chat"
+	"github.com/hermonai/knowledge-one/internal/models/chat"
 	"github.com/tiktoken-go/tokenizer"
 )
 

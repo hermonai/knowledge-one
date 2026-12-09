@@ -3,7 +3,7 @@ package hostreview
 import (
 	"encoding/json"
 
-	"github.com/Tencent/WeKnora/internal/sandbox"
+	"github.com/hermonai/knowledge-one/internal/sandbox"
 )
 
 // maxActionBytes caps the serialized action. Above it the review would be

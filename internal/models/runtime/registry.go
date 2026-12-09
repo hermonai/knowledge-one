@@ -5,12 +5,12 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Tencent/WeKnora/internal/models"
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/models/catalog"
-	"github.com/Tencent/WeKnora/internal/models/internal/configcopy"
-	"github.com/Tencent/WeKnora/internal/models/providers"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/models/catalog"
+	"github.com/hermonai/knowledge-one/internal/models/internal/configcopy"
+	"github.com/hermonai/knowledge-one/internal/models/providers"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // Provider combines a provider definition with a catalog from the same runtime

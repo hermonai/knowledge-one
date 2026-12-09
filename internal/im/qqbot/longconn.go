@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	"github.com/Tencent/WeKnora/internal/logger"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 	ws "github.com/gorilla/websocket"
 )
 

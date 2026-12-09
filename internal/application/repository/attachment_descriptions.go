@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/Tencent/WeKnora/internal/application/attachment"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/application/attachment"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"gorm.io/gorm"
 )
 

@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
-	sdk "github.com/Tencent/WeKnora/client"
+	sdk "github.com/hermonai/knowledge-one/client"
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
-	"github.com/Tencent/WeKnora/cli/internal/iostreams"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
 )
 
 // WaitOptions captures `doc wait` flag state.

@@ -3,8 +3,8 @@ package compaction
 import (
 	"testing"
 
-	agenttoken "github.com/Tencent/WeKnora/internal/agent/token"
-	"github.com/Tencent/WeKnora/internal/models/chat"
+	agenttoken "github.com/hermonai/knowledge-one/internal/agent/token"
+	"github.com/hermonai/knowledge-one/internal/models/chat"
 	"github.com/stretchr/testify/require"
 )
 

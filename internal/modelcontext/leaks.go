@@ -14,7 +14,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/chat"
+	"github.com/hermonai/knowledge-one/internal/models/chat"
 )
 
 var uuidShapeRE = regexp.MustCompile(

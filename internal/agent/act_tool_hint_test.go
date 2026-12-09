@@ -5,7 +5,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	agenttools "github.com/Tencent/WeKnora/internal/agent/tools"
+	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
 	"github.com/stretchr/testify/require"
 )
 

@@ -11,9 +11,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/common"
-	"github.com/Tencent/WeKnora/internal/logger"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/common"
+	"github.com/hermonai/knowledge-one/internal/logger"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 )
 
 // Stream Load 相关常量。

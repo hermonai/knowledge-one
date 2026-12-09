@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/logger"
 )
 
 // maxHNSWHalfvecDimension is the widest halfvec pgvector can index (README,

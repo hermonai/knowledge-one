@@ -12,9 +12,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/infrastructure/chunker"
-	"github.com/Tencent/WeKnora/internal/infrastructure/docparser"
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/infrastructure/chunker"
+	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
+	"github.com/hermonai/knowledge-one/internal/logger"
 	"github.com/gin-gonic/gin"
 )
 

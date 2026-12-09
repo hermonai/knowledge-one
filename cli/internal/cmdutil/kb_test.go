@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	sdk "github.com/Tencent/WeKnora/client"
+	sdk "github.com/hermonai/knowledge-one/client"
 )
 
 type fakeKBLister struct {

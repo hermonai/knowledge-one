@@ -26,7 +26,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // CheckPrivateEndpointPolicy is also applied to previously saved configs.

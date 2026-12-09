@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/hermonai/knowledge-one/internal/config"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 )
 
 func withOIDCSSRFWhitelist(t *testing.T, raw string) {

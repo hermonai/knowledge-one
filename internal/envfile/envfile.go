@@ -26,6 +26,10 @@ import (
 // Missing default files are normal and ignored. An explicitly requested file,
 // or a present file with invalid syntax, is reported to the caller.
 func Load(lite bool) error {
+	// Applied on every return path, including the early ones: a deployment that
+	// sets only canonical names must work whether or not a dotenv file exists.
+	defer ApplyPrefixAliases()
+
 	if path := strings.TrimSpace(os.Getenv("ENV_FILE")); path != "" {
 		if err := godotenv.Load(path); err != nil {
 			return fmt.Errorf("load ENV_FILE %q: %w", path, err)

@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 func TestEngineAwareNormalizer_KeywordPassthrough(t *testing.T) {

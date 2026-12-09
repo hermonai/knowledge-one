@@ -7,7 +7,7 @@ package kb
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/Tencent/WeKnora/cli/internal/cmdutil"
+	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
 )
 
 // NewCmd builds the `weknora kb` parent command.

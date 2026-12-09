@@ -3,8 +3,8 @@ package runtime
 import (
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // ValidateRow checks that a stored model row resolves against the catalog.

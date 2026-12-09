@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
+	"github.com/hermonai/knowledge-one/internal/models/api"
 	"github.com/stretchr/testify/require"
 )
 

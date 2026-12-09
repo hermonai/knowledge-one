@@ -15,7 +15,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Tencent/WeKnora/internal/im"
+	"github.com/hermonai/knowledge-one/internal/im"
 )
 
 type wecomSend struct {

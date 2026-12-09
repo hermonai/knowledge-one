@@ -3,8 +3,8 @@ package catalog
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/models"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 func catalogFixture() []models.ModelSpec {

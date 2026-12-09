@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/background/backgroundtest"
-	"github.com/Tencent/WeKnora/internal/sandbox/admission"
-	"github.com/Tencent/WeKnora/internal/sandbox/allocation"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/hermonai/knowledge-one/internal/background/backgroundtest"
+	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
+	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermonai/knowledge-one/internal/types/interfaces"
 	"github.com/alicebob/miniredis/v2"
 	"github.com/stretchr/testify/require"
 )

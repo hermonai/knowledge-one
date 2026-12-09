@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/im"
+	"github.com/hermonai/knowledge-one/internal/im"
 	slacklib "github.com/slack-go/slack"
 	"github.com/stretchr/testify/require"
 )

@@ -21,8 +21,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/Tencent/WeKnora/internal/im"
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermonai/knowledge-one/internal/logger"
 )
 
 // textMessageType is the Yunzhijia message type value for plain text messages.

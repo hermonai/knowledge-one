@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/productdocs"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/productdocs"
+	"github.com/hermonai/knowledge-one/internal/types"
 )
 
 // WeKnora documentation tool names.

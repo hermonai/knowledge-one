@@ -3,7 +3,7 @@ package datasource
 import (
 	"testing"
 
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	secutils "github.com/hermonai/knowledge-one/internal/utils"
 )
 
 func TestValidateConnectorBaseURLBlocksLoopback(t *testing.T) {

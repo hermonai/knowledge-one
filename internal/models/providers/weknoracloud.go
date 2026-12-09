@@ -42,9 +42,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/api"
-	modelutils "github.com/Tencent/WeKnora/internal/models/utils"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/hermonai/knowledge-one/internal/models/api"
+	modelutils "github.com/hermonai/knowledge-one/internal/models/utils"
+	"github.com/hermonai/knowledge-one/internal/types"
 	"github.com/google/uuid"
 )
 

@@ -7,7 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	apperrors "github.com/Tencent/WeKnora/internal/errors"
+	apperrors "github.com/hermonai/knowledge-one/internal/errors"
 )
 
 const (

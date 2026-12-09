@@ -7,7 +7,7 @@ import (
 	"net"
 	"strings"
 
-	werrors "github.com/Tencent/WeKnora/internal/errors"
+	werrors "github.com/hermonai/knowledge-one/internal/errors"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

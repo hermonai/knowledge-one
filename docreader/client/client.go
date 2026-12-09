@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Tencent/WeKnora/docreader/proto"
+	"github.com/hermonai/knowledge-one/docreader/proto"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
