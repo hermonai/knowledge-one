@@ -71,15 +71,53 @@ The audit's job is to fail on Category A survivors. Today it fails with 11,080
 occurrences, but that figure conflates categories A–E. The number is honest and
 the exit status is correct; the *classification* is what this manifest adds.
 
-## 4. Proposed execution order
+## 4. Execution order and status
+
+Measured on the tree after the pass recorded below. The estimate of 47 `.vue`
+files was too high: 19 files contain the name, and most of those hits are
+identifiers (`WeKnoraEntityKind`, `WeKnoraDesktopWindow`), the hosted-service
+name, or upstream links.
 
 1. **Category A, locale tree** — done.
-2. **Category A, `.vue` display text** — 47 files; each needs review, since Vue
-   templates mix display strings with identifiers in the same file.
-3. **Category A, `website-docs/`** — prose only, low risk.
-4. **Category B migrations** — storage-key fallback shim first, so a later rename
-   cannot log users out.
-5. **Category A, remaining** — container labels, CLI help, release metadata.
+2. **Category A, `.vue` display text** — done. Rebranded: the login `alt` text,
+   both language-switch log tags, the entity-link error log, the system-info
+   version line and the FAQ seed content. Left alone with a reason: every
+   identifier, `WeKnora Cloud` as an external service, and the `Tencent/WeKnora`
+   links, which cite the upstream source.
+3. **Category A, `website-docs/`** — done. All prose, sample data, homepage
+   metadata and release-film subtitles.
+4. **Category A, `cli/` help** — done. `Short` and `Long` strings only.
+5. **Category B migrations** — not started. Storage-key fallback shim still
+   unbuilt; until it exists, the legacy keys stay untouched.
+6. **Category A, remaining** — container labels and Go user-facing strings
+   (for example `internal/handler/sandbox_check.go`) are still outstanding.
+
+### A defect found in passing
+
+`cli/Makefile` pinned `PKG` to `github.com/Tencent/WeKnora/cli` while the module
+is `github.com/hermonai/knowledge-one/cli`. Every `-X` ldflag therefore targeted
+a package that does not exist, so `make build` stamped no version metadata. This
+is not a branding question; it is why the CLI reported `dev` in the field.
+
+### What the remaining number means
+
+After excluding the hosted-service name, storage keys, environment variables,
+HTTP headers, user agents, upstream URLs and any token that continues into an
+identifier, 3,464 occurrences remain as bare words. They are concentrated in
+`cli/cmd` (command examples that invoke the `weknora` binary), `packages/dsh-weknora`
+(a package whose directory name is the upstream name), and Go identifiers whose
+surrounding prose repeats the name.
+
+Two of those are deliberate and should not be "fixed" by rewriting text:
+
+- **The CLI binary is still named `weknora`.** Renaming it changes what users
+  type and what every document shows, so it is a public-interface decision, not
+  a string edit. Until it is made, command examples must keep that name or they
+  stop working.
+- **`packages/dsh-weknora`** is a directory path. Renaming the directory without
+  renaming every import is a build break.
+
+Neither belongs in a Category A sweep.
 
 ## 5. Validation per step
 
