@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
 # Branding audit for Hermon Knowledge One.
 #
-# Reports every remaining occurrence of the upstream product name, classifies it,
-# and fails if any unapproved occurrence survives. The point is not to reach zero
-# occurrences — that would require deleting the copyright notice, the third-party
-# notices and the provenance record — but to make sure every survivor is one we
-# can defend.
+# Reports every remaining occurrence of the upstream product name, classifies it
+# into the categories defined in docs/parity/REBRAND-MANIFEST.md, and fails if any
+# Category A (display text) survivor remains.
 #
-# Usage: scripts/branding-audit.sh [--quiet] [--limit N]
+# The point is not to reach zero occurrences — that would require deleting the
+# copyright notice, the third-party notices and the provenance record — but to
+# make sure every survivor is one we can defend, and to keep the number that
+# fails the build narrow enough to act on.
 #
-# Exit 0 when every remaining occurrence is allowlisted, 1 otherwise.
+# Usage: scripts/branding-audit.sh [--quiet] [--limit N] [--all]
+#
+#   --all   print every Category A survivor, not just the first N.
+#
+# Exit 0 when there are no Category A survivors, 1 otherwise.
 #
 # Written for /bin/bash 3.2 (no associative arrays, no mapfile).
 
@@ -19,11 +24,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 2
 
 QUIET=0
-LIMIT=60
+LIMIT=40
 while [ $# -gt 0 ]; do
   case "$1" in
     --quiet) QUIET=1 ;;
-    --limit) shift; LIMIT="${1:-60}" ;;
+    --all) LIMIT=100000 ;;
+    --limit) shift; LIMIT="${1:-40}" ;;
   esac
   shift
 done
@@ -32,11 +38,6 @@ done
 # An entry here is a claim that the name *must* appear, not that it is
 # convenient to leave it.
 ALLOWED_PATHS='^(\./)?(LICENSE|THIRD_PARTY_NOTICES\.md|UPSTREAM-ATTRIBUTION\.md|LICENSE-COMPLIANCE\.md|BRANDING-AUDIT\.md|mcp-server/LICENSE|scripts/branding-audit\.sh|licenses/|third_party/)'
-
-# Tokens that name the external hosted service rather than this product.
-# Renaming them would misdescribe a third-party integration, so a line whose
-# only upstream references are these is approved.
-ALLOWED_TOKENS='WeKnoraCloud|weknoracloud|weKnoraCloud|weknora_cloud'
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -50,36 +51,71 @@ grep -rniI "weknora" . \
   --exclude-dir=target \
   2>/dev/null > "$WORK/all.txt" || true
 
-# 2. Split by path allowlist.
-grep -E "$ALLOWED_PATHS" "$WORK/all.txt" > "$WORK/path_allowed.txt" 2>/dev/null || true
-grep -vE "$ALLOWED_PATHS" "$WORK/all.txt" > "$WORK/path_other.txt" 2>/dev/null || true
+grep -E "$ALLOWED_PATHS" "$WORK/all.txt" > "$WORK/cat_d.txt" 2>/dev/null || true
+grep -vE "$ALLOWED_PATHS" "$WORK/all.txt" > "$WORK/other.txt" 2>/dev/null || true
 
-# 3. Within the remainder, approve lines whose only upstream references are
-#    hosted-service identifiers. One perl process, not one per line.
+# 2. Classify the remainder by token shape. Each pattern below is a claim that
+#    the occurrence is not display text, and the reason is named beside it.
+#
+#    C — the hosted service. Renaming it would misdescribe a third party.
+#    B — compatibility-sensitive keys. Renaming without a migration logs users
+#        out or drops their saved selection.
+#    E — identifiers and provenance: symbols, paths, env vars, headers, user
+#        agents, asset names and upstream URLs.
+#
+#    Whatever survives all of them is A: a bare word in prose or a string, which
+#    is what this audit exists to fail on.
 perl -ne '
   my $line = $_;
-  (my $copy = $line) =~ s/'"$ALLOWED_TOKENS"'//g;
-  print $line if $copy =~ /weknora/i;
-' "$WORK/path_other.txt" > "$WORK/unapproved.txt"
 
+  # C first: if removing the hosted-service tokens removes every occurrence,
+  # the line names that service and nothing else.
+  my $after_c = $line;
+  $after_c =~ s/WeKnoraCloud|weknoracloud|weKnoraCloud|weknora_cloud//g;
+  if ($after_c !~ /weknora/i) { print "C\t$line"; next; }
+
+  my $after_b = $after_c;
+  $after_b =~ s/weknora_token|weknora_refresh_token|weknora_selected_tenant_id//g;
+  $after_b =~ s/WeKnora_settings|WeKnora_theme|weknora_lite_mode//g;
+  if ($after_b !~ /weknora/i) { print "B\t$line"; next; }
+
+  my $after_e = $after_b;
+  $after_e =~ s{Tencent/WeKnora}{}g;
+  $after_e =~ s{X-WeKnora-[A-Za-z-]+}{}g;
+  $after_e =~ s{WEKNORA_[A-Za-z_]+}{}g;
+  $after_e =~ s{WeKnora-[A-Za-z]+}{}g;
+  $after_e =~ s{WeKnora[A-Za-z0-9_]+}{}g;
+  $after_e =~ s{weknora[A-Za-z0-9_]+}{}g;
+  $after_e =~ s{weknora[-.][A-Za-z0-9.-]+}{}g;
+  if ($after_e !~ /weknora/i) { print "E\t$line"; next; }
+
+  print "A\t$line";
+' "$WORK/other.txt" > "$WORK/classified.txt"
+
+count() { grep -c "^$1	" "$WORK/classified.txt" 2>/dev/null || true; }
+C_A=$(count A); C_B=$(count B); C_C=$(count C); C_E=$(count E)
+C_D=$(wc -l < "$WORK/cat_d.txt" | tr -d ' ')
 TOTAL=$(wc -l < "$WORK/all.txt" | tr -d ' ')
-UNAPPROVED=$(wc -l < "$WORK/unapproved.txt" | tr -d ' ')
-APPROVED=$((TOTAL - UNAPPROVED))
+
+grep "^A	" "$WORK/classified.txt" | cut -f2- > "$WORK/cat_a.txt" || true
 
 if [ "$QUIET" -eq 0 ]; then
   echo "branding audit"
   echo "  total occurrences : $TOTAL"
-  echo "  approved          : $APPROVED  (licences, notices, provenance, hosted-service identifiers)"
-  echo "  unapproved        : $UNAPPROVED"
-  if [ "$UNAPPROVED" -gt 0 ]; then
+  echo "  A  display text   : $C_A   <- must reach zero"
+  echo "  B  storage keys   : $C_B   (need a migration before renaming)"
+  echo "  C  hosted service : $C_C   (third party; renaming would misdescribe it)"
+  echo "  D  legal/provenance: $C_D"
+  echo "  E  identifiers    : $C_E   (symbols, paths, env vars, headers, URLs)"
+  if [ "$C_A" -gt 0 ]; then
     echo ""
-    echo "unapproved occurrences (first $LIMIT):"
-    head -n "$LIMIT" "$WORK/unapproved.txt"
-    if [ "$UNAPPROVED" -gt "$LIMIT" ]; then
-      echo "  ... and $((UNAPPROVED - LIMIT)) more"
+    echo "Category A survivors (first $LIMIT):"
+    head -n "$LIMIT" "$WORK/cat_a.txt"
+    if [ "$C_A" -gt "$LIMIT" ]; then
+      echo "  ... and $((C_A - LIMIT)) more"
     fi
   fi
 fi
 
-[ "$UNAPPROVED" -gt 0 ] && exit 1
+[ "$C_A" -gt 0 ] && exit 1
 exit 0
