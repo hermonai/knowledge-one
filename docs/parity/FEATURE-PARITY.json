@@ -1,0 +1,242 @@
+{
+  "schema": "hermon.parity.feature-matrix/1",
+  "generated": "2026-12-10",
+  "upstream_baseline": {
+    "repository": "https://github.com/Tencent/WeKnora.git",
+    "commit": "54c1a641dca92e6d98111ff8dddcc9b7252e42a8",
+    "version": "0.9.1",
+    "license": "MIT"
+  },
+  "status_values": [
+    "DISCOVERED",
+    "BASELINE_VERIFIED",
+    "IMPLEMENTED",
+    "INTEGRATED",
+    "CONFORMANCE_VERIFIED",
+    "BLOCKED",
+    "NOT_RUN",
+    "INTENTIONAL_DIFFERENCE",
+    "DEFERRED"
+  ],
+  "note": "knowledge_one_status describes inherited upstream code plus Hermon changes. It is BASELINE_VERIFIED where the code exists and builds, never CONFORMANCE_VERIFIED until an executed test demonstrates the behaviour at the pinned commit.",
+  "families": [
+    {
+      "id": "F01",
+      "family": "Document intelligence",
+      "upstream_paths": ["docreader/parser/"],
+      "upstream_formats": ["txt", "md", "html", "pdf", "docx", "doc", "pptx", "xlsx", "csv", "epub", "mhtml", "xmind", "image"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.3",
+      "conformance_test": null
+    },
+    {
+      "id": "F02",
+      "family": "Knowledge base management",
+      "upstream_paths": ["internal/handler/knowledgebase.go", "internal/handler/knowledge.go", "internal/handler/faq*.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.5",
+      "conformance_test": null
+    },
+    {
+      "id": "F03",
+      "family": "Lexical retrieval",
+      "upstream_paths": ["internal/application/", "internal/searchutil/"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "IMPLEMENTED",
+      "native_evidence": "crates/knowledge-retrieval (BM25)",
+      "conformance_test": "partial"
+    },
+    {
+      "id": "F04",
+      "family": "Vector and hybrid retrieval",
+      "upstream_paths": ["internal/handler/vectorstore.go", "internal/models/embedding/"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.4",
+      "conformance_test": null
+    },
+    {
+      "id": "F05",
+      "family": "Reranking",
+      "upstream_paths": ["internal/models/rerank/"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.4",
+      "conformance_test": null
+    },
+    {
+      "id": "F06",
+      "family": "Citation-bearing answers",
+      "upstream_paths": ["internal/handler/message.go", "internal/handler/question_generation_model.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "IMPLEMENTED",
+      "native_evidence": "crates/knowledge-epistemic (state contract); not yet wired to retrieval",
+      "conformance_test": null,
+      "gap": "Epistemic evaluation exists as a standalone crate; no answer pipeline calls it yet."
+    },
+    {
+      "id": "F07",
+      "family": "Knowledge graph",
+      "upstream_paths": ["internal/handler/graph_search.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.5",
+      "conformance_test": null
+    },
+    {
+      "id": "F08",
+      "family": "Wiki and revision management",
+      "upstream_paths": ["internal/handler/wiki_page.go", "internal/handler/wiki_recovery.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.5",
+      "conformance_test": null
+    },
+    {
+      "id": "F09",
+      "family": "Agents and custom agents",
+      "upstream_paths": ["internal/handler/custom_agent.go", "internal/handler/agent_grant.go", "internal/handler/agent/"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.6",
+      "conformance_test": null
+    },
+    {
+      "id": "F10",
+      "family": "Skills and MCP",
+      "upstream_paths": ["internal/handler/skill_catalog.go", "internal/handler/mcp_*.go", "cli/cmd/mcp"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.6",
+      "conformance_test": null
+    },
+    {
+      "id": "F11",
+      "family": "Sandboxed tool execution",
+      "upstream_paths": ["internal/handler/sandbox_config.go", "internal/handler/sandbox_skill.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.6",
+      "conformance_test": null,
+      "security_note": "Tool authority must never derive from retrieved content or model output."
+    },
+    {
+      "id": "F12",
+      "family": "Persistent memory",
+      "upstream_paths": ["internal/handler/memory.go", "internal/handler/memory_admin.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.6",
+      "conformance_test": null
+    },
+    {
+      "id": "F13",
+      "family": "Data sources and connectors",
+      "upstream_paths": ["internal/handler/datasource.go", "internal/handler/datasource_credentials.go", "internal/handler/host_project_picker.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.7",
+      "conformance_test": null
+    },
+    {
+      "id": "F14",
+      "family": "Model providers",
+      "upstream_paths": ["internal/models/providers/", "internal/models/catalog/", "internal/models/chat/"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.4",
+      "conformance_test": null
+    },
+    {
+      "id": "F15",
+      "family": "Web search providers",
+      "upstream_paths": ["internal/handler/web_search.go", "internal/handler/web_search_provider.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.7",
+      "conformance_test": null
+    },
+    {
+      "id": "F16",
+      "family": "Identity and RBAC",
+      "upstream_paths": ["internal/handler/auth.go", "internal/handler/rbac_lookups.go", "internal/handler/tenant_*.go", "internal/handler/organization.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "IMPLEMENTED",
+      "native_evidence": "crates/knowledge-identity, knowledge-trust, knowledge-auth",
+      "conformance_test": "partial",
+      "advantage": "Native makes caller identity cryptographically provable (Ed25519 proof-of-possession); upstream uses bearer sessions."
+    },
+    {
+      "id": "F17",
+      "family": "Administration and audit",
+      "upstream_paths": ["internal/handler/audit_log.go", "internal/handler/system_*.go", "internal/handler/settings_operations.go"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.8",
+      "conformance_test": null
+    },
+    {
+      "id": "F18",
+      "family": "CLI",
+      "upstream_paths": ["cli/cmd/"],
+      "upstream_commands": ["agent", "api", "auth", "chat", "chunk", "config", "doc", "doctor", "kb", "link", "mcp", "message", "model", "profile", "search", "session", "skills"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "PARTIAL",
+      "native_evidence": "apps/knowledge-cli",
+      "conformance_test": null
+    },
+    {
+      "id": "F19",
+      "family": "Deployment profiles",
+      "upstream_paths": ["docker-compose.yml", "docker-compose.dev.yml", "helm/"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "NOT_STARTED",
+      "native_target": "v0.1.8",
+      "conformance_test": null
+    },
+    {
+      "id": "F20",
+      "family": "Frontend workspace",
+      "upstream_paths": ["frontend/"],
+      "knowledge_one_status": "BASELINE_VERIFIED",
+      "native_status": "INTENTIONAL_DIFFERENCE",
+      "intentional_difference_reason": "Native Hermon Knowledge exposes a CLI and HTTP API; a separate web workspace is deferred rather than duplicated."
+    }
+  ],
+  "native_advantages": [
+    {
+      "id": "N01",
+      "capability": "Epistemic answer states",
+      "evidence": "crates/knowledge-epistemic, 14 tests",
+      "upstream_equivalent": "none"
+    },
+    {
+      "id": "N02",
+      "capability": "Authenticated execution (proof-of-possession)",
+      "evidence": "crates/knowledge-auth, 20 tests",
+      "upstream_equivalent": "session tokens, caller-asserted"
+    },
+    {
+      "id": "N03",
+      "capability": "Transactionally ordered authorization and revocation",
+      "evidence": "crates/knowledge-kernel/tests/ordering.rs",
+      "upstream_equivalent": "revocation on next call"
+    },
+    {
+      "id": "N04",
+      "capability": "Typed executable knowledge (KIR) with qualification",
+      "evidence": "crates/knowledge-kir, knowledge-compiler, knowledge-verification",
+      "upstream_equivalent": "none"
+    }
+  ],
+  "counts": {
+    "families": 20,
+    "knowledge_one_baseline_verified": 20,
+    "native_implemented_or_partial": 4,
+    "native_not_started": 15,
+    "intentional_differences": 1,
+    "conformance_verified": 0
+  }
+}
