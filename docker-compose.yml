@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: wechatopenai/weknora-ui:${WEKNORA_VERSION:-latest}
+    image: wechatopenai/weknora-ui:${KNOWLEDGE_ONE_VERSION:-${WEKNORA_VERSION:-latest}}
     # Multi-stage Dockerfile builds dist inside the image (no host npm required).
     # Optional: NPM_REGISTRY=https://registry.npmmirror.com docker compose build frontend
     # VITE_FRONTEND_COMMIT: start_all.sh / make docker-build-frontend inject git;
@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
 
   app:
-    image: wechatopenai/weknora-app:${WEKNORA_VERSION:-latest}
+    image: wechatopenai/weknora-app:${KNOWLEDGE_ONE_VERSION:-${WEKNORA_VERSION:-latest}}
     build:
       context: .
       dockerfile: docker/Dockerfile.app
@@ -429,7 +429,7 @@ services:
   # Sandbox 镜像：仅用于 build/pull，非常驻。Docker 沙箱默认关闭，需
   # WEKNORA_SANDBOX_DOCKER_ENABLED=true 并挂载 docker.sock 后，app 才会按会话创建容器。
   sandbox:
-    image: wechatopenai/weknora-sandbox:${WEKNORA_VERSION:-latest}
+    image: wechatopenai/weknora-sandbox:${KNOWLEDGE_ONE_VERSION:-${WEKNORA_VERSION:-latest}}
     container_name: WeKnora-sandbox
     build:
       context: .
@@ -441,7 +441,7 @@ services:
     restart: "no"
 
   docreader:
-    image: wechatopenai/weknora-docreader:${WEKNORA_VERSION:-latest}
+    image: wechatopenai/weknora-docreader:${KNOWLEDGE_ONE_VERSION:-${WEKNORA_VERSION:-latest}}
     # start_all.sh supplies these when building from source; direct Compose
     # builds can set them explicitly to identify the resulting image.
     build:
@@ -585,7 +585,7 @@ services:
 
   # The parser and app only ever mount this credential read-only.
   docreader-auth-init:
-    image: wechatopenai/weknora-docreader:${WEKNORA_VERSION:-latest}
+    image: wechatopenai/weknora-docreader:${KNOWLEDGE_ONE_VERSION:-${WEKNORA_VERSION:-latest}}
     entrypoint: ["/app/.venv/bin/python", "-I", "-S", "/app/docreader/init_token.py"]
     network_mode: none
     read_only: true

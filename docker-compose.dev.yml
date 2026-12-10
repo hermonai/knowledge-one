@@ -226,7 +226,7 @@ services:
 
   # Sandbox 镜像：仅用于 build/pull，非常驻服务；本地 app 执行 Skills 时按需 docker run 该镜像，用毕即释
   sandbox:
-    image: wechatopenai/weknora-sandbox:${WEKNORA_VERSION:-latest}
+    image: wechatopenai/weknora-sandbox:${KNOWLEDGE_ONE_VERSION:-${WEKNORA_VERSION:-latest}}
     container_name: WeKnora-sandbox-dev
     build:
       context: .
@@ -243,7 +243,7 @@ services:
       args:
         VERSION_ARG: ${DOCREADER_VERSION:-unknown}
         COMMIT_ID_ARG: ${DOCREADER_COMMIT_ID:-unknown}
-    image: wechatopenai/weknora-docreader:${WEKNORA_VERSION:-latest}
+    image: wechatopenai/weknora-docreader:${KNOWLEDGE_ONE_VERSION:-${WEKNORA_VERSION:-latest}}
     container_name: WeKnora-docreader-dev
     ports:
       - "127.0.0.1:${DOCREADER_PORT:-50051}:50051"
