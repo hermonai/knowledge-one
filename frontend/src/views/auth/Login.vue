@@ -97,7 +97,7 @@
 
     <!-- Logo - Top Left -->
     <a href="https://github.com/Tencent/WeKnora" target="_blank" class="header-logo" :title="$t('common.github')">
-      <img src="@/assets/img/weknora.png" alt="WeKnora" class="logo-image" />
+      <img src="@/assets/img/weknora.png" alt="Knowledge One" class="logo-image" />
     </a>
 
     <!-- Header Links - Top Right -->
@@ -528,7 +528,7 @@ const selectLanguage = async (lang: string) => {
       MessagePlugin.success(t('language.languageSaved'))
     }
   } catch (err) {
-    console.error('[WeKnora] Failed to switch language:', err)
+    console.error('[Knowledge One] Failed to switch language:', err)
     MessagePlugin.error(t('common.failed'))
   }
 }

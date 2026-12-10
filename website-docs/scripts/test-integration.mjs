@@ -129,7 +129,7 @@ try {
 
   // Release and overview films share a player and load only after a playback gesture.
   const releaseFilm = page.getByRole('button', { name: /^v0\.9\.0 工作助手/ });
-  const overviewFilm = page.getByRole('button', { name: /^WeKnora 产品全览/ });
+  const overviewFilm = page.getByRole('button', { name: /^Knowledge One 产品全览/ });
   assert.equal(await page.locator('#demo video').count(), 1);
   assert.equal(await releaseFilm.getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#demo video').getAttribute('src'), null);
@@ -145,7 +145,7 @@ try {
   assert.equal(await overviewFilm.getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#demo video').getAttribute('src'), null);
   assert.equal(await page.locator('#video-caption a').getAttribute('href'), 'https://github.com/user-attachments/assets/2819598d-3140-4623-814a-8162a22b653c');
-  assert.ok(await page.getByRole('button', { name: '播放 WeKnora 产品全览视频，2 分 25 秒', exact: true }).isVisible());
+  assert.ok(await page.getByRole('button', { name: '播放 Knowledge One 产品全览视频，2 分 25 秒', exact: true }).isVisible());
   await releaseFilm.focus();
   await page.keyboard.press('Enter');
   assert.equal(await releaseFilm.getAttribute('aria-pressed'), 'true');

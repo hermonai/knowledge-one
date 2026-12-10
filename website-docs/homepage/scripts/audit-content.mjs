@@ -17,7 +17,7 @@ assert.ok(films, 'Keep the product film on the homepage');
 assert.equal((films.match(/<video\b/g) || []).length, 1, 'Films must share one player');
 const selectedFilm = films.match(/<button[^>]*aria-pressed="true"[^>]*>([\s\S]*?)<\/button>/)?.[1];
 assert.ok(selectedFilm?.includes('v0.9.0 发布'), 'Keep the v0.9.0 product film selected');
-assert.ok(films.includes('WeKnora 产品全览'), 'Keep the previous product film selectable');
+assert.ok(films.includes('Knowledge One 产品全览'), 'Keep the previous product film selectable');
 assert.match(films, /poster="\/docs\/videos\/weknora-v0.9.0-poster.png"/, 'Use the approved release cover');
 assert.match(films, /https:\/\/github.com\/user-attachments\/assets\/de0e490a-e738-405e-bb3a-64b63edd7278/, 'Link to the v0.9.0 film in the README');
 assert.match(films, /<video[^>]+preload="none"/, 'Video should not load before user interaction');
