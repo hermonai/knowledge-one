@@ -1,16 +1,16 @@
-# Knowledge One CLI（weknora 命令行工具）
+# Knowledge One CLI（kni 命令行工具）
 
-Knowledge One CLI（命令名 `weknora`）用于管理知识库与文档、执行检索和流式问答。交互使用可选择可读输出，脚本和 AI Agent 可使用 JSON 响应、类型化错误、`--dry-run` 预演及 `weknora schema` 契约查询；`weknora mcp serve` 提供 MCP 服务。
+Knowledge One CLI（命令名 `kni`）用于管理知识库与文档、执行检索和流式问答。交互使用可选择可读输出，脚本和 AI Agent 可使用 JSON 响应、类型化错误、`--dry-run` 预演及 `kni schema` 契约查询；`kni mcp serve` 提供 MCP 服务。
 
 源码位于 `cli/`，是独立的 Go module（`github.com/Tencent/WeKnora/cli`），源码构建需要 Go 1.26+。命令入口为 `cli/cmd/root.go`。
 
 自 v0.8.2 起，控制台「设置 → 发布集成 → CLI」提供接入引导页，按当前部署生成可复制的命令：
 
 1. **安装**：从源码构建（需要 Git 与 Go 1.26+，示例适用于 macOS / Linux）；
-2. **连接**：`weknora profile add weknora --host '<当前服务地址>' --use && weknora auth login`，创建并启用名为 `weknora` 的 profile 后用邮箱和密码登录。服务地址保留反向代理路径前缀，末尾无需 `/api/v1`；已有同名 profile 时请换一个名称；
-3. **验证**：运行 `weknora doctor` 和 `weknora kb list`，确认服务与凭证可用。
+2. **连接**：`kni profile add kni --host '<当前服务地址>' --use && kni auth login`，创建并启用名为 `kni` 的 profile 后用邮箱和密码登录。服务地址保留反向代理路径前缀，末尾无需 `/api/v1`；已有同名 profile 时请换一个名称；
+3. **验证**：运行 `kni doctor` 和 `kni kb list`，确认服务与凭证可用。
 
-页面右侧另给出常用命令（上传、检索、问答、列出智能体）和 MCP 客户端配置示例（`"args": ["--profile", "weknora", "mcp", "serve"]`）。
+页面右侧另给出常用命令（上传、检索、问答、列出智能体）和 MCP 客户端配置示例（`"args": ["--profile", "kni", "mcp", "serve"]`）。
 
 <Screenshot
   src="/screenshots/integration-cli.png"
@@ -22,7 +22,7 @@ Knowledge One CLI（命令名 `weknora`）用于管理知识库与文档、执�
 ```mermaid
 flowchart TB
     subgraph entry["入口 (cli/main.go → cli/cmd/root.go)"]
-        R["weknora 根命令<br/>全局 flag: --format / --jq / --profile / --log-level / -y"]
+        R["kni 根命令<br/>全局 flag: --format / --jq / --profile / --log-level / -y"]
     end
 
     subgraph groups["命令组 (cli/cmd/*)"]
@@ -64,8 +64,8 @@ flowchart TB
 ```bash
 git clone https://github.com/Tencent/WeKnora.git
 cd Knowledge One/cli
-go build -o weknora .
-sudo mv weknora /usr/local/bin/   # 或放到任意 $PATH 目录
+go build -o kni .
+sudo mv kni /usr/local/bin/   # 或放到任意 $PATH 目录
 ```
 
 ### 使用 cli/Makefile
@@ -113,7 +113,7 @@ defaults:
 
 凭证**不写入 config.yaml**，只存引用（ref）。`cli/internal/secrets/` 提供两种后端：
 
-- **KeyringStore**：OS 钥匙串（macOS Keychain / Linux keyring），命名空间 `weknora:<profile>:<key>`，key 为 `access` / `refresh` / `api_key`；
+- **KeyringStore**：OS 钥匙串（macOS Keychain / Linux keyring），命名空间 `kni:<profile>:<key>`，key 为 `access` / `refresh` / `api_key`；
 - **FileStore**：钥匙串不可用时（headless CI、无 DBus 的 WSL、容器）回退到 `$XDG_CONFIG_HOME/weknora/secrets/<profile>/<key>` 的 0600 明文文件，`auth login` 会在 stderr 打印一次性警告。
 
 ### 多 Profile 切换与解析优先级
@@ -122,7 +122,7 @@ Profile 的解析链在 `cli/internal/cmdutil/factory.go`（`Factory.ActiveProfi
 
 1. 全局 `--profile <name>` flag（仅本次调用生效，不写盘）；
 2. 环境变量 `WEKNORA_PROFILE`；
-3. `config.yaml` 中的 `current_profile`（由 `weknora profile use` 持久化切换）。
+3. `config.yaml` 中的 `current_profile`（由 `kni profile use` 持久化切换）。
 
 ### 无状态环境变量凭证（headless / CI / Agent 路径）
 
@@ -145,7 +145,7 @@ Profile 的解析链在 `cli/internal/cmdutil/factory.go`（`Factory.ActiveProfi
 
 1. `--kb` flag（UUID 直接透传；名称则经 `ListKnowledgeBases` 做名称 → id 查找，见 `cli/internal/cmdutil/kb.go`）；
 2. `WEKNORA_KB_ID` 环境变量；
-3. 项目链接文件 `.weknora/project.yaml`（由 `weknora link` 写入，从当前目录向上逐级查找，最多 64 层，见 `cli/internal/projectlink/projectlink.go`）；
+3. 项目链接文件 `.weknora/project.yaml`（由 `kni link` 写入，从当前目录向上逐级查找，最多 64 层，见 `cli/internal/projectlink/projectlink.go`）；
 4. 均未命中则报 `local.kb_id_required` 错误。
 
 JWT profile（同时持有 access + refresh token）会自动获得 401 透明刷新传输层（`AuthRetryTransport`）：首个 401 触发 `/api/v1/auth/refresh` 并重放原请求；API key profile 与环境变量凭证不做刷新。
@@ -163,7 +163,7 @@ JWT profile（同时持有 access + refresh token）会自动获得 401 透明�
 | `--profile` | | 本次调用覆盖激活 profile（不写盘） |
 | `--log-level` | | SDK 调试日志级别：error \| warn \| info \| debug |
 | `--yes` | `-y` | 跳过破坏性操作的确认提示 |
-| `--version` | | 打印版本（等价于 `weknora version`） |
+| `--version` | | 打印版本（等价于 `kni version`） |
 
 许多写命令还注册了 `--dry-run`（`cli/internal/cmdutil/dryrun.go`），覆盖 kb/doc/agent/model/profile/session/link/api/skills 等几乎全部 mutation 命令：不执行任何写操作，输出 `meta.dry_run=true` + `meta.plan`（将要执行的动作描述）。
 
@@ -183,21 +183,21 @@ JWT profile（同时持有 access + refresh token）会自动获得 401 透明�
 
 ```json
 {"ok": false, "error": {"type": "auth.unauthenticated", "message": "...", "exit_code": 3,
-  "hint": "...", "retry_argv": ["weknora","auth","login"], "retryable": false}}
+  "hint": "...", "retry_argv": ["kni","auth","login"], "retryable": false}}
 ```
 
 错误类型是分层字符串（`cli/internal/cmdutil/errors.go`）：`auth.*`、`resource.*`、`input.*`、`server.*`、`network.error`、`operation.*`、`local.*`、`internal.error`。`retry_argv` 是可直接 exec 的修复命令数组。
 
 `--format ndjson` 用于流式命令（`chat` / `session ask` / `session resume`）：首行注入 CLI `init` 事件（含 session_id、kb_id、profile），之后逐行透传 SDK SSE 事件（`cli/internal/sse/`）。
 
-### 退出码矩阵（`cli/cmd/exitcodes.go`，可运行 `weknora exit-codes` 获取机器可读版本）
+### 退出码矩阵（`cli/cmd/exitcodes.go`，可运行 `kni exit-codes` 获取机器可读版本）
 
 | 退出码 | 含义 | 对应错误类型 | Agent 建议动作 |
 |---|---|---|---|
 | 0 | 成功 | — | 继续 |
 | 1 | 类型化本地错误 / 操作失败 / 未分类 | `local.*`, `operation.failed`, `operation.cancelled`, `server.session_create_failed`, `internal.error` | 读 stderr 后决定重试/放弃 |
-| 2 | flag / 参数解析错误（未知 flag、参数个数、缺必填 flag） | `input.invalid_argument`（与退出码 5 同类型，靠退出码区分） | 查 `weknora <cmd> --help` |
-| 3 | 认证 / 授权失败 | `auth.*` | 重新 `weknora auth login` 后重试 |
+| 2 | flag / 参数解析错误（未知 flag、参数个数、缺必填 flag） | `input.invalid_argument`（与退出码 5 同类型，靠退出码区分） | 查 `kni <cmd> --help` |
+| 3 | 认证 / 授权失败 | `auth.*` | 重新 `kni auth login` 后重试 |
 | 4 | 资源不存在 | `resource.not_found` | 核对资源 id |
 | 5 | 输入值非法（类型化校验，非解析错误） | `input.*`（除 confirmation_required） | 调整参数重试 |
 | 6 | 限流 | `server.rate_limited` | 退避后重试 |
@@ -210,8 +210,8 @@ JWT profile（同时持有 access + refresh token）会自动获得 401 透明�
 
 ### 机器自省
 
-- `weknora schema`（`cli/cmd/schema.go`）：无参数列出所有叶子命令 + 用途索引；`weknora schema kb create` 输出单个命令的完整契约（used_for、flags、examples、output、risk）；
-- `WEKNORA_AGENT_HELP=1 weknora <cmd> --help`：输出同源的 AgentHelp JSON；
+- `kni schema`（`cli/cmd/schema.go`）：无参数列出所有叶子命令 + 用途索引；`kni schema kb create` 输出单个命令的完整契约（used_for、flags、examples、output、risk）；
+- `WEKNORA_AGENT_HELP=1 kni <cmd> --help`：输出同源的 AgentHelp JSON；
 - 未知子命令输出类型化 `input.unknown_subcommand` envelope，含 `suggestions`（did-you-mean）与可用子命令列表。
 
 ---
@@ -232,8 +232,8 @@ JWT profile（同时持有 access + refresh token）会自动获得 401 透明�
 `add` 的关键 flag：`--host`（必填，服务器 URL）、`--user`（可选展示用邮箱）、`--use`（添加后立即切换）。
 
 ```bash
-weknora profile add prod --host=https://kb.example.com --use
-weknora profile list --format json
+kni profile add prod --host=https://kb.example.com --use
+kni profile list --format json
 ```
 
 ### auth — 凭证管理（`cli/cmd/auth/`）
@@ -248,9 +248,9 @@ weknora profile list --format json
 | token | `token` | 把激活 profile 的原始凭证打印到 stdout（shell 脚本用） |
 
 ```bash
-weknora auth login                                    # 交互式（TTY）
-echo "$WEKNORA_API_KEY" | weknora auth login --with-token   # 非交互 / agent
-weknora auth status --format json
+kni auth login                                    # 交互式（TTY）
+echo "$WEKNORA_API_KEY" | kni auth login --with-token   # 非交互 / agent
+kni auth status --format json
 ```
 
 注意：`auth login` 不接受 `--host`，必须先 `profile add ... --use` 创建激活 profile。
@@ -262,7 +262,7 @@ weknora auth status --format json
 | view | `view` | 只读展示解析后的配置及**每个值的来源**（active_profile / profile_source / auth_source / host / kb_id / kb_source / log_level / format_default / config_file / secrets / project_link 等），全程不发网络请求 |
 
 ```bash
-weknora config view --format json --jq '.data.kb_source'
+kni config view --format json --jq '.data.kb_source'
 ```
 
 ### link / unlink — 目录绑定知识库（`cli/cmd/link/`）
@@ -275,8 +275,8 @@ weknora config view --format json --jq '.data.kb_source'
 | unlink | `unlink` | 删除当前目录的 KB 绑定 |
 
 ```bash
-weknora link engineering            # 名称自动解析为 id
-weknora link --kb a32a63ff-fb36-4874-bcaa-30f48570a694
+kni link engineering            # 名称自动解析为 id
+kni link --kb a32a63ff-fb36-4874-bcaa-30f48570a694
 ```
 
 ### kb — 知识库管理（`cli/cmd/kb/`）
@@ -295,8 +295,8 @@ weknora link --kb a32a63ff-fb36-4874-bcaa-30f48570a694
 | config set | `set <kb-id>` | 绑定模型：`--chat-model` 与 `--embedding-model` 均必填（id 或名称）；高风险写，exit-10 保护 |
 
 ```bash
-weknora kb create docs --embedding-model text-embedding-3 --chat-model gpt-4o
-weknora kb config set <kb-id> --chat-model <id> --embedding-model <id> -y
+kni kb create docs --embedding-model text-embedding-3 --chat-model gpt-4o
+kni kb config set <kb-id> --chat-model <id> --embedding-model <id> -y
 ```
 
 ### doc — 文档管理（`cli/cmd/doc/`）
@@ -315,8 +315,8 @@ weknora kb config set <kb-id> --chat-model <id> --embedding-model <id> -y
 | wait | `wait <doc-id> [<doc-id>...]` | 轮询等待解析完成；`--timeout`（默认 10m，超时退出码 124）、`--interval`（默认 2s，指数退避封顶 15s） |
 
 ```bash
-weknora doc upload ./design.pdf --kb docs
-weknora doc wait <doc-id> --timeout 5m && weknora search chunks "RRF" --kb docs
+kni doc upload ./design.pdf --kb docs
+kni doc wait <doc-id> --timeout 5m && kni search chunks "RRF" --kb docs
 ```
 
 ### chunk — 分块调试（`cli/cmd/chunk/`）
@@ -337,7 +337,7 @@ weknora doc wait <doc-id> --timeout 5m && weknora search chunks "RRF" --kb docs
 | sessions | `sessions "<query>"` | 按标题/描述找会话（客户端子串匹配）：`--limit`、`--page-size`、`--all-pages` |
 
 ```bash
-weknora search chunks "rate limiting design" --kb docs --limit 5 --format json --jq '.data[].content'
+kni search chunks "rate limiting design" --kb docs --limit 5 --format json --jq '.data[].content'
 ```
 
 ### chat — 流式 RAG 问答（`cli/cmd/chat/chat.go`）
@@ -351,8 +351,8 @@ weknora search chunks "rate limiting design" --kb docs --limit 5 --format json -
 flag：`--kb`、`--session`（续接已有会话）、`--reference`（带引用索引）、`--verbose`（带 reasoning / 工具 / 生命周期事件）。
 
 ```bash
-weknora chat "What is RRF?" --kb a32a63ff-fb36-4874-bcaa-30f48570a694
-weknora chat "继续" --session sess_abc --format ndjson
+kni chat "What is RRF?" --kb a32a63ff-fb36-4874-bcaa-30f48570a694
+kni chat "继续" --session sess_abc --format ndjson
 ```
 
 ### session — 会话管理（`cli/cmd/session/`）
@@ -368,8 +368,8 @@ weknora chat "继续" --session sess_abc --format ndjson
 | tool-approval resolve | `resolve <pending-id>` | 批准/拒绝 Agent 运行中挂起的工具调用：`--reject`、`--reason`、`--modified-args`（JSON，仅批准时）；高风险写 |
 
 ```bash
-weknora session ask "总结这个 KB" --agent agt_123 --format ndjson
-weknora session tool-approval resolve <pending-id> --reject --reason "不允许写操作" -y
+kni session ask "总结这个 KB" --agent agt_123 --format ndjson
+kni session tool-approval resolve <pending-id> --reject --reason "不允许写操作" -y
 ```
 
 ### message — 会话内消息（`cli/cmd/message/`）
@@ -393,8 +393,8 @@ weknora session tool-approval resolve <pending-id> --reject --reason "不允许�
 | check | `check <agent-id>` | 端到端校验（状态 + kb_scope 可达性） |
 
 ```bash
-weknora agent create researcher --model gpt-4o --attach-kb <kb-id> --system-prompt-file ./prompt.md
-weknora agent update agt_123 --add-kb <kb-id2> --temperature 0.3
+kni agent create researcher --model gpt-4o --attach-kb <kb-id> --system-prompt-file ./prompt.md
+kni agent update agt_123 --add-kb <kb-id2> --temperature 0.3
 ```
 
 ### model — 模型管理（`cli/cmd/model/`）
@@ -408,8 +408,8 @@ weknora agent update agt_123 --add-kb <kb-id2> --temperature 0.3
 | delete | `delete <model-id>` | 删除（exit-10 保护） |
 
 ```bash
-weknora model create bge-m3 --type Embedding --source local --base-url http://localhost:11434 --dimension 1024
-echo "$OPENAI_KEY" | weknora model create gpt-4o --type chat --source remote --provider openai --api-key-stdin
+kni model create bge-m3 --type Embedding --source local --base-url http://localhost:11434 --dimension 1024
+echo "$OPENAI_KEY" | kni model create gpt-4o --type chat --source remote --provider openai --api-key-stdin
 ```
 
 ### api — 原始 HTTP 逃生舱（`cli/cmd/api/api.go`）
@@ -427,9 +427,9 @@ echo "$OPENAI_KEY" | weknora model create gpt-4o --type chat --source remote --p
 `-X DELETE` 受 exit-10 destructive 确认保护；`PUT/PATCH` 受写确认保护；`POST` 与 typed create 一致不设门槛。支持 `--dry-run`（仅限非 GET）。
 
 ```bash
-weknora api /api/v1/knowledge-bases                              # GET
-weknora api /api/v1/knowledge-bases -d '{"name":"foo"}'          # POST（自动）
-weknora api /api/v1/knowledge-bases/<id> -X DELETE -y
+kni api /api/v1/knowledge-bases                              # GET
+kni api /api/v1/knowledge-bases -d '{"name":"foo"}'          # POST（自动）
+kni api /api/v1/knowledge-bases/<id> -X DELETE -y
 ```
 
 ### mcp — Model Context Protocol 服务器（`cli/cmd/mcp/`）
@@ -445,7 +445,7 @@ MCP 客户端注册示例（写入客户端的 `mcpServers` 配置）：
 ```json
 {
   "mcpServers": {
-    "weknora": { "command": "weknora", "args": ["mcp", "serve"] }
+    "kni": { "command": "kni", "args": ["mcp", "serve"] }
   }
 }
 ```
@@ -458,8 +458,8 @@ MCP 客户端注册示例（写入客户端的 `mcpServers` 配置）：
 | install | `install` | 把内嵌 skills 写入 Agent 的 skills 目录：`--dir`（默认 `~/.claude/skills`，支持 `~` 展开）、`--force`（覆盖已存在文件，否则跳过）；支持 `--dry-run` |
 
 ```bash
-weknora skills install --dry-run --format json
-weknora skills install --dir ~/.claude/skills --force
+kni skills install --dry-run --format json
+kni skills install --dir ~/.claude/skills --force
 ```
 
 ### doctor — 自检（`cli/cmd/doctor/doctor.go`）
@@ -469,7 +469,7 @@ weknora skills install --dir ~/.claude/skills --force
 flag：`--no-cache`（绕过 `$XDG_CACHE_HOME/weknora/server-info.yaml` 缓存强制重探测）、`--offline`（跳过网络检查，仅验本地钥匙串/文件存储）。
 
 ```bash
-weknora doctor --format json --jq '.data.summary.all_passed'
+kni doctor --format json --jq '.data.summary.all_passed'
 ```
 
 ### 根级辅助命令（`cli/cmd/root.go`、`schema.go`、`exitcodes.go`）
@@ -511,20 +511,20 @@ WEKNORA_E2E_HOST=https://kb.example.com WEKNORA_E2E_TOKEN=eyJ... \
 
 ```bash
 # 1. 注册服务器为 profile 并激活
-weknora profile add prod --host https://kb.example.com --use
+kni profile add prod --host https://kb.example.com --use
 
 # 2. 认证（交互式；agent 场景用 --with-token）
-weknora auth login
+kni auth login
 
 # 3. 自检
-weknora doctor
+kni doctor
 
 # 4. 建库、绑定模型、传文档、等索引
-weknora kb create docs --embedding-model <emb> --chat-model <llm>
-weknora doc upload ./design.pdf --kb docs
-weknora doc wait <doc-id>
+kni kb create docs --embedding-model <emb> --chat-model <llm>
+kni doc upload ./design.pdf --kb docs
+kni doc wait <doc-id>
 
 # 5. 检索与问答
-weknora search chunks "rate limiting" --kb docs
-weknora chat "总结这篇设计文档" --kb docs
+kni search chunks "rate limiting" --kb docs
+kni chat "总结这篇设计文档" --kb docs
 ```

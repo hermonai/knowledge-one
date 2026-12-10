@@ -105,7 +105,7 @@ func TestRAGFullLoop(t *testing.T) {
 
 	// 4. search chunks → SearchResult list (envelope-wrapped: {ok, data})
 	var searchResp struct {
-		OK   bool              `json:"ok"`
+		OK   bool             `json:"ok"`
 		Data []map[string]any `json:"data"`
 	}
 	runJSONInto(t, bin, env, &searchResp, "search", "chunks", "sample", "--kb", created.Data.ID, "--limit", "5", "--format", "json")
@@ -174,7 +174,7 @@ func envOr(key, fallback string) string {
 func buildBinary(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
-	out := filepath.Join(dir, "weknora")
+	out := filepath.Join(dir, "kni")
 	// Repo layout: this test sits at cli/acceptance/e2e/, so cli/ is two levels up.
 	cmd := exec.Command("go", "build", "-o", out, ".")
 	cmd.Dir = filepath.Join("..", "..")

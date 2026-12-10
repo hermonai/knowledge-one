@@ -24,8 +24,8 @@ WeKnora is an intelligent knowledge base platform that combines:
 
 ```bash
 # Add required secrets
-helm install weknora ./helm \
-  --namespace weknora \
+helm install kni ./helm \
+  --namespace kni \
   --create-namespace \
   --set secrets.dbPassword=<your-db-password> \
   --set secrets.redisPassword=<your-redis-password> \
@@ -61,8 +61,8 @@ helm install weknora ./helm \
 ### Basic Installation
 
 ```bash
-helm install weknora ./helm \
-  --namespace weknora \
+helm install kni ./helm \
+  --namespace kni \
   --create-namespace \
   --set secrets.dbPassword=secure-password \
   --set secrets.redisPassword=secure-password \
@@ -72,8 +72,8 @@ helm install weknora ./helm \
 ### With Ingress
 
 ```bash
-helm install weknora ./helm \
-  --namespace weknora \
+helm install kni ./helm \
+  --namespace kni \
   --create-namespace \
   --set ingress.enabled=true \
   --set ingress.host=weknora.example.com \
@@ -87,8 +87,8 @@ helm install weknora ./helm \
 ### With External LLM (Ollama)
 
 ```bash
-helm install weknora ./helm \
-  --namespace weknora \
+helm install kni ./helm \
+  --namespace kni \
   --create-namespace \
   --set app.extraEnv[0].name=OLLAMA_BASE_URL \
   --set app.extraEnv[0].value=http://ollama.ollama:11434 \
@@ -138,8 +138,8 @@ secrets:
 ```
 
 ```bash
-helm install weknora ./helm \
-  --namespace weknora \
+helm install kni ./helm \
+  --namespace kni \
   --create-namespace \
   -f values-production.yaml
 ```
@@ -172,8 +172,8 @@ dataFiles:
 ```
 
 ```bash
-helm install weknora ./helm \
-  --namespace weknora \
+helm install kni ./helm \
+  --namespace kni \
   --create-namespace \
   -f values-production.yaml \
   -f values-shared-storage.yaml
@@ -225,7 +225,7 @@ Both lists are rendered verbatim, so any field Kubernetes accepts in
 - `dataFiles.persistence.enabled` still governs only the built-in `data-files`
   volume. Extra volumes are unaffected by it.
 - Verify the rendering before applying:
-  `helm template weknora ./helm -f values-production.yaml | grep -A5 extraVolume`
+  `helm template kni ./helm -f values-production.yaml | grep -A5 extraVolume`
 
 ## Configuration
 
@@ -364,7 +364,7 @@ pre-existing Service name does not automatically transfer its ownership to Helm.
 |-----------|-------------|---------|
 | `secrets.dbUser` | Database username | `postgres` |
 | `secrets.dbPassword` | Database password | `""` (required) |
-| `secrets.dbName` | Database name | `weknora` |
+| `secrets.dbName` | Database name | `kni` |
 | `secrets.redisPassword` | Redis password | `""` (required) |
 | `secrets.jwtSecret` | JWT signing secret | `""` (required) |
 | `secrets.existingSecret` | Use existing secret | `""` |
@@ -387,7 +387,7 @@ These map to docker-compose profiles:
 
 1. **Helm --set flags** (for testing)
    ```bash
-   helm install weknora ./helm --set secrets.dbPassword=xxx
+   helm install kni ./helm --set secrets.dbPassword=xxx
    ```
 
 2. **External Secrets Operator** (recommended for production)
@@ -412,49 +412,49 @@ The chart follows CNCF security best practices:
 ## Upgrading
 
 ```bash
-helm upgrade weknora ./helm \
-  --namespace weknora \
+helm upgrade kni ./helm \
+  --namespace kni \
   --reuse-values
 ```
 
 ## Uninstalling
 
 ```bash
-helm uninstall weknora --namespace weknora
+helm uninstall kni --namespace kni
 
 # Optional: Remove PVCs
-kubectl delete pvc -n weknora -l app.kubernetes.io/instance=weknora
+kubectl delete pvc -n kni -l app.kubernetes.io/instance=kni
 ```
 
 ## Troubleshooting
 
 ### Check Pod Status
 ```bash
-kubectl get pods -n weknora
+kubectl get pods -n kni
 ```
 
 ### View Logs
 ```bash
 # Backend logs
-kubectl logs -n weknora -l app.kubernetes.io/component=app -f
+kubectl logs -n kni -l app.kubernetes.io/component=app -f
 
 # Frontend logs
-kubectl logs -n weknora -l app.kubernetes.io/component=frontend -f
+kubectl logs -n kni -l app.kubernetes.io/component=frontend -f
 ```
 
 ### Common Issues
 
 **Pod stuck in Pending**
-- Check if PVCs are bound: `kubectl get pvc -n weknora`
+- Check if PVCs are bound: `kubectl get pvc -n kni`
 - Verify storage class exists: `kubectl get sc`
 
 **Connection refused errors**
 - Wait for all pods to be Ready
-- Check service endpoints: `kubectl get endpoints -n weknora`
+- Check service endpoints: `kubectl get endpoints -n kni`
 
 **Database connection errors**
 - Verify secrets are correct
-- Check PostgreSQL logs: `kubectl logs -n weknora -l app.kubernetes.io/component=database`
+- Check PostgreSQL logs: `kubectl logs -n kni -l app.kubernetes.io/component=database`
 
 ## Contributing
 

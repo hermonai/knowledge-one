@@ -1,6 +1,6 @@
-# Changelog — `weknora` CLI
+# Changelog — `kni` CLI
 
-All notable changes to the `weknora` CLI (the binary under `cli/` in this
+All notable changes to the `kni` CLI (the binary under `cli/` in this
 repository) will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
@@ -13,6 +13,16 @@ CLI history before v0.3 is recorded in the project root
 ## [Unreleased]
 
 ### Breaking
+
+- **The binary is renamed `weknora` → `kni`.** Install it as `kni` and invoke
+  `kni <command>`. The bundled Agent Skills move with it:
+  `weknora-shared` → `kni-shared` and `weknora-rag-search` → `kni-rag-search`,
+  so `kni skills install` writes `kni-*` skill directories. What did **not**
+  change: the `WEKNORA_*` environment variables, the per-directory binding in `.weknora/project.yaml`, the Go
+  module path, and the MCP server/plugin identifiers. Those are storage and
+  configuration keys with their own compatibility burden; renaming them would
+  silently orphan existing profiles, links and CI secrets. The rename is a
+  command name, and it is the only thing affected.
 - `chat` and `session ask` now distinguish JSON from NDJSON: the default
   `--format json` buffers a bounded answer-event projection into one
   `{ok:true,data:{events:[...]}}` envelope; use `--format ndjson` for the
@@ -70,7 +80,7 @@ CLI history before v0.3 is recorded in the project root
 ### v0.9 — auth/profile model harmonization + flag cleanup
 
 #### Added
-- `weknora session stop <session-id>` command to abort an in-flight agent run.
+- `kni session stop <session-id>` command to abort an in-flight agent run.
 - `profile add --use`: switch to the newly-added profile immediately (instead of only auto-selecting the first profile added).
 - `-L` shorthand on `session view` (alias for `--limit`).
 - `doc download --format json` now emits a success envelope (was bare).
@@ -83,7 +93,7 @@ CLI history before v0.3 is recorded in the project root
 - **`--kb` now accepts a knowledge-base name *or* id** on `doc delete --all` and `search chunks` / `search docs`; it stays required (no silent project-link fallback on these commands).
 - **`agent create --kb` renamed to `--attach-kb`** to disambiguate from the global `--kb` scope flag.
 - **MCP tool `agent_invoke` renamed to `session_ask`** (clean rename — external MCP clients must update cached tool schemas).
-- **`auth login` drops `--host` and `--name`.** It authenticates the active profile; create it first with `weknora profile add <name> --host <h> --use`. Target a non-active profile with the global `weknora --profile <name> auth login`.
+- **`auth login` drops `--host` and `--name`.** It authenticates the active profile; create it first with `kni profile add <name> --host <h> --use`. Target a non-active profile with the global `kni --profile <name> auth login`.
 - **`auth logout` and `auth refresh` drop `--name`.** They act on the active profile; target another with the global `--profile <name>`.
 
 #### Removed
@@ -94,9 +104,9 @@ CLI history before v0.3 is recorded in the project root
 ### v0.8 — Agent safety nets + MCP annotations
 
 #### Added
-- `--dry-run` flag on every mutation cobra command (`kb create/edit/delete`, `agent create/edit/delete`, `doc create/upload/fetch/delete`, `chunk delete`, `session delete`, `auth refresh/logout`, `link/unlink`, `profile add/remove`) and on `weknora api` (POST/PUT/PATCH/DELETE only; GET returns FlagError exit 2).
+- `--dry-run` flag on every mutation cobra command (`kb create/edit/delete`, `agent create/edit/delete`, `doc create/upload/fetch/delete`, `chunk delete`, `session delete`, `auth refresh/logout`, `link/unlink`, `profile add/remove`) and on `kni api` (POST/PUT/PATCH/DELETE only; GET returns FlagError exit 2).
 - envelope `meta.dry_run: true` + `meta.plan: {action, args | method+path+body}` open-map fields (omitempty in non-dry-run envelopes).
-- `weknora session continue-stream <session-id> --message <msg-id>` command for SSE event stream replay/recovery.
+- `kni session continue-stream <session-id> --message <msg-id>` command for SSE event stream replay/recovery.
 - MCP `Tool.Annotations` on all 10 MCP serve tools (`destructiveHint` / `readOnlyHint` / `idempotentHint` / `openWorldHint` + `Title`) per MCP spec 2025-06-18.
 - `cli/internal/cmdutil/risk.go`: `SetRisk(cmd, action)` helper + `RiskDestructive` const + `GetRisk(cmd)` reader.
 - Help output "Risk: <action> (<level>)" line at top of 9 destructive commands' `--help` (via modified `SetAgentHelp` wrapper).
@@ -144,47 +154,47 @@ CLI history before v0.3 is recorded in the project root
     `tool_call` / `tool_result` / `references` / `thinking` / `reflection` /
     `error` / `complete` for chat; agent vocab is a subset).
   - For prose rendering: `--format text`.
-- **`weknora context` command group renamed to `weknora profile`.**
+- **`kni context` command group renamed to `kni profile`.**
   - Subcommands `context list/add/remove/use` → `profile list/add/remove/use`.
   - Global flag `--context` → `--profile`.
-  - On-disk config `~/.config/weknora/config.yaml` keys `current_context:` /
+  - On-disk config `~/.config/kni/config.yaml` keys `current_context:` /
     `contexts:` → `current_profile:` / `profiles:` (no backwards-compat
     alias; delete the file or rename the keys by hand to migrate).
   - Binding file `.weknora/project.yaml` field `context:` → `profile:`
-    (re-run `weknora link` to regenerate).
+    (re-run `kni link` to regenerate).
   - `profile use` JSON fields `current_context` / `previous_context` →
     `current_profile` / `previous_profile`.
-  - `weknora link` JSON field `context` → `profile`.
+  - `kni link` JSON field `context` → `profile`.
   - Rationale: `context` collided with LLM "context window" / RAG "context" /
     Go `context.Context`. Mainstream multi-credential CLIs (AWS, Stripe,
     OpenAI, Anthropic) settle on `profile` as the term of art.
-- **`weknora agent invoke` removed; use `weknora session ask --agent <id>`.**
+- **`kni agent invoke` removed; use `kni session ask --agent <id>`.**
   - Server route is `POST /sessions/{session_id}/agent-qa` — session-anchored.
-  - `weknora agent` keeps CRUD only (list / view / create / edit / delete /
+  - `kni agent` keeps CRUD only (list / view / create / edit / delete /
     status / check).
-  - Migration: `weknora agent invoke ag_x "Q"` →
-    `weknora session ask --agent ag_x "Q"` (auto-creates session if none given).
-- **`weknora doc upload` split into three commands.**
-  - `weknora doc upload <file>` — local file only.
-  - `weknora doc fetch <url>` — server-side remote fetch (was `upload --from-url`).
-  - `weknora doc create --text "..."` — direct text knowledge.
+  - Migration: `kni agent invoke ag_x "Q"` →
+    `kni session ask --agent ag_x "Q"` (auto-creates session if none given).
+- **`kni doc upload` split into three commands.**
+  - `kni doc upload <file>` — local file only.
+  - `kni doc fetch <url>` — server-side remote fetch (was `upload --from-url`).
+  - `kni doc create --text "..."` — direct text knowledge.
   - URL-only flags (`--title`, `--file-type`, `--tag-id`) moved to `doc fetch`.
   - Rationale: `upload --from-url` mixed semantics ("send out" vs "pull in");
     the three-verb split matches the server's three endpoints and gives each
     one a single unambiguous shape.
-- **`weknora kb empty` removed; use `weknora doc delete --all --kb=<id>`.**
+- **`kni kb empty` removed; use `kni doc delete --all --kb=<id>`.**
   - Atomic server `ClearKnowledgeBaseContents` (no list-then-delete race).
   - Same exit-10 `-y/--yes` guard as `kb delete`.
-  - Migration: `weknora kb empty kb_x -y` →
-    `weknora doc delete --all --kb=kb_x -y`.
-- **`weknora api -d/--data` flag removed; use `--input <file>` or `--input -`
+  - Migration: `kni kb empty kb_x -y` →
+    `kni doc delete --all --kb=kb_x -y`.
+- **`kni api -d/--data` flag removed; use `--input <file>` or `--input -`
   (stdin).**
-  - `weknora api` now accepts any non-empty HTTP method (whitelist removed)
+  - `kni api` now accepts any non-empty HTTP method (whitelist removed)
     so the escape hatch can hit endpoints the CLI doesn't natively model.
-  - Migration: `weknora api -d '{"foo":1}' /endpoint` →
-    `echo '{"foo":1}' | weknora api --input - /endpoint`.
+  - Migration: `kni api -d '{"foo":1}' /endpoint` →
+    `echo '{"foo":1}' | kni api --input - /endpoint`.
 - **Batch operations envelope shape — per-item `ok` pattern.**
-  - `weknora doc delete id1,id2,id3` and similar multi-id mutations now emit:
+  - `kni doc delete id1,id2,id3` and similar multi-id mutations now emit:
     `{ok, data:[{id, ok, result?|error?}, ...], meta:{count, successes, failures}}`.
   - Top-level `ok` = AND-aggregate of per-item `ok` (false on partial failure).
   - All-fail stays in batch shape (not error envelope) — agents can iterate
@@ -197,12 +207,12 @@ CLI history before v0.3 is recorded in the project root
 - **Unknown subcommand emits typed envelope.**
   - `input.unknown_subcommand` with `detail.{unknown, command_path, available[]}`
     + `retry_command: "<parent> --help"`. Replaces v0.6's free-form
-    `"unknown command \"x\" for \"weknora\""` prose.
-- **`weknora chat` requires the query as a single quoted argument.**
-  - v0.6: `MinimumNArgs(1)` silently joined `weknora chat hello world` into
+    `"unknown command \"x\" for \"kni\""` prose.
+- **`kni chat` requires the query as a single quoted argument.**
+  - v0.6: `MinimumNArgs(1)` silently joined `kni chat hello world` into
     `"hello world"`.
   - v0.7: `ExactArgs(1)` rejects multi-arg with exit 2; matches
-    `weknora session ask`. Quote the query: `weknora chat "hello world"`.
+    `kni session ask`. Quote the query: `kni chat "hello world"`.
 
 #### Added
 - **`WEKNORA_PROFILE` env var** selects the active profile for a single
@@ -214,7 +224,7 @@ CLI history before v0.3 is recorded in the project root
 - **`error.retry_command`** — directly-executable retry argv, distinct from
   prose `hint`. Agents read `retry_command` without regex-parsing `hint`.
 - **`error.retry_after_seconds`** — `server.rate_limited` / `server.timeout`
-  surface server `Retry-After` header verbatim. CLI-direct (`weknora api`)
+  surface server `Retry-After` header verbatim. CLI-direct (`kni api`)
   parses HTTP `Retry-After` headers; SDK-mediated paths will gain coverage
   as the SDK exposes typed transport errors.
 - **`error.risk.{level, action}`** — destructive writes carry
@@ -227,11 +237,11 @@ CLI history before v0.3 is recorded in the project root
 - **`meta.count` / `meta.has_more`** on list commands. `meta.next_cursor` /
   `meta.total_count` / `meta.request_id` reserved — populated when the SDK
   exposes them (planned for v0.8).
-- **`weknora doc fetch <url>`** — new command (see split above).
-- **`weknora doc create --text "..."`** — new command (see split above).
-- **`weknora session ask --agent <id> "..."`** — new command (replaces
+- **`kni doc fetch <url>`** — new command (see split above).
+- **`kni doc create --text "..."`** — new command (see split above).
+- **`kni session ask --agent <id> "..."`** — new command (replaces
   `agent invoke`).
-- **`weknora doc delete --all --kb=<id>`** — new mode of `doc delete`
+- **`kni doc delete --all --kb=<id>`** — new mode of `doc delete`
   (replaces `kb empty`).
 - **NDJSON `init` event** at stream head for `chat` / `session ask` —
   carries `session_id` + optional `kb_id` / `agent_id` / `model` / `profile`.
@@ -278,7 +288,7 @@ CLI history before v0.3 is recorded in the project root
   flag to a persistent global and made the default always `json`).
 - **`--jq '<expr>'`** flag pairs with `--format json|ndjson` to filter or
   project the JSON output via a jq expression.
-- **`weknora doc wait <id> [<id>...]`** — block until every document reaches a
+- **`kni doc wait <id> [<id>...]`** — block until every document reaches a
   terminal `parse_status`. Always wait-all — use shell composition
   (`wait id1 && wait id2`) for fail-fast.
   - `--timeout DURATION` (default 10m; exit 124 on hit)
@@ -292,25 +302,25 @@ CLI history before v0.3 is recorded in the project root
   (server only accepts it on create, not update). Required on self-hosted
   deployments where the server-side default doesn't pre-populate a
   provider — without it, subsequent `doc upload` returns `kb not found`.
-- **`weknora kb status <id>`** — fast health snapshot (1 HTTP). Returns
+- **`kni kb status <id>`** — fast health snapshot (1 HTTP). Returns
   reachable / counts / is_processing.
-- **`weknora kb check <id>`** — deep verification: status fields + `failed_count`
+- **`kni kb check <id>`** — deep verification: status fields + `failed_count`
   aggregated via doc list page-walk (1 + N HTTP). The verb split between
   `status` (read state cheaply) and `check` (actively verify) communicates
   cost to the caller.
-- **`weknora agent status <id>`** — fast health snapshot (1 HTTP):
+- **`kni agent status <id>`** — fast health snapshot (1 HTTP):
   reachable / model_id.
-- **`weknora agent check <id>`** — deep verification: status fields +
+- **`kni agent check <id>`** — deep verification: status fields +
   `kb_scope_all_reachable` from probing each KB in scope (1 + N HTTP). Same
   status/check verb split as kb status/check.
-- **`weknora doc delete <doc-id> [<doc-id>...]`** — positional multi-id.
+- **`kni doc delete <doc-id> [<doc-id>...]`** — positional multi-id.
   Default keep-going on failure. Single `-y/--yes` confirms the entire
   batch; non-TTY without `-y` still exits 10.
-- **`weknora session delete <session-id> [<session-id>...]`** — positional
+- **`kni session delete <session-id> [<session-id>...]`** — positional
   multi-id with the same keep-going semantics as `doc delete`.
-- **`weknora chunk delete <chunk-id> [<chunk-id>...] --doc <doc-id>`** — positional
+- **`kni chunk delete <chunk-id> [<chunk-id>...] --doc <doc-id>`** — positional
   multi-id, all chunks share the same `--doc` parent (server route requires it).
-- **`weknora api <path> --paginate`** — follows weknora's offset-based
+- **`kni api <path> --paginate`** — follows kni's offset-based
   pagination (`?page=N&page_size=M`) and merges all pages into a single
   `{data, total}` JSON response.
 - **MCP `chat` and `agent_invoke` tools** output schemas extended with
@@ -392,40 +402,40 @@ CLI history before v0.3 is recorded in the project root
 ### v0.5 — agent CRUD, chunk subtree, MCP chunk_list, audit-driven cleanup
 
 #### Added
-- `weknora agent create <name> --model <id>` / `agent edit <id>` /
+- `kni agent create <name> --model <id>` / `agent edit <id>` /
   `agent delete <id>` — hybrid surface (hot-path flags for the common
   fields + `--config-file` YAML/JSON for the long tail +
   `--generate-skeleton` template emit). `--from <agent-id>` copies
   from an existing agent.
-- `weknora chunk list --doc <doc-id>` / `chunk view <chunk-id>` /
+- `kni chunk list --doc <doc-id>` / `chunk view <chunk-id>` /
   `chunk delete <chunk-id> --doc <doc-id>` — new subtree for RAG retrieval
   debug. Paginated with v0.4 `--limit` / `--page-size` / `--all-pages` canon.
-- `weknora mcp serve` adds `chunk_list` as the 10th curated tool.
-- `weknora agent view <id>` human output now renders all 34 AgentConfig
+- `kni mcp serve` adds `chunk_list` as the 10th curated tool.
+- `kni agent view <id>` human output now renders all 34 AgentConfig
   fields (previously 7), grouped into 10 presentation sections.
 - `--all-pages` / `--page-size` on `search docs` and `search sessions`
   (catching up with `session list` / `doc list` canon from v0.3+v0.4).
-- `weknora doc list` gains `--keyword` / `--file-type` / `--source` /
+- `kni doc list` gains `--keyword` / `--file-type` / `--source` /
   `--tag-id` / `--start-time` / `--end-time` (RFC3339) — matches the
   SDK's `KnowledgeListFilter` surface. Time flags reject malformed
   input with `input.invalid_argument`.
 - MCP `doc_list` tool gains the same 6 filter fields (`keyword`,
   `file_type`, `source`, `tag_id`, `start_time`, `end_time`) so agents
   have parity with the CLI.
-- `weknora session view --full` (with `--limit`, default 50, bounds
+- `kni session view --full` (with `--limit`, default 50, bounds
   1..1000) loads chat history via `LoadMessages` and renders messages
   inline after session metadata. JSON mode projects messages into a
   `messages` array. `--limit` without `--full` errors with
   `input.invalid_argument`.
-- `weknora kb view` human render now includes `TYPE`, `PINNED` (badge,
+- `kni kb view` human render now includes `TYPE`, `PINNED` (badge,
   only when set), `TEMPORARY` (badge), `PROCESSING` (with doc count,
   only when active), `SUMMARY MODEL`, and `CREATED`. Nested config
   structs stay JSON-only.
-- `weknora doc view` human render expands to include `TITLE` (when
+- `kni doc view` human render expands to include `TITLE` (when
   distinct from filename), `DESC`, `SOURCE`, `CHANNEL`, `TAG`,
   `STORAGE` (human-readable bytes), `SUMMARY`, `ENABLED`, and `HASH`
   (12-char prefix). All omit-empty.
-- `weknora doc upload` gains `--enable-multimodel` (tri-state:
+- `kni doc upload` gains `--enable-multimodel` (tri-state:
   unset/true/false), repeatable `--metadata key=value`, and
   `--channel` flags. `--enable-multimodel` and `--channel` apply to
   file / `--recursive` / `--from-url`; `--metadata` is file /
@@ -454,14 +464,14 @@ CLI history before v0.3 is recorded in the project root
   symmetric `ErrDuplicateURL` correctly.
 
 #### Breaking changes
-- `weknora search docs` now applies the keyword filter server-side via
+- `kni search docs` now applies the keyword filter server-side via
   `ListKnowledgeWithFilter` (was: page through every doc and
   substring-match client-side). Smaller wire payload on large KBs.
   **The match is now case-sensitive** (server uses `LIKE %keyword%`),
   whereas the previous client-side path lowered both sides. Callers
   that relied on case-insensitive matching (e.g. `search docs Q3`
   finding `q3 retro`) must lower-case the query themselves, or fall
-  back to `weknora api` with a custom filter.
+  back to `kni api` with a custom filter.
 
 #### Changed
 - `cli/AGENTS.md` MCP curation rationale rewritten: curated read-only
@@ -473,7 +483,7 @@ CLI history before v0.3 is recorded in the project root
   section includes a step reminding contributors to decide
   flag-vs-escape-hatch per field rather than trying to flag-mirror
   every SDK capability.
-- `cli/README.md` now documents the `weknora api` raw HTTP passthrough
+- `cli/README.md` now documents the `kni api` raw HTTP passthrough
   as the canonical escape hatch for deep KB config, per-request `chat`
   / `agent invoke` overrides, and operations without a CLI verb.
 
@@ -494,15 +504,15 @@ CLI history before v0.3 is recorded in the project root
   tool descriptions.
 
 #### Added
-- `weknora mcp serve` — curated read-only stdio MCP server exposing 9
+- `kni mcp serve` — curated read-only stdio MCP server exposing 9
   tools (`kb_list`, `kb_view`, `doc_list`, `doc_view`, `doc_download`,
   `search_chunks`, `chat`, `agent_list`, `agent_invoke`). Destructive
   verbs are intentionally excluded.
-- `weknora agent list` / `agent view` / `agent invoke` — manage and
+- `kni agent list` / `agent view` / `agent invoke` — manage and
   call WeKnora's server-side Custom Agent resources.
-- `weknora auth token` — print the active credential to `stdout` for
+- `kni auth token` — print the active credential to `stdout` for
   scripting (raw secret by default; `--json` emits `{token, mode, context}`).
-- `weknora doc upload --from-url` — ingest a remote URL.
+- `kni doc upload --from-url` — ingest a remote URL.
 - `--json=fields,...` field projection and `--jq <expr>` filtering on
   every command that emits JSON.
 - `--limit` and `--all-pages` on list / search commands for bounded
@@ -515,7 +525,7 @@ CLI history before v0.3 is recorded in the project root
 - `auth login --with-token` validates the supplied key against
   `/auth/me` before persisting, and prints an advisory if the keyring
   is unavailable and credentials fall back to a 0600 file under
-  `$XDG_CONFIG_HOME/weknora/secrets/`.
+  `$XDG_CONFIG_HOME/kni/secrets/`.
 - AGENTS.md rewritten as a developer guide (~170 lines, 6 H2 sections).
 
 ### v0.3 — extended management surface and a `session` subtree

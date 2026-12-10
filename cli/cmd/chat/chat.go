@@ -1,4 +1,4 @@
-// Package chat implements `weknora chat <text>` - the streaming RAG answer
+// Package chat implements `kni chat <text>` - the streaming RAG answer
 // entry point.
 //
 // Three output modes share a single SDK call:
@@ -66,7 +66,7 @@ type ChatService interface {
 	KnowledgeQAStream(ctx context.Context, sessionID string, req *sdk.KnowledgeQARequest, cb func(*sdk.StreamResponse) error, opts ...sdk.ResourceURLOptions) error
 }
 
-// NewCmd builds `weknora chat <text>`.
+// NewCmd builds `kni chat <text>`.
 func NewCmd(f *cmdutil.Factory) *cobra.Command {
 	opts := &Options{}
 	cmd := &cobra.Command{
@@ -85,9 +85,9 @@ Modes:
 Pass --reference to include bounded kb_id/chunk_id reference indexes. Pass
 --verbose to include reasoning, tool activity, and lifecycle frames. Combine
 both flags for the complete projected stream.`,
-		Example: `  weknora chat "What is RRF?" --kb a32a63ff-fb36-4874-bcaa-30f48570a694
-  weknora chat "Summarise this design doc" --kb my-kb --format json
-  weknora chat "Continue?" --session sess_abc`,
+		Example: `  kni chat "What is RRF?" --kb a32a63ff-fb36-4874-bcaa-30f48570a694
+  kni chat "Summarise this design doc" --kb my-kb --format json
+  kni chat "Continue?" --session sess_abc`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			opts.Query = strings.TrimSpace(args[0])
@@ -121,8 +121,8 @@ both flags for the complete projected stream.`,
 		UsedFor:       "Ask a RAG question against a knowledge base. Default JSON returns a bounded answer-event projection. --reference adds indexed citations; --verbose adds reasoning, tools, and lifecycle events. --format ndjson streams raw SDK events; --format text renders the selected events live.",
 		RequiredFlags: []string{"<text> (positional)", "--kb"},
 		Examples: []string{
-			`weknora chat "What is RRF?" --kb kb_abc`,
-			`weknora chat "What is RRF?" --kb kb_abc --jq '[.data.events[].content] | join("")'`,
+			`kni chat "What is RRF?" --kb kb_abc`,
+			`kni chat "What is RRF?" --kb kb_abc --jq '[.data.events[].content] | join("")'`,
 		},
 		Output: "Default --format json: {ok,data:{events:[answer...],session_id,kb_id,query}}. --reference adds kb_id/chunk_id reference events; --verbose adds execution events. --format ndjson remains raw.",
 	})

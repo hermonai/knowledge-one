@@ -35,7 +35,7 @@ For anything beyond that, override the row from your profile's `cordis.patch.yml
 (`$DSH_HOME/profiles/<name>/cordis.patch.yml`):
 
 ```yaml
-- id: weknora
+- id: kni
   config:
     baseUrl: https://weknora.example.com
     apiKey: !!js process.env.WEKNORA_API_KEY
@@ -47,7 +47,7 @@ For anything beyond that, override the row from your profile's `cordis.patch.yml
     requestTimeoutMs: 30000
     chatTimeoutMs: 300000
     resourceUrls: handle   # default is `public` so cited images are directly loadable; `handle` keeps internal refs
-    toolPrefix: weknora    # rename the tools, e.g. to mount two deployments side by side
+    toolPrefix: kni    # rename the tools, e.g. to mount two deployments side by side
     tools:
       listKnowledgeBases: true
       search: true
@@ -137,7 +137,7 @@ The shipped configuration layer also reads `WEKNORA_RESOURCE_URLS` (`public` or 
 | `requestTimeoutMs` | `30000` | Retrieval and document reads |
 | `chatTimeoutMs` | `300000` | `weknora_ask`, which waits on WeKnora's own model calls |
 | `resourceUrls` | `public` | `public` returns directly loadable file URLs; `handle` keeps internal `resource://` refs. A knowledge-base-restricted API key is retried as `handle`. Override with `WEKNORA_RESOURCE_URLS`. |
-| `toolPrefix` | `weknora` | Tool-name prefix, `^[a-z][a-z0-9_]*$` |
+| `toolPrefix` | `kni` | Tool-name prefix, `^[a-z][a-z0-9_]*$` |
 | `tools.*` | all `true` | Register fewer tools to spend fewer prompt tokens |
 
 ## Development

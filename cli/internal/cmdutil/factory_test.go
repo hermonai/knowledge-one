@@ -55,7 +55,7 @@ func TestFactory_Lazy(t *testing.T) {
 
 // TestNew_FoundationDefaults verifies the production New() returns a usable
 // Factory and that Client surfaces auth.unauthenticated when no current
-// profile is configured (the precondition for `weknora auth login`).
+// profile is configured (the precondition for `kni auth login`).
 func TestNew_FoundationDefaults(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir()) // empty config → no current profile
 	f := New()
@@ -80,8 +80,8 @@ func TestFactory_ProfileOverride(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", dir)
 
 	// Seed config with two profiles; CurrentProfile = "default"
-	cfgPath := dir + "/weknora/config.yaml"
-	require.NoError(t, os.MkdirAll(dir+"/weknora", 0o700))
+	cfgPath := dir + "/kni/config.yaml"
+	require.NoError(t, os.MkdirAll(dir+"/kni", 0o700))
 	require.NoError(t, os.WriteFile(cfgPath, []byte(`
 current_profile: default
 profiles:
@@ -178,7 +178,7 @@ func TestBuildClient_NoCurrentProfile(t *testing.T) {
 	// fails with no profile → an agent execing retry_argv would loop); it must
 	// point at profile creation instead.
 	detail := ErrorToDetail(err)
-	assert.NotEqual(t, []string{"weknora", "auth", "login"}, detail.RetryArgv,
+	assert.NotEqual(t, []string{"kni", "auth", "login"}, detail.RetryArgv,
 		"zero-state retry_argv must not loop back to auth login")
 	assert.Contains(t, detail.RetryArgv, "profile", "zero-state retry_argv should point at profile setup")
 }

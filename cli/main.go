@@ -1,4 +1,4 @@
-// Command weknora is a CLI for Tencent WeKnora knowledge bases.
+// Command kni is a CLI for Tencent WeKnora knowledge bases.
 package main
 
 import (

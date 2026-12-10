@@ -1,4 +1,4 @@
-// Package search implements the `weknora search` command tree:
+// Package search implements the `kni search` command tree:
 // chunks / kb / docs / sessions.
 package search
 
@@ -8,7 +8,7 @@ import (
 	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
 )
 
-// NewCmdSearch builds the `weknora search` parent. Pure dispatcher to the
+// NewCmdSearch builds the `kni search` parent. Pure dispatcher to the
 // four subcommands - users must pick a verb (chunks / kb / docs / sessions).
 func NewCmdSearch(f *cmdutil.Factory) *cobra.Command {
 	cmd := &cobra.Command{
@@ -20,10 +20,10 @@ func NewCmdSearch(f *cmdutil.Factory) *cobra.Command {
   search kb       "<q>"            find KBs by name / description
   search docs     "<q>" --kb X     find documents inside a KB
   search sessions "<q>"            find chat sessions by title / description`,
-		Example: `  weknora search chunks "what is RAG?" --kb engineering
-  weknora search kb     "marketing"
-  weknora search docs   "Q3 forecast" --kb finance
-  weknora search sessions "onboarding"`,
+		Example: `  kni search chunks "what is RAG?" --kb engineering
+  kni search kb     "marketing"
+  kni search docs   "Q3 forecast" --kb finance
+  kni search sessions "onboarding"`,
 	}
 
 	cmd.AddCommand(NewCmdChunks(f))
@@ -42,7 +42,7 @@ func emptyContentSearchHint(n int) string {
 		return ""
 	}
 	return "0 results: this may be no match, OR the KB has no indexed chunks. " +
-		"Check `weknora doc list --kb <kb>` (parse_status) and " +
-		"`weknora chunk list --doc <doc-id>` for indexed chunks; " +
-		"documents in parse_status=draft are not indexed — run `weknora doc reparse <doc-id>`."
+		"Check `kni doc list --kb <kb>` (parse_status) and " +
+		"`kni chunk list --doc <doc-id>` for indexed chunks; " +
+		"documents in parse_status=draft are not indexed — run `kni doc reparse <doc-id>`."
 }

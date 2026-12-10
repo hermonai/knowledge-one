@@ -75,11 +75,11 @@ func TestBuildRetryArgv_ScalarsAndSlices(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	got := cmdutil.BuildRetryArgv(cmd, []string{"weknora", "agent", "update", "ag_abc"},
+	got := cmdutil.BuildRetryArgv(cmd, []string{"kni", "agent", "update", "ag_abc"},
 		"name", "add-kb", "format")
 	// Visit order is lexicographical among changed flags.
 	want := []string{
-		"weknora", "agent", "update", "ag_abc",
+		"kni", "agent", "update", "ag_abc",
 		"--add-kb", "kb_new",
 		"--add-kb", "kb_old",
 		"--format", "json",
@@ -108,7 +108,7 @@ func newModelUpdateLikeCmd() *cobra.Command {
 	return c
 }
 
-// runRetryArgv replays everything after `weknora model update` into a fresh
+// runRetryArgv replays everything after `kni model update` into a fresh
 // copy of the same command, the way an agent or a human would run the argv it
 // was just handed. It returns the resulting --default value and the parse error.
 func runRetryArgv(t *testing.T, argv []string) (bool, error) {
@@ -116,7 +116,7 @@ func runRetryArgv(t *testing.T, argv []string) (bool, error) {
 	c := newModelUpdateLikeCmd()
 	c.SilenceUsage = true
 	c.SilenceErrors = true
-	c.SetArgs(argv[3:]) // drop the `weknora model update` prefix
+	c.SetArgs(argv[3:]) // drop the `kni model update` prefix
 	c.RunE = func(*cobra.Command, []string) error { return nil }
 	err := c.Execute()
 	got, _ := c.Flags().GetBool("default")
@@ -158,7 +158,7 @@ func TestBuildRetryArgv_BoolFlagsRoundTrip(t *testing.T) {
 			require.NoError(t, src.Flags().Parse(tt.typed))
 
 			argv := cmdutil.BuildRetryArgv(src,
-				[]string{"weknora", "model", "update", "mdl_abc"},
+				[]string{"kni", "model", "update", "mdl_abc"},
 				"default", "format")
 
 			gotDefault, err := runRetryArgv(t, argv)
@@ -180,7 +180,7 @@ func TestBuildRetryArgv_BoolFlagUsesSingleToken(t *testing.T) {
 	require.NoError(t, src.Flags().Parse([]string{"--default=false", "--format", "json"}))
 
 	got := cmdutil.BuildRetryArgv(src,
-		[]string{"weknora", "model", "update", "mdl_abc"},
+		[]string{"kni", "model", "update", "mdl_abc"},
 		"default", "format")
 
 	assert.Contains(t, got, "--default=false")
@@ -196,7 +196,7 @@ func TestBuildRetryArgv_NonBoolFlagsUnchanged(t *testing.T) {
 	require.NoError(t, src.Flags().Parse([]string{"--name", "Renamed", "--format", "json"}))
 
 	got := cmdutil.BuildRetryArgv(src,
-		[]string{"weknora", "model", "update", "mdl_abc"},
+		[]string{"kni", "model", "update", "mdl_abc"},
 		"default", "format", "name")
 
 	assert.Contains(t, got, "--name")
@@ -213,8 +213,8 @@ func TestBuildRetryArgv_SkipsFlagsNotInAllow(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	got := cmdutil.BuildRetryArgv(cmd, []string{"weknora", "model", "update", "m1"}, "name", "format")
-	want := []string{"weknora", "model", "update", "m1", "--name", "x", "-y"}
+	got := cmdutil.BuildRetryArgv(cmd, []string{"kni", "model", "update", "m1"}, "name", "format")
+	want := []string{"kni", "model", "update", "m1", "--name", "x", "-y"}
 	if len(got) != len(want) {
 		t.Fatalf("len got=%d want=%d\ngot=%v\nwant=%v", len(got), len(want), got, want)
 	}

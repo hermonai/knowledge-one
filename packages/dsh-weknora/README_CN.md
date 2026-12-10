@@ -33,7 +33,7 @@ dsh web
 超出这个范围的配置，在 profile 自己的 `cordis.patch.yml`（`$DSH_HOME/profiles/<name>/cordis.patch.yml`）里覆盖这一行：
 
 ```yaml
-- id: weknora
+- id: kni
   config:
     baseUrl: https://weknora.example.com
     apiKey: !!js process.env.WEKNORA_API_KEY
@@ -45,7 +45,7 @@ dsh web
     requestTimeoutMs: 30000
     chatTimeoutMs: 300000
     resourceUrls: handle   # 默认是 `public`，引用里的图片给可直接加载的直链；`handle` 保留内部引用
-    toolPrefix: weknora    # 重命名工具，例如同时挂两个部署时
+    toolPrefix: kni    # 重命名工具，例如同时挂两个部署时
     tools:
       listKnowledgeBases: true
       search: true
@@ -127,7 +127,7 @@ handle 模式，之后也一直用 handle。
 | `requestTimeoutMs` | `30000` | 检索与读文档 |
 | `chatTimeoutMs` | `300000` | `weknora_ask`，要等 WeKnora 自己的模型调用 |
 | `resourceUrls` | `public` | `public` 返回可直接加载的文件直链；`handle` 保留内部 `resource://` 引用。限定知识库的 API Key 会自动回退到 `handle`。可用 `WEKNORA_RESOURCE_URLS` 覆盖。 |
-| `toolPrefix` | `weknora` | 工具名前缀，需匹配 `^[a-z][a-z0-9_]*$` |
+| `toolPrefix` | `kni` | 工具名前缀，需匹配 `^[a-z][a-z0-9_]*$` |
 | `tools.*` | 全部 `true` | 少注册几个工具就少占几分 prompt |
 
 ## 开发
