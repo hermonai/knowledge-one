@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 )
@@ -77,7 +77,7 @@ func NewTemporaryDocumentService(
 }
 
 func temporaryDocumentTTL() time.Duration {
-	if raw := strings.TrimSpace(os.Getenv("WEKNORA_CHAT_ATTACHMENT_TTL_HOURS")); raw != "" {
+	if raw := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_CHAT_ATTACHMENT_TTL_HOURS")); raw != "" {
 		if hours, err := strconv.Atoi(raw); err == nil && hours > 0 {
 			return time.Duration(hours) * time.Hour
 		}

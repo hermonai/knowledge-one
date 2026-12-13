@@ -3,10 +3,10 @@ package chatpipeline
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // emitMemoryRecalled tells the client which memories this turn saw. Best

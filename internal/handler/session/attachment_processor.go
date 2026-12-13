@@ -9,12 +9,12 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/common"
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/common"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/google/uuid"
 )
 

@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -80,11 +80,11 @@ func newOAuthStateStore(rdb *redis.Client) *oauthStateStore {
 }
 
 func (s *oauthStateStore) key(state string) string {
-	ns := strings.TrimSpace(os.Getenv("WEKNORA_REDIS_NAMESPACE"))
+	ns := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_REDIS_NAMESPACE"))
 	if ns != "" {
-		return "weknora:mcp_oauth_state:" + ns + ":" + state
+		return "knowledge-one:mcp_oauth_state:" + ns + ":" + state
 	}
-	return "weknora:mcp_oauth_state:" + state
+	return "knowledge-one:mcp_oauth_state:" + state
 }
 
 func (s *oauthStateStore) attemptKey(state string) string {

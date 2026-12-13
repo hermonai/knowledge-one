@@ -19,7 +19,7 @@ NULL_SINK = "NUL" if os.name == "nt" else "/dev/null"
 
 class TransportRegressionTest(unittest.TestCase):
     def test_http_transport_is_stateless(self):
-        import weknora_mcp_server as srv
+        import knowledge_one_mcp_server as srv
         from mcp.server import MCPServer
 
         probe = MCPServer("probe")
@@ -29,7 +29,7 @@ class TransportRegressionTest(unittest.TestCase):
         self.assertTrue(probe.session_manager.stateless)
 
     def test_sse_message_path_matches_legacy_mount(self):
-        import weknora_mcp_server as srv
+        import knowledge_one_mcp_server as srv
         from mcp.server import MCPServer
         from starlette.routing import Mount, Route
 
@@ -46,10 +46,10 @@ class TransportRegressionTest(unittest.TestCase):
             {path.rstrip("/") for path in mount_paths},
         )
 
-    def test_weknora_client_session_is_thread_local(self):
-        from weknora_mcp_server import WeKnoraClient
+    def test_knowledge_one_client_session_is_thread_local(self):
+        from knowledge_one_mcp_server import KnowledgeOneClient
 
-        client = WeKnoraClient("http://localhost:8080/api/v1", "test-key")
+        client = KnowledgeOneClient("http://localhost:8080/api/v1", "test-key")
         barrier = threading.Barrier(2)
         sessions: dict[str, object] = {}
 
@@ -78,10 +78,10 @@ class StdioToolsListTest(unittest.TestCase):
 
             params = StdioServerParameters(
                 command=sys.executable,
-                args=[str(MCP_SERVER_DIR / "weknora_mcp_server.py")],
+                args=[str(MCP_SERVER_DIR / "knowledge_one_mcp_server.py")],
                 env={
                     **os.environ,
-                    "WEKNORA_API_KEY": "test-key",
+                    "KNOWLEDGE_ONE_API_KEY": "test-key",
                 },
             )
             async with stdio_client(params) as (read, write):
@@ -103,12 +103,12 @@ class HttpStatelessSmokeTest(unittest.TestCase):
         env = {
             **os.environ,
             "MCP_SERVER_AUTH_TOKEN": "test-token",
-            "WEKNORA_API_KEY": "test-key",
+            "KNOWLEDGE_ONE_API_KEY": "test-key",
         }
         proc = subprocess.Popen(
             [
                 sys.executable,
-                "weknora_mcp_server.py",
+                "knowledge_one_mcp_server.py",
                 "--transport",
                 "http",
                 "--host",

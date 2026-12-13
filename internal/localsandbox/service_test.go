@@ -132,9 +132,9 @@ func serviceFixtureWithProjects(
 	t.Helper()
 	base := t.TempDir()
 	home := filepath.Join(base, "home")
-	appData := filepath.Join(home, "App Support", "WeKnora Lite")
+	appData := filepath.Join(home, "App Support", "Hermon Knowledge One Lite")
 	resolver := NewWorkspaceResolver(DirLayout{
-		SessionRoot: filepath.Join(home, "Documents", "WeKnora"),
+		SessionRoot: filepath.Join(home, "Documents", "Hermon Knowledge One"),
 	}, projects)
 	return NewService(backend, resolver, NewPolicyBuilder(home, appData), fixedMode(mode))
 }

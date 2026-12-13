@@ -21,12 +21,12 @@ const (
 // migration in a private schema. Lock-contention tests belong to the repository
 // suite; this test verifies the DDL lifecycle, schema binding and retained data.
 func TestPostgresWikiSourceAttemptFenceMigrationSQLRoundTrip(t *testing.T) {
-	dsn := os.Getenv("WEKNORA_MIGRATION_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		dsn = os.Getenv("WEKNORA_REPOSITORY_TEST_POSTGRES_DSN")
+		dsn = os.Getenv("KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 	}
 	if dsn == "" {
-		t.Skip("set an isolated WEKNORA_MIGRATION_TEST_POSTGRES_DSN or WEKNORA_REPOSITORY_TEST_POSTGRES_DSN")
+		t.Skip("set an isolated KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN or KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 	}
 	db, err := sql.Open("postgres", dsn)
 	require.NoError(t, err)

@@ -8,7 +8,7 @@ import (
 
 	osapi "github.com/opensearch-project/opensearch-go/v4/opensearchapi"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // createIndexAndAlias creates "<alias>_v1" with the full k-NN mapping

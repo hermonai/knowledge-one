@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/providers"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/providers"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Connection contains only one configured model's credentials and transport

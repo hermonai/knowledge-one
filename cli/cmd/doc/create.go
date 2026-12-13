@@ -10,10 +10,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/output"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/output"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // docCreateFields enumerates the fields surfaced for `--format json` discovery
@@ -52,7 +52,7 @@ func NewCmdCreate(f *cmdutil.Factory) *cobra.Command {
 		Long: `Create a new knowledge entry by passing Markdown content directly via --text.
 Useful for short snippets, agent-generated content, or structured notes that
 don't require a file upload or remote URL. KB resolution follows the standard
-4-level chain: --kb flag > WEKNORA_KB_ID env > .weknora/project.yaml > error.
+4-level chain: --kb flag > KNOWLEDGE_ONE_KB_ID env > .knowledge-one/project.yaml > error.
 
   --text <content>    Document text in Markdown format (required).
   --title <title>     Display title stored with the entry (matches doc update --title).
@@ -111,8 +111,8 @@ don't require a file upload or remote URL. KB resolution follows the standard
 	cmdutil.AddFormatFlag(cmd, docCreateFields...)
 	cmdutil.AddDryRunFlag(cmd, &opts.DryRun)
 	cmdutil.SetAgentHelp(cmd, cmdutil.AgentHelp{
-		UsedFor:       "Create a knowledge entry from inline Markdown text. KB resolved via --kb flag, WEKNORA_KB_ID env, or project link. Emits the created Knowledge object with its id.",
-		RequiredFlags: []string{"--text", "--kb (or WEKNORA_KB_ID / project link)"},
+		UsedFor:       "Create a knowledge entry from inline Markdown text. KB resolved via --kb flag, KNOWLEDGE_ONE_KB_ID env, or project link. Emits the created Knowledge object with its id.",
+		RequiredFlags: []string{"--text", "--kb (or KNOWLEDGE_ONE_KB_ID / project link)"},
 		Examples: []string{
 			`kni doc create --kb kb_eng --text "# Runbook\n\nRestart steps: ..."`,
 			`kni doc create --kb kb_eng --text "$(cat notes.md)" --title "Sprint Notes"`,

@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/utils/textencoding"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/utils/textencoding"
 )
 
 // simpleFormats lists file extensions that Go can handle without the Python service.

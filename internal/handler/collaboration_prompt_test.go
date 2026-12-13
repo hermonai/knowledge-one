@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )

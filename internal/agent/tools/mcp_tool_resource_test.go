@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/mcp"
+	"github.com/hermon/knowledge-one/internal/mcp"
 	"github.com/stretchr/testify/assert"
 )
 

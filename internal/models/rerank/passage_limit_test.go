@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api"
 	"github.com/stretchr/testify/assert"
 )
 

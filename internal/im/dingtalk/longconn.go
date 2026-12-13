@@ -6,8 +6,8 @@ import (
 	"github.com/open-dingtalk/dingtalk-stream-sdk-go/chatbot"
 	dtsdk "github.com/open-dingtalk/dingtalk-stream-sdk-go/client"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // MessageHandler is called when an IM message is received via stream connection.

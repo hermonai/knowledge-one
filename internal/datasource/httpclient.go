@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 // ValidateConnectorBaseURL checks a connector API base URL against the SSRF policy.

@@ -6,9 +6,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/neo4j/neo4j-go-driver/v6/neo4j"
 )
 

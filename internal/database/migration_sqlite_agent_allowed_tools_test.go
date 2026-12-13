@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
 	"github.com/stretchr/testify/require"
 )
 

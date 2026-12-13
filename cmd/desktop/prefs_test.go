@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/handler"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/handler"
+	"github.com/hermon/knowledge-one/internal/utils"
 	"github.com/stretchr/testify/require"
 )
 
@@ -15,7 +15,7 @@ func TestDesktopSigningKeyKeepsExistingAESHMAC(t *testing.T) {
 	dir := t.TempDir()
 	aes := "abcdefghijklmnopqrstuvwxyz123456"
 	t.Setenv("SYSTEM_SIGNING_KEY", "")
-	t.Setenv("JWT_SECRET", "weknora-jwt-secret")
+	t.Setenv("JWT_SECRET", "knowledge-one-jwt-secret")
 	t.Setenv("SYSTEM_AES_KEY", aes)
 	require.Equal(t, aes, string(utils.SystemHMACKey()))
 	require.NoError(t, ensureDesktopSigningKeyInDir(dir))
@@ -27,7 +27,7 @@ func TestDesktopSigningKeyKeepsExistingAESHMAC(t *testing.T) {
 }
 
 func TestDesktopLocalFilesDir(t *testing.T) {
-	require.Equal(t, filepath.Join("/Users/dev", ".weknora", "data", "files"), desktopLocalFilesDir("/Users/dev"))
+	require.Equal(t, filepath.Join("/Users/dev", ".knowledge-one", "data", "files"), desktopLocalFilesDir("/Users/dev"))
 }
 
 func TestUseDesktopFilesDirReplacesDockerDefault(t *testing.T) {
@@ -37,19 +37,19 @@ func TestUseDesktopFilesDirReplacesDockerDefault(t *testing.T) {
 	require.False(t, useDesktopFilesDir("/Users/dev/custom-files"))
 }
 
-func TestConfigureDesktopFileStorageUsesHomeWeKnora(t *testing.T) {
+func TestConfigureDesktopFileStorageUsesHomeKnowledgeOne(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("LOCAL_STORAGE_BASE_DIR", "/data/files")
 	configureDesktopFileStorage("")
-	require.Equal(t, filepath.Join(home, ".weknora", "data", "files"), os.Getenv("LOCAL_STORAGE_BASE_DIR"))
+	require.Equal(t, filepath.Join(home, ".knowledge-one", "data", "files"), os.Getenv("LOCAL_STORAGE_BASE_DIR"))
 	info, err := os.Stat(os.Getenv("LOCAL_STORAGE_BASE_DIR"))
 	require.NoError(t, err)
 	require.True(t, info.IsDir())
 }
 
 func TestLegacyDesktopFilesDirFollowsTheOldResolution(t *testing.T) {
-	appSupport := "/Users/dev/Library/Application Support/WeKnora"
+	appSupport := "/Users/dev/Library/Application Support/knowledge-one"
 	require.Equal(t, filepath.Join(appSupport, "data", "files"), legacyDesktopFilesDir("", appSupport))
 	require.Equal(t, filepath.Join(appSupport, "data", "files"), legacyDesktopFilesDir("/data/files", appSupport))
 	require.Equal(t, filepath.Join(appSupport, "custom", "files"), legacyDesktopFilesDir("custom/files", appSupport))
@@ -59,13 +59,13 @@ func TestConfigureDesktopFileStorageMigratesFromTheBundleDir(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("LOCAL_STORAGE_BASE_DIR", "custom/files")
-	old := filepath.Join(home, "Library", "Application Support", "WeKnora", "custom", "files")
+	old := filepath.Join(home, "Library", "Application Support", "Hermon Knowledge One Lite", "custom", "files")
 	require.NoError(t, os.MkdirAll(filepath.Join(old, "1"), 0o755))
 	require.NoError(t, os.WriteFile(filepath.Join(old, "1", "a.txt"), []byte("a"), 0o600))
 
-	configureDesktopFileStorage("/Applications/WeKnora.app/Contents/MacOS/WeKnora")
+	configureDesktopFileStorage("/Applications/Hermon Knowledge One Lite.app/Contents/MacOS/Hermon Knowledge One Lite")
 
-	require.FileExists(t, filepath.Join(home, ".weknora", "data", "files", "1", "a.txt"))
+	require.FileExists(t, filepath.Join(home, ".knowledge-one", "data", "files", "1", "a.txt"))
 }
 
 func TestEnsureDesktopLiteEditionOverridesDefaultStandard(t *testing.T) {

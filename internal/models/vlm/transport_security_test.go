@@ -3,7 +3,7 @@ package vlm
 import (
 	"testing"
 
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 func withVLMSSRFWhitelist(t *testing.T, raw string) {

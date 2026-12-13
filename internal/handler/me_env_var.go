@@ -7,9 +7,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // meEnvVarService is the member-facing slice of the env var surface. Not one

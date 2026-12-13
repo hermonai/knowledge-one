@@ -8,15 +8,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	"github.com/hermonai/knowledge-one/internal/agent/approval"
-	"github.com/hermonai/knowledge-one/internal/agent/collaboration"
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/agent/approval"
+	"github.com/hermon/knowledge-one/internal/agent/collaboration"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // BindRecovery connects approval recovery and live stream persistence.

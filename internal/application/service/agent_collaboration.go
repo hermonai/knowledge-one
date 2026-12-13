@@ -9,16 +9,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	"github.com/hermonai/knowledge-one/internal/agent/approval"
-	"github.com/hermonai/knowledge-one/internal/agent/collaboration"
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	"github.com/hermonai/knowledge-one/internal/agent/operations"
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/agent/approval"
+	"github.com/hermon/knowledge-one/internal/agent/collaboration"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	"github.com/hermon/knowledge-one/internal/agent/operations"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
@@ -188,7 +188,7 @@ type delegatedConfig struct {
 	// and approval resumes; it must not turn an automation into a human turn.
 	ActingVia string        `json:"acting_via,omitempty"`
 	Mode      types.RunMode `json:"mode,omitempty"`
-	// AssistantParent records that the delegating run was the WeKnora
+	// AssistantParent records that the delegating run was the Hermon Knowledge One
 	// assistant, whose level stays under the workspace's assistant ceiling.
 	AssistantParent bool                  `json:"assistant_parent,omitempty"`
 	Inherited       *inheritedAgentConfig `json:"inherited,omitempty"`

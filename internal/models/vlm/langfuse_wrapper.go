@@ -3,7 +3,7 @@ package vlm
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
 )
 
 // langfuseVLM wraps a VLM and reports each Predict call as a Langfuse

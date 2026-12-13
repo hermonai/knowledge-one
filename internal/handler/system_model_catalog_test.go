@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"

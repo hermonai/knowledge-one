@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // WorkspaceKind distinguishes a user-picked project from an auto-allocated session dir.
@@ -55,7 +55,7 @@ var ErrProjectDirRevoked = errors.New("localsandbox: session project directory i
 // DirLayout names the roots the resolver allocates under.
 type DirLayout struct {
 	// SessionRoot is where session workspaces are created, by default
-	// ~/.weknora/sessions. Each one is <root>/session-<id>, so the path
+	// ~/.knowledge-one/sessions. Each one is <root>/session-<id>, so the path
 	// follows from the session ID alone.
 	SessionRoot string
 }

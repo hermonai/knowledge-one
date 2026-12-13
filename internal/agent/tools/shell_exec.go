@@ -9,7 +9,7 @@
 //
 //   - Session-sandbox capability: registration is feature-gated on the
 //     sandbox backend exposing SandboxCommandExecutor (Cube, E2B, Docker).
-//     Remote sessions never run on the WeKnora host. Host layouts clamp
+//     Remote sessions never run on the Hermon Knowledge One host. Host layouts clamp
 //     work_dir to the layout's writable roots; the OS sandbox is the
 //     process perimeter.
 //   - Session-scoped: the sandbox is resolved from ToolExecContext.SessionID
@@ -44,11 +44,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/agent/skills"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/agent/skills"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 // SandboxCommandExecutor is the narrow, tool-facing subset of a session-aware
@@ -150,14 +150,14 @@ The sandbox belongs to this session alone; nothing here runs on the host.`
 - skill_name selects a listed skill for this call. Installed skills use their Python virtualenv and Node modules;
   host-staged resources use the system runtime until a local .venv exists.
   Scoped credentials apply to both. Example: skill_name="pdf", command="python3 report.py".
-  Run bundled scripts via "$WEKNORA_SKILL_DIR/scripts/...". Omit skill_name for system commands.
+  Run bundled scripts via "$KNOWLEDGE_ONE_SKILL_DIR/scripts/...". Omit skill_name for system commands.
 - /workspace/input contains user attachments: preserve originals. /workspace/output is the only directory collected
   for download, so it takes finished deliverables only; keep scratch and intermediate files elsewhere under /workspace.
   apt-get works when the network policy allows it; permanent dependencies belong in the skill installer.
 - Install extras with skill_name set and the default work_dir:
   ` + "`" + skillPythonPackageInstallCommand + "`" + ` (no pip needed), or
   ` + "`" + skillNodePackageInstallCommand + "`" + `.
-  If .venv is absent, create it with python3 -m venv --without-pip "${WEKNORA_SKILL_DIR:?}/.venv".
+  If .venv is absent, create it with python3 -m venv --without-pip "${KNOWLEDGE_ONE_SKILL_DIR:?}/.venv".
   Without uv, run the venv Python with -m ensurepip --upgrade before -m pip install.
 %s
 - Non-zero exit_code is a command result: inspect stderr before deciding whether a corrected call is useful. Transport failures/timeouts are tool failures. Changing tools does not change permissions; do not repeat a denied operation through another tool.

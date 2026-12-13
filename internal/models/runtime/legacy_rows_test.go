@@ -9,10 +9,10 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/providers"
-	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/providers"
+	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // legacyProviderIDs is the complete set of parameters.provider values the
@@ -96,7 +96,7 @@ func legacyRows() []legacyRow {
 			},
 		},
 		{
-			name: "WeKnoraCloud row with app credentials", model: "weknora-chat", typ: types.ModelTypeKnowledgeQA,
+			name: "WeKnoraCloud row with app credentials", model: "knowledge-one-chat", typ: types.ModelTypeKnowledgeQA,
 			params: types.ModelParameters{
 				Provider: "weknoracloud", BaseURL: "https://weknora.weixin.qq.com",
 				AppID: "app", AppSecret: "secret",
@@ -415,7 +415,7 @@ func TestLegacyStoredBaseURLSelectsSameProtocol(t *testing.T) {
 // {"api": "v1"} therefore fails PUT /models/{id} with 400 and fails every
 // chat call, even though nothing about that row changed.
 //
-// Nothing in WeKnora ever wrote this key, so only hand-built rows and
+// Nothing in Hermon Knowledge One ever wrote this key, so only hand-built rows and
 // hand-written builtin_models.yaml entries are affected. If that is judged too
 // sharp, the fix is to ignore an unparseable extra_config.api in Resolve and
 // keep the strict check for Spec.API, which no old row can carry.

@@ -3,7 +3,7 @@ package router
 import (
 	"net/http"
 
-	"github.com/hermonai/knowledge-one/internal/handler"
+	"github.com/hermon/knowledge-one/internal/handler"
 	"github.com/gin-gonic/gin"
 )
 

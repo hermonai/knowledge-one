@@ -5,11 +5,11 @@ import (
 	"net/http"
 	"strings"
 
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )

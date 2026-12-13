@@ -1,6 +1,6 @@
 package opensearch
 
-import "github.com/hermonai/knowledge-one/internal/types"
+import "github.com/hermon/knowledge-one/internal/types"
 
 // internalCfg is the driver-internal, immutable view of IndexConfig.
 // Defaults are chosen so the env-path (no IndexConfig) and DB-store path

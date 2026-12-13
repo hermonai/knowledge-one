@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/cli/internal/output"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/output"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // ErrorCode is a namespaced stable identifier emitted on stderr in the
@@ -351,7 +351,7 @@ func matchPrefix(err error, prefix string) bool {
 	return strings.HasPrefix(string(e.Code), prefix)
 }
 
-// serverNotFoundRE matches the WeKnora server's structured error-envelope body
+// serverNotFoundRE matches the Hermon Knowledge One server's structured error-envelope body
 // for the typed "not found" code (1003 = ErrNotFound). Server's 1007 is the
 // generic ErrInternalServer bucket — including it would mis-classify every
 // validation / DB failure (e.g. SQLSTATE 22001 "value too long") as

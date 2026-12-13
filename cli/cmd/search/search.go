@@ -5,7 +5,7 @@ package search
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
 )
 
 // NewCmdSearch builds the `kni search` parent. Pure dispatcher to the

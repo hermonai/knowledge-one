@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/agent"
 )
 
 // The QA path type-asserts the engine. This fails the build if that method moves.

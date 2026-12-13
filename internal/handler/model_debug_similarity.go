@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/models/embedding"
-	"github.com/hermonai/knowledge-one/internal/models/imageprep"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/models/embedding"
+	"github.com/hermon/knowledge-one/internal/models/imageprep"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 )
 

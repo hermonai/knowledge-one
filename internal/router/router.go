@@ -13,18 +13,18 @@ import (
 	ginSwagger "github.com/swaggo/gin-swagger"
 	"go.uber.org/dig"
 
-	"github.com/hermonai/knowledge-one/internal/agent/operations"
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/handler"
-	"github.com/hermonai/knowledge-one/internal/handler/session"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/mcpserver"
-	"github.com/hermonai/knowledge-one/internal/middleware"
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent/operations"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/handler"
+	"github.com/hermon/knowledge-one/internal/handler/session"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/mcpserver"
+	"github.com/hermon/knowledge-one/internal/middleware"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 
-	_ "github.com/hermonai/knowledge-one/docs" // swagger docs
+	_ "github.com/hermon/knowledge-one/docs" // swagger docs
 )
 
 // RouterParams 路由参数
@@ -113,7 +113,7 @@ func NewRouter(params RouterParams) *gin.Engine {
 	// embed endpoints rate-limit per (channel, ClientIP), so a spoofed XFF would
 	// trivially bypass the limiter. Restrict to the fronting proxy network so
 	// only the real client IP (appended by nginx) is returned. Configurable via
-	// WEKNORA_TRUSTED_PROXIES (comma-separated CIDRs/IPs).
+	// KNOWLEDGE_ONE_TRUSTED_PROXIES (comma-separated CIDRs/IPs).
 	if err := r.SetTrustedProxies(trustedProxies()); err != nil {
 		logger.Errorf(context.Background(), "[Router] failed to set trusted proxies: %v", err)
 	}
@@ -129,7 +129,7 @@ func NewRouter(params RouterParams) *gin.Engine {
 		AllowMethods: []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
 		AllowHeaders: []string{
 			"Origin", "Content-Type", "Accept", "Authorization", "X-API-Key", "X-Request-ID", "X-Tenant-ID",
-			"X-Embed-Session", "X-External-User-ID", "X-External-User-Token", "X-WeKnora-Desktop-Token",
+			"X-Embed-Session", "X-External-User-ID", "X-External-User-Token", "X-KnowledgeOne-Desktop-Token",
 			// Streamable HTTP MCP clients running in a browser send these on
 			// the /mcp/:endpoint_id surface.
 			"MCP-Protocol-Version", "Mcp-Method", "Mcp-Name", "Mcp-Session-Id", "Last-Event-ID",
@@ -172,7 +172,7 @@ func NewRouter(params RouterParams) *gin.Engine {
 	}
 
 	// Lite bundles the frontend; other editions can explicitly opt in.
-	if handler.Edition == "lite" || strings.TrimSpace(os.Getenv("WEKNORA_WEB_DIR")) != "" {
+	if handler.Edition == "lite" || strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_WEB_DIR")) != "" {
 		serveFrontendStatic(r)
 	}
 
@@ -196,7 +196,7 @@ func NewRouter(params RouterParams) *gin.Engine {
 	RegisterMCPServerRoutes(r, params.MCPServer, params.MCPEndpointService, params.TenantService)
 
 	// Short-lived capability URLs for IM and other clients that cannot attach
-	// WeKnora authentication headers.
+	// Hermon Knowledge One authentication headers.
 	serveResourceGrants(r, params.ResourceCatalog, params.TenantService, params.FileService, params.StorageBackendResolver)
 
 	// Sandbox terminal WebSocket (self-authenticated via a short-lived
@@ -354,10 +354,10 @@ func NewRouter(params RouterParams) *gin.Engine {
 // trustedProxies returns the proxy CIDRs/IPs whose X-Forwarded-For headers
 // gin should trust when resolving the client IP. Defaults to loopback and
 // private ranges (covers the bundled nginx in a container network); override
-// with WEKNORA_TRUSTED_PROXIES (comma-separated). An explicit empty value
+// with KNOWLEDGE_ONE_TRUSTED_PROXIES (comma-separated). An explicit empty value
 // disables proxy trust entirely so ClientIP() returns the direct peer.
 func trustedProxies() []string {
-	raw, ok := os.LookupEnv("WEKNORA_TRUSTED_PROXIES")
+	raw, ok := os.LookupEnv("KNOWLEDGE_ONE_TRUSTED_PROXIES")
 	if !ok {
 		return []string{
 			"127.0.0.0/8",

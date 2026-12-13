@@ -13,10 +13,10 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 type fakeConfigs map[string]string // config id -> allocation_mode
@@ -51,7 +51,7 @@ func newEnv(t *testing.T, configs fakeConfigs, sessions ...*types.Session) *test
 	for _, s := range sessions {
 		require.NoError(t, db.Session(&gorm.Session{SkipHooks: true}).Create(s).Error)
 	}
-	svc := New(repository.NewSandboxAllocationRepository(db), configs, repository.NewSessionRepository(db), "weknora")
+	svc := New(repository.NewSandboxAllocationRepository(db), configs, repository.NewSessionRepository(db), "knowledge-one")
 	return &testEnv{svc: svc, db: db}
 }
 

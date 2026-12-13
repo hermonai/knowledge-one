@@ -10,9 +10,9 @@ import (
 )
 
 func TestPostgresIMSessionModeIndexes(t *testing.T) {
-	dsn := os.Getenv("WEKNORA_MIGRATION_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("set WEKNORA_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
+		t.Skip("set KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
 	}
 	db, err := sql.Open("postgres", dsn)
 	require.NoError(t, err)

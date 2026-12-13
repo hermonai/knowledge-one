@@ -13,12 +13,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	appsvc "github.com/hermonai/knowledge-one/internal/application/service"
-	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	appsvc "github.com/hermon/knowledge-one/internal/application/service"
+	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
@@ -222,9 +222,9 @@ func TestIMResourceStoragePreservesShortLinksAndRejectsUnavailableInstances(t *t
 	s, _, _, _ := newFullOutputHarness(f.answer)
 	f.wire(s)
 	ctx := f.context()
-	t.Setenv("APP_EXTERNAL_URL", "https://weknora.example")
+	t.Setenv("APP_EXTERNAL_URL", "https://knowledge-one.example")
 	out := cleanIMContent(ctx, f.answer, s.newOutboundFileServiceResolver(f.tenant, nil, nil))
-	require.Equal(t, 3, strings.Count(out, "https://weknora.example/r/"))
+	require.Equal(t, 3, strings.Count(out, "https://knowledge-one.example/r/"))
 	require.NotContains(t, out, "resource://")
 
 	t.Setenv("APP_EXTERNAL_URL", "")

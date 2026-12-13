@@ -7,9 +7,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )

@@ -11,7 +11,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 const attachmentPageEditTime = "2026-10-03T10:00:00Z"

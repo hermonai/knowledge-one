@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -174,7 +174,7 @@ func TestDecodeToolCallsGivesFreeTextDurableFormsAndIDFieldsBareIDs(t *testing.T
 	registry.RegisterKnowledgeBase("kb-uuid-1")
 
 	// Declared ID-bearing keys resolve to real IDs; handles in free text become
-	// weknora:// URIs a later request can encode again; legacy-shaped prose
+	// knowledge-one:// URIs a later request can encode again; legacy-shaped prose
 	// such as "b1" is never rewritten.
 	calls := []types.LLMToolCall{{
 		Function: types.FunctionCall{
@@ -185,7 +185,7 @@ func TestDecodeToolCallsGivesFreeTextDurableFormsAndIDFieldsBareIDs(t *testing.T
 	registry.DecodeToolCalls(calls)
 
 	require.JSONEq(t,
-		`{"query":"b1","content":"see weknora://kb/kb-uuid-1 for details","knowledge_base_ids":["kb-uuid-1"]}`,
+		`{"query":"b1","content":"see knowledge-one://kb/kb-uuid-1 for details","knowledge_base_ids":["kb-uuid-1"]}`,
 		calls[0].Function.Arguments,
 	)
 }

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/alicebob/miniredis/v2"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
@@ -16,7 +16,7 @@ func newIndexFixture(t *testing.T) (*ShellJobIndex, *miniredis.Miniredis) {
 	t.Helper()
 	mr := miniredis.RunT(t)
 	client := redis.NewClient(&redis.Options{Addr: mr.Addr()})
-	return NewShellJobIndex(client, "weknora"), mr
+	return NewShellJobIndex(client, "knowledge-one"), mr
 }
 
 func TestShellJobIndexLifecycle(t *testing.T) {
@@ -130,7 +130,7 @@ func TestShellJobIndexOutcomeAndCursor(t *testing.T) {
 	require.NoError(t, err)
 	require.True(t, ok)
 	require.Equal(t, interfaces.WorkStateSucceeded, state)
-	ttl := mr.TTL("weknora:background:shelljob:outcome:weknora:7:s:sj_0123")
+	ttl := mr.TTL("knowledge-one:background:shelljob:outcome:knowledge-one:7:s:sj_0123")
 	require.Greater(t, ttl, 23*time.Hour)
 	_, ok, err = x.Outcome(ctx, ref, "sj_ab12")
 	require.NoError(t, err)

@@ -13,9 +13,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/tencent/vectordatabase-sdk-go/tcvdbtext/encoder"
 	"github.com/tencent/vectordatabase-sdk-go/tcvectordb"
 )
@@ -431,7 +431,7 @@ func (r *repository) ensureCollection(ctx context.Context, dimension int) error 
 		collectionName,
 		uint32(r.shardsNum),
 		uint32(r.replicasNum),
-		fmt.Sprintf("WeKnora embeddings collection with dimension %d", dimension),
+		fmt.Sprintf("Hermon Knowledge One embeddings collection with dimension %d", dimension),
 		indexes,
 	)
 	if err != nil {

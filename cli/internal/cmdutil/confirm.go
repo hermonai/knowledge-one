@@ -8,8 +8,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/prompt"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/prompt"
 )
 
 // BuildRetryArgv assembles the directly-executable retry argv for a

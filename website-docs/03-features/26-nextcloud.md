@@ -5,12 +5,12 @@
 ## 准备账号和应用密码 {#account-and-app-password}
 
 1. 使用有权读取目标目录的账号登录 Nextcloud。
-2. 打开个人设置中的 **Security → Devices & sessions**，创建一个名为 Knowledge One 的应用密码，并保存界面上显示的用户名和应用密码。密码只显示一次。
-3. 在 Knowledge One 填入这一组凭据。使用双因素认证或外部登录的账号同样使用应用密码。需要轮换时，在 Nextcloud 的同一处撤销旧密码、生成新密码，再在 Knowledge One 重新录入整组凭据。
+2. 打开个人设置中的 **Security → Devices & sessions**，创建一个名为 Hermon Knowledge One 的应用密码，并保存界面上显示的用户名和应用密码。密码只显示一次。
+3. 在 Hermon Knowledge One 填入这一组凭据。使用双因素认证或外部登录的账号同样使用应用密码。需要轮换时，在 Nextcloud 的同一处撤销旧密码、生成新密码，再在 Hermon Knowledge One 重新录入整组凭据。
 
-连接使用 HTTP Basic 认证，建议填写安装实例的正式 HTTPS 地址。Knowledge One 的数据源凭据接口只返回配置状态。[Nextcloud 应用密码](https://docs.nextcloud.com/server/stable/user_manual/en/session_management.html) · [WebDAV 文件操作](https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html)
+连接使用 HTTP Basic 认证，建议填写安装实例的正式 HTTPS 地址。Hermon Knowledge One 的数据源凭据接口只返回配置状态。[Nextcloud 应用密码](https://docs.nextcloud.com/server/stable/user_manual/en/session_management.html) · [WebDAV 文件操作](https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html)
 
-## 在知识库选择同步范围 {#configure-in-weknora}
+## 在知识库选择同步范围 {#configure-in-knowledge-one}
 
 1. 打开**知识库设置 → 数据源 → 添加**，选择 **Nextcloud**。
 2. 填写安装地址、用户名和应用密码。独立域名示例为 `https://nextcloud.example.com`，带子路径的部署可填 `https://nextcloud.example.com/cloud`。连接器会自行拼接账号的 WebDAV 路径。

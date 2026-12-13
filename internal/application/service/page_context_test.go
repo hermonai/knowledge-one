@@ -10,10 +10,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -64,7 +64,7 @@ func TestResumableAgentRequestKeepsPageContext(t *testing.T) {
 	page := &types.PageContext{KnowledgeBaseID: "kb-a", WikiIssueIDs: []string{"i-1"}}
 	resumable := resumableAgentRequest(context.Background(), &types.QARequest{
 		Session:     &types.Session{ID: "s", TenantID: 1},
-		CustomAgent: &types.CustomAgent{ID: types.BuiltinWeKnoraAssistantID},
+		CustomAgent: &types.CustomAgent{ID: types.BuiltinKnowledgeOneAssistantID},
 		PageContext: page,
 	})
 	assert.Equal(t, page, resumable.PageContext)

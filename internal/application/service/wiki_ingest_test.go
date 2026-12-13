@@ -13,9 +13,9 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func TestWikiInflightSlotReleasedWhenTaskContextCanceled(t *testing.T) {
@@ -678,15 +678,15 @@ func TestWikiPageModifyPromptBudgetKeepsSourceAndExistingContent(t *testing.T) {
 	svc := &wikiIngestService{}
 
 	t.Run("oversized prompt avoids the model call", func(t *testing.T) {
-		t.Setenv("WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES", "400")
+		t.Setenv("KNOWLEDGE_ONE_WIKI_REWRITE_MAX_INPUT_BYTES", "400")
 		model := &templateCaptureChatModel{response: "SUMMARY: page\n# Alpha"}
 		_, err := svc.generateWithTemplate(t.Context(), model, agent.WikiPageModifyUserPrompt, data)
-		require.ErrorContains(t, err, "WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES")
+		require.ErrorContains(t, err, "KNOWLEDGE_ONE_WIKI_REWRITE_MAX_INPUT_BYTES")
 		require.Empty(t, model.messages)
 	})
 
 	t.Run("continuation includes the previous answer in its input budget", func(t *testing.T) {
-		t.Setenv("WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES", "50000")
+		t.Setenv("KNOWLEDGE_ONE_WIKI_REWRITE_MAX_INPUT_BYTES", "50000")
 		model := &scriptedTemplateChatModel{responses: []*types.ChatResponse{
 			{Content: certLedgerBlock(1, 600), FinishReason: "length"},
 		}}
@@ -696,7 +696,7 @@ func TestWikiPageModifyPromptBudgetKeepsSourceAndExistingContent(t *testing.T) {
 	})
 
 	t.Run("accepted prompt contains the complete page and evidence", func(t *testing.T) {
-		t.Setenv("WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES", "1048576")
+		t.Setenv("KNOWLEDGE_ONE_WIKI_REWRITE_MAX_INPUT_BYTES", "1048576")
 		model := &templateCaptureChatModel{response: "SUMMARY: page\n# Alpha"}
 		_, err := svc.generateWithTemplate(t.Context(), model, agent.WikiPageModifyUserPrompt, data)
 		require.NoError(t, err)

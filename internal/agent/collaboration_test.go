@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
+	agenttools "github.com/hermon/knowledge-one/internal/agent/tools"
 
-	"github.com/hermonai/knowledge-one/internal/agent/collaboration"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/collaboration"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"

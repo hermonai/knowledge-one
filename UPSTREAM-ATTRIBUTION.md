@@ -15,7 +15,7 @@ rather than buried in a rename.
 | Upstream copyright holder | Copyright (C) 2026 Tencent |
 | Upstream licence | MIT, with component notices in `THIRD_PARTY_NOTICES.md` |
 | Source commit of this derivation | `3e7749a8d` |
-| Derived product | Hermon Knowledge One (`hermonai/knowledge-one`) |
+| Derived product | Hermon Knowledge One (`hermon/knowledge-one`) |
 
 ## What was inherited
 
@@ -23,7 +23,7 @@ The entire Go backend, the document-processing service, the frontend, the CLI,
 the MCP server, the migration set, the deployment assets and the test suite are
 inherited from upstream. Hermon's contribution in this cycle is:
 
-- the module path migration to `github.com/hermonai/knowledge-one`;
+- the module path migration to `github.com/hermon/knowledge-one`;
 - configuration-prefix canonicalisation with a compatibility alias;
 - product branding in user-facing surfaces;
 - original visual assets in `frontend/`;

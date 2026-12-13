@@ -18,11 +18,11 @@ func writeConfig(t *testing.T, root string) {
 
 func TestDesktopConfigRootPrefersThePackagedResources(t *testing.T) {
 	base := t.TempDir()
-	contents := filepath.Join(base, "WeKnora Lite.app", "Contents")
+	contents := filepath.Join(base, "Hermon Knowledge One Lite.app", "Contents")
 	writeConfig(t, filepath.Join(contents, "Resources"))
 	writeConfig(t, base)
 
-	root, ok := desktopConfigRoot(filepath.Join(contents, "MacOS", "WeKnora Lite"))
+	root, ok := desktopConfigRoot(filepath.Join(contents, "MacOS", "Hermon Knowledge One Lite"))
 	require.True(t, ok)
 	require.Equal(t, filepath.Join(contents, "Resources"), root)
 }
@@ -31,7 +31,7 @@ func TestDesktopConfigRootFindsTheRepoFromADevBundle(t *testing.T) {
 	repo := t.TempDir()
 	writeConfig(t, repo)
 	exe := filepath.Join(repo, "cmd", "desktop", "build", "bin",
-		"WeKnora Lite.app", "Contents", "MacOS", "WeKnora Lite")
+		"Hermon Knowledge One Lite.app", "Contents", "MacOS", "Hermon Knowledge One Lite")
 
 	root, ok := desktopConfigRoot(exe)
 	require.True(t, ok)
@@ -43,7 +43,7 @@ func TestDesktopConfigRootIgnoresTheWorkingDirectory(t *testing.T) {
 	writeConfig(t, untrusted)
 	t.Chdir(untrusted)
 
-	_, ok := desktopConfigRoot(filepath.Join(t.TempDir(), "bin", "WeKnora Lite"))
+	_, ok := desktopConfigRoot(filepath.Join(t.TempDir(), "bin", "Hermon Knowledge One Lite"))
 	require.False(t, ok)
 }
 

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
@@ -18,7 +18,7 @@ import (
 const (
 	wikiProgressIngestOp            = "ingest"
 	wikiSourceAttemptFenceTrigger   = "trg_wiki_source_attempt_fence"
-	wikiSourceAttemptFenceNamespace = "weknora:wiki-source-attempt:"
+	wikiSourceAttemptFenceNamespace = "knowledge-one:wiki-source-attempt:"
 )
 
 var _ interfaces.WikiIngestProgressRepository = (*taskPendingOpsRepository)(nil)

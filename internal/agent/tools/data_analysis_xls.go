@@ -104,7 +104,7 @@ func convertLegacyXLSToXLSX(filename string) (string, error) {
 		return "", fmt.Errorf("xls workbook %s has no sheets", filename)
 	}
 
-	tmp, err := os.CreateTemp("", "weknora-xls-*.xlsx")
+	tmp, err := os.CreateTemp("", "knowledge-one-xls-*.xlsx")
 	if err != nil {
 		return "", err
 	}

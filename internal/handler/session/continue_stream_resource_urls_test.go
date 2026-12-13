@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/middleware"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/middleware"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // The stubs below implement only the methods ContinueStream reaches; embedding
@@ -149,7 +149,7 @@ func continueStream(t *testing.T, query string) (int, string) {
 }
 
 // Default behaviour: the SSE stream keeps carrying internal handles, which the
-// WeKnora frontend resolves through the authenticated /files proxy.
+// Hermon Knowledge One frontend resolves through the authenticated /files proxy.
 func TestContinueStream_DefaultEmitsHandles(t *testing.T) {
 	code, body := continueStream(t, "")
 	require.Equal(t, http.StatusOK, code, body)

@@ -13,8 +13,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // Compile-time checks.

@@ -3,7 +3,7 @@ package datasource
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Connector is the interface that all external data source connectors must implement.
@@ -67,7 +67,7 @@ func ValidateCredentials(ctx context.Context, connector Connector, config *types
 // (bounding memory to one item instead of the whole wiki) and to persist the
 // connector cursor at page boundaries, so a sync that times out mid-traversal
 // resumes from the last checkpoint instead of restarting from scratch
-// (Tencent/WeKnora#2136).
+// (hermon/knowledge-one#2136).
 type StreamHandler interface {
 	// Emit ingests a single fetched item. Returning an error aborts the
 	// stream: the connector stops fetching and propagates the error, since a

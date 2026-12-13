@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
-	"github.com/hermonai/knowledge-one/internal/stream"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/sandbox/admission"
+	"github.com/hermon/knowledge-one/internal/stream"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

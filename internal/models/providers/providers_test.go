@@ -6,13 +6,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/models"
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/api/anthropicmessages"
-	"github.com/hermonai/knowledge-one/internal/models/api/openaicompletions"
-	"github.com/hermonai/knowledge-one/internal/models/providers"
-	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api/anthropicmessages"
+	"github.com/hermon/knowledge-one/internal/models/api/openaicompletions"
+	"github.com/hermon/knowledge-one/internal/models/providers"
+	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // expectedIDs is every built-in vendor this package links.

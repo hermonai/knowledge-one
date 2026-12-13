@@ -3,8 +3,8 @@ package sandboxalloc
 import (
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // ownerFromSession maps the session's persisted owner onto allocation.Owner.

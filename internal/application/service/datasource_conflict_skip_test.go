@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/hibiken/asynq"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -17,7 +17,7 @@ import (
 // Conflict strategy "skip" (跳过已存在): when a data source is configured with
 // ConflictStrategySkip, re-syncing an item whose external_id already exists in
 // the KB must leave the existing knowledge untouched and count the item as
-// skipped. Tencent/WeKnora#4640: ingestItem ignored ds.ConflictStrategy and
+// skipped. hermon/knowledge-one#4640: ingestItem ignored ds.ConflictStrategy and
 // always replaced (delete + re-create) existing items.
 // ─────────────────────────────────────────────────────────────────────────────
 

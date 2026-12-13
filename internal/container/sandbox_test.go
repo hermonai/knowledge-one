@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func TestSelectSessionBindingStorePrefersRedis(t *testing.T) {

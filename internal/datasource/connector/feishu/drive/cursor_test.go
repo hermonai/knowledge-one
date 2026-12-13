@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
 )
 
 // TestDriveCursorRoundTrip verifies driveOps.EncodeCursor/DecodeCursorTimes

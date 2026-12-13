@@ -338,7 +338,7 @@ export default {
     }
   },
   createChat: {
-    title: 'こんにちは、Knowledge Oneです。あなたのナレッジを、すぐそばに',
+    title: 'こんにちは、Hermon Knowledge Oneです。あなたのナレッジを、すぐそばに',
     newSessionTitle: '新しいセッション',
     openProject: 'プロジェクトを選択',
     clearProject: '解除',

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // stubPreprocessor stands in for the document service: it answers with the

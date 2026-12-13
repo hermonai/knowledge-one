@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/utils"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -644,12 +644,12 @@ func TestUpdateChannelMetadata_PreservesEncryptedCredentialsWhenKeyMissing(t *te
 }
 
 func TestCredentials_PostgreSQLRoundTrip(t *testing.T) {
-	dsn := strings.TrimSpace(os.Getenv("WEKNORA_TEST_POSTGRES_DSN"))
+	dsn := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_TEST_POSTGRES_DSN"))
 	if dsn == "" {
-		dsn = strings.TrimSpace(os.Getenv("WEKNORA_MIGRATION_TEST_POSTGRES_DSN"))
+		dsn = strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN"))
 	}
 	if dsn == "" {
-		t.Skip("set WEKNORA_TEST_POSTGRES_DSN or WEKNORA_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL test")
+		t.Skip("set KNOWLEDGE_ONE_TEST_POSTGRES_DSN or KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL test")
 	}
 
 	t.Setenv("SYSTEM_AES_KEY", testIMKeyA)

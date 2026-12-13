@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/config"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/config"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
 )
 
 func TestUse_OK(t *testing.T) {

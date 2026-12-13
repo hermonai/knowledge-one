@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // applyDBMaxOpenConns caps the main database pool at DB_MAX_OPEN_CONNS.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // AgentPromptRepository persists human-in-the-loop prompts raised by agent

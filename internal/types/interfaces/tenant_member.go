@@ -3,7 +3,7 @@ package interfaces
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // TenantMemberRepository persists (user, tenant) membership rows that

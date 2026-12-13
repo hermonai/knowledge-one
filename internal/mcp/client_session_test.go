@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/types"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/mark3labs/mcp-go/client/transport"
 	sdk "github.com/mark3labs/mcp-go/mcp"
 	"github.com/stretchr/testify/require"

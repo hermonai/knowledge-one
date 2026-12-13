@@ -1,4 +1,4 @@
-module github.com/hermonai/knowledge-one/docs/poc/docker-sandbox
+module github.com/hermon/knowledge-one/docs/poc/docker-sandbox
 
 go 1.26.0
 

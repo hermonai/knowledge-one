@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/limiter"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/limiter"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/panjf2000/ants/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -22,7 +22,7 @@ import (
 // An upstream that refuses connections must surface as an error from every
 // protocol. The hand-written clients this replaced could each return
 // (nil, nil) from their retry loop and dereference a nil response, which took
-// the process down instead (Tencent/WeKnora#3484).
+// the process down instead (hermon/knowledge-one#3484).
 func TestUnreachableUpstreamIsAnErrorForEveryProtocol(t *testing.T) {
 	allowLoopback(t)
 	saved := retryPolicy

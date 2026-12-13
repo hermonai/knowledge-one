@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/cli/internal/text"
+	"github.com/hermon/knowledge-one/cli/internal/text"
 )
 
 func TestFuzzyAgo(t *testing.T) {

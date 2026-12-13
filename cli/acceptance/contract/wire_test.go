@@ -40,8 +40,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/cli/internal/config"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/config"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // wireCase declares one row in the contract matrix. Optional fields:

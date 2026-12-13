@@ -1,7 +1,7 @@
-// Package providers registers the WeKnora managed model service.
+// Package providers registers the WeKnoraCloud managed model service.
 //
 // unverified: this is a first-party endpoint with no published API
-// reference — https://weknora.weixin.qq.com/docs documents the WeKnora
+// reference — https://weknora.weixin.qq.com/docs documents the WeKnoraCloud
 // product, not the model gateway's wire protocol. Every fact below is taken
 // from this repository's own clients rather than from vendor documentation,
 // and is cited accordingly:
@@ -42,9 +42,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	modelutils "github.com/hermonai/knowledge-one/internal/models/utils"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	modelutils "github.com/hermon/knowledge-one/internal/models/utils"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/google/uuid"
 )
 
@@ -62,9 +62,9 @@ func newWeKnoraCloudProvider() *Definition {
 	return &Definition{
 		ID:           WeKnoraCloudID,
 		Name:         "WeKnora Cloud",
-		Names:        map[string]string{"zh-CN": "WeKnora 云服务"},
-		Description:  "WeKnora managed models: chat, embedding, rerank, vlm",
-		Descriptions: map[string]string{"zh-CN": "WeKnora云服务，模型：chat, embedding, rerank, vlm"},
+		Names:        map[string]string{"zh-CN": "WeKnoraCloud"},
+		Description:  "WeKnoraCloud managed models: chat, embedding, rerank, vlm",
+		Descriptions: map[string]string{"zh-CN": "WeKnoraCloud，模型：chat, embedding, rerank, vlm"},
 		Website:      WeKnoraCloudBaseURL,
 		Icon:         weKnoraCloudIcon,
 		API:          api.APIOpenAICompletions,

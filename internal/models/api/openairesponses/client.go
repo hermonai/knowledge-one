@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 const defaultPath = "/responses"
@@ -31,7 +31,7 @@ func New(cfg Config) *Client {
 // GetModelName returns the wire model name.
 func (c *Client) GetModelName() string { return c.cfg.Endpoint.Model }
 
-// GetModelID returns WeKnora's model identifier.
+// GetModelID returns Hermon Knowledge One's model identifier.
 func (c *Client) GetModelID() string { return c.cfg.Endpoint.ModelID }
 
 // Settings exposes the resolved settings (diagnostics, tests).

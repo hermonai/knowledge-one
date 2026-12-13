@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/hibiken/asynq"
 	"github.com/stretchr/testify/require"
 )

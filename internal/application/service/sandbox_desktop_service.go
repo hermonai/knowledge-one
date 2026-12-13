@@ -15,9 +15,9 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // desktopStartTimeout must exceed start-desktop.sh's own ~40s ceiling

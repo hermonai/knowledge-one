@@ -8,11 +8,11 @@ import (
 	"slices"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/mcp"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/mcp"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // mcpServiceService implements MCPServiceService interface

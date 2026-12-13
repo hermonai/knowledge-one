@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/im"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // Client calls Mattermost REST API v4.

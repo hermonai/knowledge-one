@@ -78,8 +78,8 @@ import (
 	_ "embed"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 //go:embed assets/volcengine.svg
@@ -210,7 +210,7 @@ func newVolcengineProvider() *Definition {
 			// 1024; encoding_format defaults to float and the reference's own
 			// curl sends it. `instructions` is documented too and deliberately
 			// not declared: like Jina's task it changes the document vectors
-			// (Tencent/WeKnora#1401).
+			// (hermon/knowledge-one#1401).
 			Embeddings: api.EmbeddingsCompat{
 				SendEncodingFormat: api.Ptr(true),
 				DimensionsField:    api.Ptr("dimensions"),

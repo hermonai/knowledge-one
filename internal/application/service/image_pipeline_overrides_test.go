@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	werrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/types"
+	werrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

@@ -3,7 +3,7 @@ package embedding
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
 )
 
 // langfuseEmbedder wraps an Embedder and reports each call as a Langfuse

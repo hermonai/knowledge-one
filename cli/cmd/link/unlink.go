@@ -6,9 +6,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/projectlink"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/projectlink"
 )
 
 // unlinkFields enumerates the fields surfaced for `--format json` discovery on
@@ -31,7 +31,7 @@ func NewCmdUnlink() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "unlink",
 		Short: "Remove the directory's knowledge-base binding",
-		Long: `Removes the .weknora/project.yaml that ` + "`kni link`" + ` previously
+		Long: `Removes the .knowledge-one/project.yaml that ` + "`kni link`" + ` previously
 wrote, so subsequent commands no longer auto-resolve --kb from the link.
 
 Walks up from the current directory until a link is found, mirroring the
@@ -77,7 +77,7 @@ is present anywhere in the parent chain.`,
 	cmdutil.AddFormatFlag(cmd, unlinkFields...)
 	cmdutil.AddDryRunFlag(cmd, &opts.DryRun)
 	cmdutil.SetAgentHelp(cmd, cmdutil.AgentHelp{
-		UsedFor: "Remove the .weknora/project.yaml KB binding from the current directory tree. No flags required; walks up from cwd to find the link.",
+		UsedFor: "Remove the .knowledge-one/project.yaml KB binding from the current directory tree. No flags required; walks up from cwd to find the link.",
 		Output:  "envelope.data has project_link_path of the removed file",
 		Examples: []string{
 			"kni unlink",

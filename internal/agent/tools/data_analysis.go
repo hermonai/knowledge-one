@@ -15,12 +15,12 @@ import (
 
 	"github.com/google/uuid"
 
-	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
+	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/utils"
 	pg_query "github.com/pganalyze/pg_query_go/v6"
 )
 
@@ -896,7 +896,7 @@ func (t *DataAnalysisTool) materializeKnowledgeFile(ctx context.Context, knowled
 		suffix = "." + ext
 	}
 
-	tmp, err := os.CreateTemp("", "weknora-data-analysis-*"+suffix)
+	tmp, err := os.CreateTemp("", "knowledge-one-data-analysis-*"+suffix)
 	if err != nil {
 		return "", noop, fmt.Errorf("failed to create temp file: %w", err)
 	}

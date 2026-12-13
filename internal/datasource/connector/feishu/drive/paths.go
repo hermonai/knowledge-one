@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // This file implements the P1 directory mapping for the Drive connector:

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Mode selects how stored files are referenced in an API response.

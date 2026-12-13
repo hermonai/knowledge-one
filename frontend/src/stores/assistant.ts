@@ -105,14 +105,14 @@ export interface AssistantContextAction {
   disabled?: boolean
 }
 
-const SESSION_KEY_PREFIX = 'weknora:assistant-session'
-const VISIBLE_KEY_PREFIX = 'weknora:assistant-visible'
-const MODEL_KEY_PREFIX = 'weknora:assistant-model'
-const ACCESS_KEY_PREFIX = 'weknora:assistant-access'
-const PAGE_ACCESS_KEY_PREFIX = 'weknora:assistant-page-access'
-const LAYOUT_KEY = 'weknora:assistant-layout'
-const WIDTH_KEY = 'weknora:assistant-width'
-const ENTRY_KEY = 'weknora:assistant-entry'
+const SESSION_KEY_PREFIX = 'knowledge-one:assistant-session'
+const VISIBLE_KEY_PREFIX = 'knowledge-one:assistant-visible'
+const MODEL_KEY_PREFIX = 'knowledge-one:assistant-model'
+const ACCESS_KEY_PREFIX = 'knowledge-one:assistant-access'
+const PAGE_ACCESS_KEY_PREFIX = 'knowledge-one:assistant-page-access'
+const LAYOUT_KEY = 'knowledge-one:assistant-layout'
+const WIDTH_KEY = 'knowledge-one:assistant-width'
+const ENTRY_KEY = 'knowledge-one:assistant-entry'
 
 /** Docked pushes the page aside; floating hovers over it. Neither blocks it. */
 export type AssistantLayout = 'docked' | 'floating'
@@ -187,7 +187,7 @@ function hasPageContext(context: Partial<AssistantPageContext>): boolean {
 }
 
 /**
- * Pinia store behind the global WeKnora assistant panel (rendered once in
+ * Pinia store behind the global Hermon Knowledge One assistant panel (rendered once in
  * platform/index.vue). Pages publish what is open through
  * useAssistantPageContext; anything can open the panel with open().
  */

@@ -2,9 +2,9 @@ import 'vitepress'
 
 declare module 'vitepress/dist/client/theme-default/config' {
   export interface ThemeConfig {
-    /** 文档站点展示的 Knowledge One 发布版本（来自仓库根 VERSION） */
-    weknoraVersion?: string
+    /** 文档站点展示的 Hermon Knowledge One 发布版本（来自仓库根 VERSION） */
+    knowledgeOneVersion?: string
     /** Intrinsic screenshot dimensions used to reserve layout before image loading. */
-    weknoraScreenshotSizes?: Record<string, { width: number; height: number }>
+    knowledgeOneScreenshotSizes?: Record<string, { width: number; height: number }>
   }
 }

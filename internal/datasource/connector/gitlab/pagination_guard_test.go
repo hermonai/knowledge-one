@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 	"github.com/stretchr/testify/require"
 )
 

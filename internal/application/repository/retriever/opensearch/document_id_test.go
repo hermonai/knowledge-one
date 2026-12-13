@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // chunkWithQuestions returns the index entries the service layer writes for

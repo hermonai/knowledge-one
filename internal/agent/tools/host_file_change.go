@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // authorizeHostWrite asks once, before any I/O, for a write outside the host

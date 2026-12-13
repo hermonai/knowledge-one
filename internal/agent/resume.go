@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Resume continues a run that was suspended on a prompt, now answered. It

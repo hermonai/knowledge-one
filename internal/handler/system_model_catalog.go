@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/application/service"
 	"github.com/gin-gonic/gin"
 )
 

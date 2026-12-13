@@ -3,9 +3,9 @@ package handler
 import (
 	"context"
 
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 // requireTaskProgressTenant ensures async task progress endpoints only

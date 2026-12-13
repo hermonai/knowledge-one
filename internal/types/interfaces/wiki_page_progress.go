@@ -3,7 +3,7 @@ package interfaces
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // WikiPageProgressFinisher 补齐已提交页面的派生收尾，不重新生成或覆盖页面正文。

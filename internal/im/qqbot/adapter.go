@@ -10,7 +10,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/im"
 )
 
 var _ im.Adapter = (*Adapter)(nil)

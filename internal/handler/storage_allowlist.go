@@ -1,6 +1,6 @@
 package handler
 
-import "github.com/hermonai/knowledge-one/internal/storageallowlist"
+import "github.com/hermon/knowledge-one/internal/storageallowlist"
 
 func getSupportedStorageProviders() []string {
 	return storageallowlist.Supported()

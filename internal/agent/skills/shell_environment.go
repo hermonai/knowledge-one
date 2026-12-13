@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // PrepareShellEnvironment attaches an allowed, installed skill's runtime to

@@ -12,7 +12,7 @@ import zh from '../../../i18n/locales/zh-CN'
 const REAL_COMPONENTS = [
   'ToolResultRenderer.vue',
   'OperationsResult.vue',
-  'WeKnoraDocResult.vue',
+  'KnowledgeOneDocResult.vue',
   'CatalogValue.vue',
   'DocMarkdown.vue',
 ]
@@ -110,7 +110,7 @@ test('operation results show localized names and retain IDs as tooltips', async 
 
 test('product docs render pages, sections, and markdown instead of raw JSON', async () => {
   const search = await render({
-    displayType: 'search_weknora_docs',
+    displayType: 'search_knowledge_one_docs',
     success: true,
     output: JSON.stringify({
       results: [{
@@ -125,7 +125,7 @@ test('product docs render pages, sections, and markdown instead of raw JSON', as
   assert.doesNotMatch(search, /javascript:|fallback-output|<script>/)
 
   const read = await render({
-    displayType: 'read_weknora_doc',
+    displayType: 'read_knowledge_one_doc',
     success: true,
     output: JSON.stringify({
       title: 'Wiki',

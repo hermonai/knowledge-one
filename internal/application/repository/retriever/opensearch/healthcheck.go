@@ -3,7 +3,7 @@ package opensearch
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // TestConnection verifies an OpenSearch cluster is reachable, runs a

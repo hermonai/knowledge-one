@@ -69,12 +69,12 @@ func TestSQLiteWikiIngestProgressMigrationRoundTrip(t *testing.T) {
 // TestPostgresWikiIngestProgressMigrationSQLRoundTrip uses only an isolated
 // schema and the real queue/migration SQL. It does not claim full extension-chain coverage.
 func TestPostgresWikiIngestProgressMigrationSQLRoundTrip(t *testing.T) {
-	dsn := os.Getenv("WEKNORA_MIGRATION_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		dsn = os.Getenv("WEKNORA_REPOSITORY_TEST_POSTGRES_DSN")
+		dsn = os.Getenv("KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 	}
 	if dsn == "" {
-		t.Skip("set an isolated WEKNORA_MIGRATION_TEST_POSTGRES_DSN or WEKNORA_REPOSITORY_TEST_POSTGRES_DSN")
+		t.Skip("set an isolated KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN or KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 	}
 	root := sqliteRepoRoot(t)
 	db, err := sql.Open("postgres", dsn)

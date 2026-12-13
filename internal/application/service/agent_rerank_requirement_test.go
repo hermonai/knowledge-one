@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -71,9 +71,9 @@ func TestAgentRequiresRerankModel(t *testing.T) {
 
 // The assistant searches knowledge bases but cannot be given a rerank model,
 // so it must take the workspace's instead of failing every run.
-func TestWeKnoraAssistantTakesWorkspaceRerankModel(t *testing.T) {
+func TestKnowledgeOneAssistantTakesWorkspaceRerankModel(t *testing.T) {
 	require.NoError(t, types.LoadBuiltinAgentsConfig(filepath.Join("..", "..", "..", "config")))
-	agent := types.GetBuiltinAgent(types.BuiltinWeKnoraAssistantID, 1)
+	agent := types.GetBuiltinAgent(types.BuiltinKnowledgeOneAssistantID, 1)
 	require.NotNil(t, agent)
 	assert.True(t, agentRequiresRerankModel(agent))
 	assert.Empty(t, agent.Config.RerankModelID)

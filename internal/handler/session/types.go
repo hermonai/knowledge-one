@@ -1,7 +1,7 @@
 package session
 
 import (
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // CreateSessionRequest represents a request to create a new session
@@ -86,9 +86,9 @@ type CreateKnowledgeQARequest struct {
 	SuggestionAttribution *types.SuggestionAttribution `json:"suggestion_attribution,omitempty"`
 	// QuestionOrigin is the knowledge source of a picked suggested question.
 	QuestionOrigin *types.QuestionOrigin `json:"question_origin,omitempty"`
-	// PageContext is the WeKnora page the user has open (agent mode only).
+	// PageContext is the Hermon Knowledge One page the user has open (agent mode only).
 	PageContext *types.PageContext `json:"page_context,omitempty"`
-	// AssistantAccess is the WeKnora assistant access level: read_only,
+	// AssistantAccess is the Hermon Knowledge One assistant access level: read_only,
 	// confirm or auto_write. The workspace ceiling caps it; other agents
 	// ignore it.
 	AssistantAccess types.AssistantAccessLevel `json:"assistant_access,omitempty"`

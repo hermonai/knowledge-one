@@ -3,8 +3,8 @@ package chatpipeline
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/searchutil"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/searchutil"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // expandShortContextWithNeighbors expands the short context with neighbors.

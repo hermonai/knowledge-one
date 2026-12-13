@@ -10,20 +10,20 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/collaboration"
-	"github.com/hermonai/knowledge-one/internal/agent/compaction"
-	"github.com/hermonai/knowledge-one/internal/agent/skills"
-	agenttoken "github.com/hermonai/knowledge-one/internal/agent/token"
-	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/common"
-	appconfig "github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/modelcontext"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/collaboration"
+	"github.com/hermon/knowledge-one/internal/agent/compaction"
+	"github.com/hermon/knowledge-one/internal/agent/skills"
+	agenttoken "github.com/hermon/knowledge-one/internal/agent/token"
+	agenttools "github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/common"
+	appconfig "github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/modelcontext"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // langfuseQueryPreview caps the query length we ship as the agent.execute
@@ -169,7 +169,7 @@ func (e *AgentEngine) SetQuestionOrigin(origin *QuestionOriginInfo) {
 	e.questionOrigin = origin
 }
 
-// SetPageContext records the WeKnora page the user has open for this turn;
+// SetPageContext records the Hermon Knowledge One page the user has open for this turn;
 // nil clears it.
 func (e *AgentEngine) SetPageContext(page *PageContextInfo) {
 	e.pageContext = page
@@ -365,7 +365,7 @@ func (e *AgentEngine) deltaStart(messages []chat.Message) int {
 }
 
 // contextTokensFromUsage reduces a usage report to the size of the context it
-// describes. Cache counters are not added in: WeKnora normalizes PromptTokens
+// describes. Cache counters are not added in: Hermon Knowledge One normalizes PromptTokens
 // to the provider's full input count, with read/write/miss as descriptive
 // subsets of it (see types.TokenUsage.SetPromptCacheUsage).
 func contextTokensFromUsage(usage types.TokenUsage) int {

@@ -3,7 +3,7 @@ package runtime
 import (
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api"
 )
 
 // inferAPIFromURL preserves protocol selection for legacy URLs.

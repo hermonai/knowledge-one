@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/config"
 	"github.com/stretchr/testify/require"
 	"gopkg.in/yaml.v3"
 )

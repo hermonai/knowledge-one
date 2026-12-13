@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/hermonai/knowledge-one/internal/models/utils"
+	"github.com/hermon/knowledge-one/internal/models/utils"
 	"github.com/panjf2000/ants/v2"
 )
 

@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/drive"
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/wiki"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/drive"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/wiki"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/hibiken/asynq"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -359,7 +359,7 @@ func runFeishuSyncRound(
 }
 
 // TestProcessSync_FeishuDeletedDirectlySelectedNodeSkipsAndSyncsRemaining
-// reproduces Tencent/WeKnora#5633 end-to-end through DataSourceService and the
+// reproduces hermon/knowledge-one#5633 end-to-end through DataSourceService and the
 // real Feishu Wiki connector:
 //  1. Directly select doc A and doc B, sync once -> both created in KB.
 //  2. Delete doc A in Feishu (HTTP 400 code=131005 "not found: node has been

@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 // noWait replaces the package sleep with a recorder so tests never wait.

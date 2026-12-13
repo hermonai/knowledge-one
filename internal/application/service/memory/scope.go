@@ -7,8 +7,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // ErrNoMemoryScope means the request carries no principal we can attribute

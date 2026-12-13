@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/agent/operations"
+	"github.com/hermon/knowledge-one/internal/agent/operations"
 )
 
 func syncAndSearchDetail(op operations.Operation, params map[string]json.RawMessage) []string {

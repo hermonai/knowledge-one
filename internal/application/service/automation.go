@@ -9,13 +9,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	"github.com/hermonai/knowledge-one/internal/agent/policy"
-	"github.com/hermonai/knowledge-one/internal/automation"
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	"github.com/hermon/knowledge-one/internal/agent/policy"
+	"github.com/hermon/knowledge-one/internal/automation"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 )
@@ -392,9 +392,9 @@ func (s *AutomationService) validate(ctx context.Context, a *types.Automation) (
 // runnableAssistant loads the workspace assistant, the sole automation executor.
 // Tasks may ask it to delegate work to other agents through the instruction.
 func (s *AutomationService) runnableAssistant(ctx context.Context) (*types.CustomAgent, error) {
-	assistant, err := s.agents.GetAgentByID(ctx, types.BuiltinWeKnoraAssistantID)
+	assistant, err := s.agents.GetAgentByID(ctx, types.BuiltinKnowledgeOneAssistantID)
 	if err != nil || assistant == nil || !types.GrantsOperationCatalog(assistant) || !assistant.IsAgentMode() {
-		return nil, errors.New("the WeKnora assistant is unavailable in this workspace")
+		return nil, errors.New("the Hermon Knowledge One assistant is unavailable in this workspace")
 	}
 	return assistant, nil
 }

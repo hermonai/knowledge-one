@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/providers"
-	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
-	"github.com/hermonai/knowledge-one/internal/models/utils/ollama"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/providers"
+	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
+	"github.com/hermon/knowledge-one/internal/models/utils/ollama"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // ErrTruncatedCompletion means the model exhausted its output budget

@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/background/backgroundtest"
-	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/background/backgroundtest"
+	"github.com/hermon/knowledge-one/internal/sandbox/admission"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/alicebob/miniredis/v2"
 	"github.com/stretchr/testify/require"
 )
@@ -30,8 +30,8 @@ func TestRedisActivityRegistryContract(t *testing.T) {
 func TestRedisActivityRegistryUsesBindingHashTag(t *testing.T) {
 	store, _, _ := newRedisBindingTestStore(t)
 	key := SessionSandboxKey{TenantID: 7, SessionID: "s1"}
-	require.Equal(t, "weknora:sandbox:session:{test:7:s1}:activity", store.activityKey(key))
-	require.Equal(t, "weknora:sandbox:session:{test:7:s1}:turn", store.turnKey(key))
+	require.Equal(t, "knowledge-one:sandbox:session:{test:7:s1}:activity", store.activityKey(key))
+	require.Equal(t, "knowledge-one:sandbox:session:{test:7:s1}:turn", store.turnKey(key))
 }
 
 func TestRedisActivityRegistryRejectsInvalidSession(t *testing.T) {
@@ -52,9 +52,9 @@ func newSharedActivityManagers(
 	allocs := newFakeAllocations(userAssignmentFor(userSessionA), userAssignmentFor(userSessionB))
 	remote := newFakeRemoteClient(SandboxTypeCube)
 	h1 := newUserManagerHarnessWithDirectory(t, remote, store,
-		admission.NewRedis(client, "weknora:sandbox:user:"), allocs, store.namespace)
+		admission.NewRedis(client, "knowledge-one:sandbox:user:"), allocs, store.namespace)
 	h2 := newUserManagerHarnessWithDirectory(t, remote, other,
-		admission.NewRedis(client, "weknora:sandbox:user:"), allocs, store.namespace)
+		admission.NewRedis(client, "knowledge-one:sandbox:user:"), allocs, store.namespace)
 	return h1, h2, NewRedisActivityRegistry(store).WithAllocations(allocs), mini
 }
 

@@ -13,7 +13,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api"
 )
 
 // Config is everything the client needs, already resolved by the api.

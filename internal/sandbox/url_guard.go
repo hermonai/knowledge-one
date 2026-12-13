@@ -30,8 +30,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/ipclass"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/ipclass"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 // ErrUnsafeOutboundURL is returned for any endpoint that uses an unsupported

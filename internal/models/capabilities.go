@@ -1,6 +1,6 @@
 package models
 
-import "github.com/hermonai/knowledge-one/internal/models/api"
+import "github.com/hermon/knowledge-one/internal/models/api"
 
 // Capabilities is the UI-facing summary of a resolved model.
 type Capabilities struct {

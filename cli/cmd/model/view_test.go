@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 type fakeViewSvc struct {

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	webfetch "github.com/hermonai/knowledge-one/internal/infrastructure/web_fetch"
-	"github.com/hermonai/knowledge-one/internal/types"
+	webfetch "github.com/hermon/knowledge-one/internal/infrastructure/web_fetch"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func TestFetchLocalRejectsEmptyURL(t *testing.T) {

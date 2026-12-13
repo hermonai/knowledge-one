@@ -1,8 +1,8 @@
-# Knowledge One CLI（kni 命令行工具）
+# Hermon Knowledge One CLI（kni 命令行工具）
 
-Knowledge One CLI（命令名 `kni`）用于管理知识库与文档、执行检索和流式问答。交互使用可选择可读输出，脚本和 AI Agent 可使用 JSON 响应、类型化错误、`--dry-run` 预演及 `kni schema` 契约查询；`kni mcp serve` 提供 MCP 服务。
+Hermon Knowledge One CLI（命令名 `kni`）用于管理知识库与文档、执行检索和流式问答。交互使用可选择可读输出，脚本和 AI Agent 可使用 JSON 响应、类型化错误、`--dry-run` 预演及 `kni schema` 契约查询；`kni mcp serve` 提供 MCP 服务。
 
-源码位于 `cli/`，是独立的 Go module（`github.com/Tencent/WeKnora/cli`），源码构建需要 Go 1.26+。命令入口为 `cli/cmd/root.go`。
+源码位于 `cli/`，是独立的 Go module（`github.com/hermon/knowledge-one/cli`），源码构建需要 Go 1.26+。命令入口为 `cli/cmd/root.go`。
 
 自 v0.8.2 起，控制台「设置 → 发布集成 → CLI」提供接入引导页，按当前部署生成可复制的命令：
 
@@ -38,11 +38,11 @@ flowchart TB
         F["cmdutil.Factory<br/>(惰性构建 Config / Client / Secrets / Prompter)"]
         C["config<br/>config.yaml 多 profile"]
         S["secrets<br/>OS keyring / 0600 文件回退"]
-        P["projectlink<br/>.weknora/project.yaml"]
+        P["projectlink<br/>.knowledge-one/project.yaml"]
         O["output + format<br/>JSON envelope / NDJSON / jq"]
     end
 
-    SRV["Knowledge One Server<br/>(REST API + SSE)"]
+    SRV["Hermon Knowledge One Server<br/>(REST API + SSE)"]
 
     R --> groups
     groups --> F
@@ -50,7 +50,7 @@ flowchart TB
     F --> S
     F --> P
     groups --> O
-    F -->|"SDK client (github.com/Tencent/WeKnora/client)"| SRV
+    F -->|"SDK client (github.com/hermon/knowledge-one/client)"| SRV
 ```
 
 ---
@@ -62,8 +62,8 @@ flowchart TB
 目前受支持的安装方式是从源码构建，尚未提供预编译二进制或 `go install` 安装方式。
 
 ```bash
-git clone https://github.com/Tencent/WeKnora.git
-cd Knowledge One/cli
+git clone https://github.com/hermon/knowledge-one.git
+cd knowledge-one/cli
 go build -o kni .
 sudo mv kni /usr/local/bin/   # 或放到任意 $PATH 目录
 ```
@@ -74,7 +74,7 @@ sudo mv kni /usr/local/bin/   # 或放到任意 $PATH 目录
 
 | target | 作用 |
 |---|---|
-| `make build` | 编译到 `./bin/weknora`，注入 `git describe` 版本、commit 短哈希与构建时间 |
+| `make build` | 编译到 `./bin/kni`，注入 `git describe` 版本、commit 短哈希与构建时间 |
 | `make test` | `go test ./...` |
 | `make test-coverage` | 测试并输出覆盖率报告 |
 | `make lint` | `go vet ./...` |
@@ -89,7 +89,7 @@ sudo mv kni /usr/local/bin/   # 或放到任意 $PATH 目录
 
 ### 配置文件与路径
 
-用户级配置由 `cli/internal/config/config.go` 管理，路径为 `$XDG_CONFIG_HOME/weknora/config.yaml`（`XDG_CONFIG_HOME` 未设置时为 `~/.config/weknora/config.yaml`；路径解析见 `cli/internal/xdg/xdg.go`，在所有操作系统上都遵循 XDG 变量，包括 macOS）。写入使用原子写（临时文件 + rename），权限 0600。
+用户级配置由 `cli/internal/config/config.go` 管理，路径为 `$XDG_CONFIG_HOME/knowledge-one/config.yaml`（`XDG_CONFIG_HOME` 未设置时为 `~/.config/knowledge-one/config.yaml`；路径解析见 `cli/internal/xdg/xdg.go`，在所有操作系统上都遵循 XDG 变量，包括 macOS）。写入使用原子写（临时文件 + rename），权限 0600。
 
 on-disk schema（`config.Config` / `config.Profile`）：
 
@@ -114,14 +114,14 @@ defaults:
 凭证**不写入 config.yaml**，只存引用（ref）。`cli/internal/secrets/` 提供两种后端：
 
 - **KeyringStore**：OS 钥匙串（macOS Keychain / Linux keyring），命名空间 `kni:<profile>:<key>`，key 为 `access` / `refresh` / `api_key`；
-- **FileStore**：钥匙串不可用时（headless CI、无 DBus 的 WSL、容器）回退到 `$XDG_CONFIG_HOME/weknora/secrets/<profile>/<key>` 的 0600 明文文件，`auth login` 会在 stderr 打印一次性警告。
+- **FileStore**：钥匙串不可用时（headless CI、无 DBus 的 WSL、容器）回退到 `$XDG_CONFIG_HOME/knowledge-one/secrets/<profile>/<key>` 的 0600 明文文件，`auth login` 会在 stderr 打印一次性警告。
 
 ### 多 Profile 切换与解析优先级
 
 Profile 的解析链在 `cli/internal/cmdutil/factory.go`（`Factory.ActiveProfile`）中实现，优先级从高到低：
 
 1. 全局 `--profile <name>` flag（仅本次调用生效，不写盘）；
-2. 环境变量 `WEKNORA_PROFILE`；
+2. 环境变量 `KNOWLEDGE_ONE_PROFILE`；
 3. `config.yaml` 中的 `current_profile`（由 `kni profile use` 持久化切换）。
 
 ### 无状态环境变量凭证（headless / CI / Agent 路径）
@@ -130,22 +130,22 @@ Profile 的解析链在 `cli/internal/cmdutil/factory.go`（`Factory.ActiveProfi
 
 | 环境变量 | 作用 |
 |---|---|
-| `WEKNORA_TOKEN` | Bearer JWT（优先于 `WEKNORA_API_KEY`） |
-| `WEKNORA_API_KEY` | API key |
-| `WEKNORA_HOST` | 服务器地址（未设置时回退到激活 profile 的 host） |
-| `WEKNORA_PROFILE` | 覆盖激活 profile |
-| `WEKNORA_KB_ID` | 显式指定知识库 id |
-| `WEKNORA_FORMAT` | 默认输出格式（text / json / ndjson） |
-| `WEKNORA_LOG_LEVEL` | SDK 日志级别（error / warn / info / debug） |
-| `WEKNORA_AGENT_HELP=1` | `--help` 时输出机器可读的 AgentHelp JSON（`cli/internal/cmdutil/agenthelp.go`） |
+| `KNOWLEDGE_ONE_TOKEN` | Bearer JWT（优先于 `KNOWLEDGE_ONE_API_KEY`） |
+| `KNOWLEDGE_ONE_API_KEY` | API key |
+| `KNOWLEDGE_ONE_HOST` | 服务器地址（未设置时回退到激活 profile 的 host） |
+| `KNOWLEDGE_ONE_PROFILE` | 覆盖激活 profile |
+| `KNOWLEDGE_ONE_KB_ID` | 显式指定知识库 id |
+| `KNOWLEDGE_ONE_FORMAT` | 默认输出格式（text / json / ndjson） |
+| `KNOWLEDGE_ONE_LOG_LEVEL` | SDK 日志级别（error / warn / info / debug） |
+| `KNOWLEDGE_ONE_AGENT_HELP=1` | `--help` 时输出机器可读的 AgentHelp JSON（`cli/internal/cmdutil/agenthelp.go`） |
 
 ### 知识库（--kb）解析链
 
 需要知识库作用域的命令（chat、doc、chunk、search chunks/docs 等）通过 `Factory.ResolveKB` 按 4 级回退解析（`cli/internal/cmdutil/factory.go`）：
 
 1. `--kb` flag（UUID 直接透传；名称则经 `ListKnowledgeBases` 做名称 → id 查找，见 `cli/internal/cmdutil/kb.go`）；
-2. `WEKNORA_KB_ID` 环境变量；
-3. 项目链接文件 `.weknora/project.yaml`（由 `kni link` 写入，从当前目录向上逐级查找，最多 64 层，见 `cli/internal/projectlink/projectlink.go`）；
+2. `KNOWLEDGE_ONE_KB_ID` 环境变量；
+3. 项目链接文件 `.knowledge-one/project.yaml`（由 `kni link` 写入，从当前目录向上逐级查找，最多 64 层，见 `cli/internal/projectlink/projectlink.go`）；
 4. 均未命中则报 `local.kb_id_required` 错误。
 
 JWT profile（同时持有 access + refresh token）会自动获得 401 透明刷新传输层（`AuthRetryTransport`）：首个 401 触发 `/api/v1/auth/refresh` 并重放原请求；API key profile 与环境变量凭证不做刷新。
@@ -158,7 +158,7 @@ JWT profile（同时持有 access + refresh token）会自动获得 401 透明�
 
 | Flag | 简写 | 说明 |
 |---|---|---|
-| `--format` | | 输出格式：`text` \| `json` \| `ndjson`。**默认 `json`**（与是否 TTY 无关，agent-first 设计；人类可显式 `--format text`）。环境变量 `WEKNORA_FORMAT` 可设默认，优先级：`--format` > `WEKNORA_FORMAT` > 默认 json |
+| `--format` | | 输出格式：`text` \| `json` \| `ndjson`。**默认 `json`**（与是否 TTY 无关，agent-first 设计；人类可显式 `--format text`）。环境变量 `KNOWLEDGE_ONE_FORMAT` 可设默认，优先级：`--format` > `KNOWLEDGE_ONE_FORMAT` > 默认 json |
 | `--jq` | `-q` | 用 jq 表达式过滤 JSON 输出（要求 `--format json|ndjson`；与显式 `--format text` 组合报错） |
 | `--profile` | | 本次调用覆盖激活 profile（不写盘） |
 | `--log-level` | | SDK 调试日志级别：error \| warn \| info \| debug |
@@ -211,7 +211,7 @@ JWT profile（同时持有 access + refresh token）会自动获得 401 透明�
 ### 机器自省
 
 - `kni schema`（`cli/cmd/schema.go`）：无参数列出所有叶子命令 + 用途索引；`kni schema kb create` 输出单个命令的完整契约（used_for、flags、examples、output、risk）；
-- `WEKNORA_AGENT_HELP=1 kni <cmd> --help`：输出同源的 AgentHelp JSON；
+- `KNOWLEDGE_ONE_AGENT_HELP=1 kni <cmd> --help`：输出同源的 AgentHelp JSON；
 - 未知子命令输出类型化 `input.unknown_subcommand` envelope，含 `suggestions`（did-you-mean）与可用子命令列表。
 
 ---
@@ -249,7 +249,7 @@ kni profile list --format json
 
 ```bash
 kni auth login                                    # 交互式（TTY）
-echo "$WEKNORA_API_KEY" | kni auth login --with-token   # 非交互 / agent
+echo "$KNOWLEDGE_ONE_API_KEY" | kni auth login --with-token   # 非交互 / agent
 kni auth status --format json
 ```
 
@@ -271,7 +271,7 @@ kni config view --format json --jq '.data.kb_source'
 
 | 命令 | Use | 说明 |
 |---|---|---|
-| link | `link [kb]` | 在当前目录写 `.weknora/project.yaml`，绑定 KB（位置参数或 `--kb`，等价；TTY 下不传参进入交互选择；已有链接直接覆盖）。支持 `--dry-run` |
+| link | `link [kb]` | 在当前目录写 `.knowledge-one/project.yaml`，绑定 KB（位置参数或 `--kb`，等价；TTY 下不传参进入交互选择；已有链接直接覆盖）。支持 `--dry-run` |
 | unlink | `unlink` | 删除当前目录的 KB 绑定 |
 
 ```bash
@@ -466,7 +466,7 @@ kni skills install --dir ~/.claude/skills --force
 
 单命令：`doctor`。运行 4 项检查：base URL 可达性、认证、服务器版本兼容、凭证存储。每项状态为 `ok / warn / fail / skip`；任一 `fail` → 退出码 1（JSON 数据仍会输出）；仅 warn → 退出码 0 但 `summary.all_passed=false`。
 
-flag：`--no-cache`（绕过 `$XDG_CACHE_HOME/weknora/server-info.yaml` 缓存强制重探测）、`--offline`（跳过网络检查，仅验本地钥匙串/文件存储）。
+flag：`--no-cache`（绕过 `$XDG_CACHE_HOME/knowledge-one/server-info.yaml` 缓存强制重探测）、`--offline`（跳过网络检查，仅验本地钥匙串/文件存储）。
 
 ```bash
 kni doctor --format json --jq '.data.summary.all_passed'
@@ -497,11 +497,11 @@ kni doctor --format json --jq '.data.summary.all_passed'
 
 ```bash
 cd cli
-WEKNORA_E2E_HOST=https://kb.example.com WEKNORA_E2E_TOKEN=eyJ... \
+KNOWLEDGE_ONE_E2E_HOST=https://kb.example.com KNOWLEDGE_ONE_E2E_TOKEN=eyJ... \
   go test -tags=acceptance_e2e -v ./acceptance/e2e/...
 ```
 
-`TestRAGFullLoop` 编译真实 CLI 二进制，通过 `WEKNORA_HOST`/`WEKNORA_TOKEN` 环境变量凭证路径（验证了无钥匙串的 headless 认证链路）驱动完整 RAG 闭环：**kb create（带模型绑定）→ doc upload → doc wait（等待索引）→ search → chat**，每一步解析上一步的 JSON envelope 提取 id，同时校验功能行为与 wire 契约稳定性；临时 KB 通过 `t.Cleanup` 保证测试失败也会清理。
+`TestRAGFullLoop` 编译真实 CLI 二进制，通过 `KNOWLEDGE_ONE_HOST`/`KNOWLEDGE_ONE_TOKEN` 环境变量凭证路径（验证了无钥匙串的 headless 认证链路）驱动完整 RAG 闭环：**kb create（带模型绑定）→ doc upload → doc wait（等待索引）→ search → chat**，每一步解析上一步的 JSON envelope 提取 id，同时校验功能行为与 wire 契约稳定性；临时 KB 通过 `t.Cleanup` 保证测试失败也会清理。
 
 此外 `cli/cmd/` 下还有横切的树级测试（非 acceptance 目录，但同样约束整树行为）：`required_positional_coverage_test.go`、`dryrun_coverage_test.go`、`agenthelp_coverage_test.go`、`root_unknown_subcommand_test.go` 等，确保每个叶子命令的位置参数校验、`--dry-run` 支持、AgentHelp 元数据与未知子命令处理全覆盖。
 

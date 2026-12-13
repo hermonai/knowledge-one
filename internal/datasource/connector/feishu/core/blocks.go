@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // Feishu docx block_type integer enum (subset this connector handles).

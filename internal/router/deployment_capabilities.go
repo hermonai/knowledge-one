@@ -1,9 +1,9 @@
 package router
 
 import (
-	"github.com/hermonai/knowledge-one/internal/handler"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/handler"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
 )
 
 func deploymentCapabilitiesFromRouter(params RouterParams) handler.DeploymentCapabilitiesData {

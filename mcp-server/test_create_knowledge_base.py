@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-import weknora_mcp_server as srv
+import knowledge_one_mcp_server as srv
 
 
 class CreateKnowledgeBaseTest(unittest.TestCase):

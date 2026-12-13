@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/handler"
+	"github.com/hermon/knowledge-one/internal/handler"
 )
 
 // RegisterChunkerDebugRoutes wires the read-only chunker preview endpoint

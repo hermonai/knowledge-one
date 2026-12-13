@@ -9,8 +9,8 @@ import (
 	"github.com/opensearch-project/opensearch-go/v4"
 	osapi "github.com/opensearch-project/opensearch-go/v4/opensearchapi"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/types"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // NewOpenSearchClient builds a TLS-hardened, pool-tuned *osapi.Client for

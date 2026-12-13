@@ -1,4 +1,4 @@
-// Package service provides business logic implementations for WeKnora application
+// Package service provides business logic implementations for Hermon Knowledge One application
 // This package contains service layer implementations that coordinate between
 // repositories and handlers, applying business rules and transaction management
 package service
@@ -14,12 +14,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/application/service/retriever"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/searchutil"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/application/service/retriever"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/searchutil"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/google/uuid"
 )
 

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // NewFactory returns an im.AdapterFactory for WeCom channels.

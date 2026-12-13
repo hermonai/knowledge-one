@@ -16,14 +16,14 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	apprepo "github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/searchutil"
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent"
+	apprepo "github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/searchutil"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 	"github.com/redis/go-redis/v9"
@@ -2886,7 +2886,7 @@ func (s *wikiIngestService) generateWithTemplateResult(
 			{Role: "system", Content: systemPrompt},
 			{Role: "user", Content: prompt},
 		}
-		rewriteLimit, _ = strconv.Atoi(strings.TrimSpace(os.Getenv("WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES")))
+		rewriteLimit, _ = strconv.Atoi(strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_WIKI_REWRITE_MAX_INPUT_BYTES")))
 	} else {
 		messages[0].Content = types.AppendCustomPromptInstructions(
 			prompt, maskedData["CustomInstructions"], maskedData["InstructionScope"],
@@ -2942,7 +2942,7 @@ func (s *wikiIngestService) generateWithTemplateResult(
 				}
 				if size > rewriteLimit {
 					return nil, fmt.Errorf(
-						"%w: wiki rewrite input is %d bytes, exceeding WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES (%d)",
+						"%w: wiki rewrite input is %d bytes, exceeding KNOWLEDGE_ONE_WIKI_REWRITE_MAX_INPUT_BYTES (%d)",
 						errWikiInputLimit, size, rewriteLimit)
 				}
 			}

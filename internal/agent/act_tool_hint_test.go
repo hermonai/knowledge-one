@@ -5,7 +5,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
+	agenttools "github.com/hermon/knowledge-one/internal/agent/tools"
 	"github.com/stretchr/testify/require"
 )
 

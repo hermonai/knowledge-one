@@ -12,7 +12,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/localsandbox/core"
+	"github.com/hermon/knowledge-one/internal/localsandbox/core"
 )
 
 func darwinFixture(t *testing.T) (core.Backend, core.Policy, string) {
@@ -346,7 +346,7 @@ func TestSeatbeltPolicyFromBuilderRunsLoginShell(t *testing.T) {
 
 	home, err := filepath.EvalSymlinks(t.TempDir())
 	require.NoError(t, err)
-	workspace := filepath.Join(home, "Documents", "WeKnora", "s1")
+	workspace := filepath.Join(home, "Documents", "Hermon Knowledge One", "s1")
 	require.NoError(t, os.MkdirAll(workspace, 0o755))
 	secretProfile := []byte("export AWS_SECRET_ACCESS_KEY=super-secret\n")
 	require.NoError(t, os.WriteFile(filepath.Join(home, ".profile"), secretProfile, 0o644))
@@ -539,14 +539,14 @@ func TestSeatbeltAllowsTmpAndDeniesVarFolders(t *testing.T) {
 
 	home, err := filepath.EvalSymlinks(t.TempDir())
 	require.NoError(t, err)
-	workspace := filepath.Join(home, "Documents", "WeKnora", "s1")
+	workspace := filepath.Join(home, "Documents", "Hermon Knowledge One", "s1")
 	require.NoError(t, os.MkdirAll(workspace, 0o755))
 
-	tmpSecret := filepath.Join("/tmp", "weknora-seatbelt-"+t.Name())
+	tmpSecret := filepath.Join("/tmp", "knowledge-one-seatbelt-"+t.Name())
 	require.NoError(t, os.WriteFile(tmpSecret, []byte("TMPSECRET"), 0o600))
 	t.Cleanup(func() { _ = os.Remove(tmpSecret) })
 
-	vfSecret := filepath.Join(os.TempDir(), "weknora-seatbelt-"+t.Name())
+	vfSecret := filepath.Join(os.TempDir(), "knowledge-one-seatbelt-"+t.Name())
 	require.NoError(t, os.WriteFile(vfSecret, []byte("VFSECRET"), 0o600))
 	t.Cleanup(func() { _ = os.Remove(vfSecret) })
 
@@ -568,7 +568,7 @@ func TestSeatbeltAllowsTmpAndDeniesVarFolders(t *testing.T) {
 	require.Equal(t, 0, status.Code, out)
 	require.Contains(t, out, "TMPSECRET")
 
-	tmpOut := filepath.Join("/tmp", "weknora-seatbelt-out-"+t.Name())
+	tmpOut := filepath.Join("/tmp", "knowledge-one-seatbelt-out-"+t.Name())
 	t.Cleanup(func() { _ = os.Remove(tmpOut) })
 	status, out = runSandboxedArgv(t, backend, p, append(noProfile, `echo from-sandbox > `+tmpOut+` && cat `+tmpOut), env)
 	require.Equal(t, 0, status.Code, out)
@@ -593,7 +593,7 @@ func TestSeatbeltPrepareResolvesTmpAlias(t *testing.T) {
 	backend, err := New()
 	require.NoError(t, err)
 
-	logical, err := os.MkdirTemp("/tmp", "weknora-seatbelt-")
+	logical, err := os.MkdirTemp("/tmp", "knowledge-one-seatbelt-")
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = os.RemoveAll(logical) })
 

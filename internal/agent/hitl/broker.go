@@ -19,18 +19,18 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
 )
 
 // pubsubChannelBase is the Redis channel prefix used to wake the replica that
 // holds a waiter after another replica recorded the answer. The actual
-// channel is suffixed with WEKNORA_REDIS_NAMESPACE (when set) so multiple
+// channel is suffixed with KNOWLEDGE_ONE_REDIS_NAMESPACE (when set) so multiple
 // deployments sharing the same Redis don't cross-talk.
-const pubsubChannelBase = "weknora:agent_prompt:wake"
+const pubsubChannelBase = "knowledge-one:agent_prompt:wake"
 
 // instanceID identifies this process for pub/sub wake-up suppression.
 var instanceID = uuid.New().String()
@@ -706,7 +706,7 @@ type wakeMessage struct {
 }
 
 func pubsubChannel() string {
-	if ns := strings.TrimSpace(os.Getenv("WEKNORA_REDIS_NAMESPACE")); ns != "" {
+	if ns := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_REDIS_NAMESPACE")); ns != "" {
 		return pubsubChannelBase + ":" + ns
 	}
 	return pubsubChannelBase

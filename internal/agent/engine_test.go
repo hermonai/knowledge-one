@@ -10,14 +10,14 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/agent/compaction"
-	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/modelcontext"
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/compaction"
+	agenttools "github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/modelcontext"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -181,7 +181,7 @@ func TestStreamLLMSummarySlugSurvivesDocumentCompaction(t *testing.T) {
 
 	toolMsg := chat.Message{
 		Role:    "tool",
-		Content: `<link>[[` + summarySlug + `|Weknora 试错记录.md - Summary]]</link>`,
+		Content: `<link>[[` + summarySlug + `|Hermon Knowledge One 试错记录.md - Summary]]</link>`,
 	}
 	result, err := engine.streamLLMToEventBus(context.Background(),
 		[]chat.Message{toolMsg}, nil, nil)
@@ -215,7 +215,7 @@ func TestStreamMCPAnswerRejectsUnretrievedKnowledgeCitations(t *testing.T) {
 	engine := newTestEngine(t, model)
 	engine.knowledgeBasesInfo = []*KnowledgeBaseInfo{{
 		ID: "faq-kb", Name: "FAQ TEST", Type: "faq", RecentDocs: []RecentDocInfo{
-			{ChunkID: "faq-1", Title: "什么是 WeKnora？", FAQStandardQuestion: "什么是 WeKnora？"},
+			{ChunkID: "faq-1", Title: "什么是 Hermon Knowledge One？", FAQStandardQuestion: "什么是 Hermon Knowledge One？"},
 			{ChunkID: "faq-2", Title: "如何创建知识库？", FAQStandardQuestion: "如何创建知识库？"},
 		},
 	}}

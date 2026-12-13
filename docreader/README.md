@@ -1,6 +1,6 @@
 # DocReader Service
 
-DocReader 是 WeKnora 项目中负责文档解析和处理的 gRPC 服务。它支持多种文档格式的读取、OCR 识别、多模态处理等功能。
+DocReader 是 Hermon Knowledge One 项目中负责文档解析和处理的 gRPC 服务。它支持多种文档格式的读取、OCR 识别、多模态处理等功能。
 
 ## 文档归档限制
 
@@ -12,7 +12,7 @@ DocReader 是 WeKnora 项目中负责文档解析和处理的 gRPC 服务。它�
 
 ```yaml
 docreader:
-  image: wechatopenai/weknora-docreader:${WEKNORA_VERSION:-latest}
+  image: hermon/knowledge-one-docreader:${KNOWLEDGE_ONE_VERSION:-latest}
   environment:
     - MINIO_ENDPOINT=minio:9000
     - MINIO_PUBLIC_ENDPOINT=http://localhost:${MINIO_PORT:-9000}
@@ -124,7 +124,7 @@ docreader:
 
 内存预算按子进程计算，部署时还需为主进程和普通解析预留空间。Linux 的地址空间上限包含共享库与映射文件，可能在 RSS 达到预算前拒绝分配；这类失败也会回退原图。macOS 开发环境使用 RSS 监测，监测间隔约 50 ms，不能代替容器的总内存限制。提高并发会同时放大模型内存和 CPU 开销。
 
-`PreprocessImageResponse.status` 会区分 `busy`、`timeout`、`cancelled`、`memory_limit`、`image_too_large`、`worker_failed` 等回退原因。Go 侧沿用原图 OCR 的降级路径。几何阈值 `WEKNORA_PREPROCESS_*` 在预处理子进程启动时记录。
+`PreprocessImageResponse.status` 会区分 `busy`、`timeout`、`cancelled`、`memory_limit`、`image_too_large`、`worker_failed` 等回退原因。Go 侧沿用原图 OCR 的降级路径。几何阈值 `KNOWLEDGE_ONE_PREPROCESS_*` 在预处理子进程启动时记录。
 
 ### 存储配置
 
@@ -135,7 +135,7 @@ DocReader 支持多种存储后端：
 - `STORAGE_TYPE`: 设置为 `minio`
 - `MINIO_ACCESS_KEY_ID`: MinIO 访问密钥 ID（默认：minioadmin）
 - `MINIO_SECRET_ACCESS_KEY`: MinIO 访问密钥（默认：minioadmin）
-- `MINIO_BUCKET_NAME`: MinIO 存储桶名称（默认：WeKnora）
+- `MINIO_BUCKET_NAME`: MinIO 存储桶名称（默认：Hermon Knowledge One）
 - `MINIO_PATH_PREFIX`: 文件路径前缀
 - `MINIO_USE_SSL`: 是否使用 SSL（默认：false）
 
@@ -260,14 +260,14 @@ healthcheck:
 
 ```bash
 docker ps | grep docreader
-docker logs WeKnora-docreader
+docker logs knowledge-one-docreader
 ```
 
 ## 更多信息
 
 - 服务端口：50051（gRPC）
-- 容器名称：WeKnora-docreader
-- 网络：WeKnora-network
+- 容器名称：knowledge-one-docreader
+- 网络：knowledge-one-network
 - 重启策略：unless-stopped
 
 

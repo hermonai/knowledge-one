@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/mark3labs/mcp-go/mcp"
 	mcpserver "github.com/mark3labs/mcp-go/server"
 	"github.com/stretchr/testify/require"
@@ -119,7 +119,7 @@ func (s *timeoutAskSessionService) KnowledgeQA(ctx context.Context, _ *types.QAR
 }
 
 func TestAskUsesConfiguredTimeout(t *testing.T) {
-	t.Setenv("WEKNORA_MCP_ASK_TIMEOUT", "25ms")
+	t.Setenv("KNOWLEDGE_ONE_MCP_ASK_TIMEOUT", "25ms")
 	session := &askProgressTestSession{notifications: make(chan mcp.JSONRPCNotification, 1)}
 	f, ctx := newAskProgressTestFixture(t, session)
 	waiting := &timeoutAskSessionService{canceled: make(chan struct{})}
@@ -153,7 +153,7 @@ func TestAskTimeoutFromEnv(t *testing.T) {
 		{name: "negative falls back", value: "-1m", want: defaultAskTimeout},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			t.Setenv("WEKNORA_MCP_ASK_TIMEOUT", tt.value)
+			t.Setenv("KNOWLEDGE_ONE_MCP_ASK_TIMEOUT", tt.value)
 			require.Equal(t, tt.want, askTimeoutFromEnv())
 		})
 	}

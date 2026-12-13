@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/agent/operations"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/handler"
-	"github.com/hermonai/knowledge-one/internal/handler/session"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/operations"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/handler"
+	"github.com/hermon/knowledge-one/internal/handler/session"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 )
 

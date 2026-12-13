@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
 )
 
 // TestAPI_RawBodyPreservesLargeIntegers pins the raw-passthrough path (`kni

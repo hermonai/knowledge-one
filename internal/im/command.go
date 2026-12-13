@@ -3,7 +3,7 @@ package im
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // CommandAction represents a service-level side effect that a command requests.

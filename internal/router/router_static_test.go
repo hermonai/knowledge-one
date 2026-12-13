@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/handler"
-	"github.com/hermonai/knowledge-one/internal/mcpserver"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/handler"
+	"github.com/hermon/knowledge-one/internal/mcpserver"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )
@@ -33,15 +33,15 @@ func TestNewRouterFrontendStaticEditionOptIn(t *testing.T) {
 			t.Chdir(root)
 			require.NoError(t, os.MkdirAll(filepath.Join(root, "web", "assets"), 0o700))
 			require.NoError(t, os.Mkdir(filepath.Join(root, "empty"), 0o700))
-			index := "<!doctype html><html><body>WeKnora</body></html>"
-			asset := "console.log('WeKnora');"
+			index := "<!doctype html><html><body>Hermon Knowledge One</body></html>"
+			asset := "console.log('Hermon Knowledge One');"
 			require.NoError(t, os.WriteFile(filepath.Join(root, "web", "index.html"), []byte(index), 0o600))
 			require.NoError(t, os.WriteFile(filepath.Join(root, "web", "assets", "app-test.js"), []byte(asset), 0o600))
 			webDir := ""
 			if tc.webDir != "" {
 				webDir = filepath.Join(root, tc.webDir)
 			}
-			t.Setenv("WEKNORA_WEB_DIR", webDir)
+			t.Setenv("KNOWLEDGE_ONE_WEB_DIR", webDir)
 			t.Setenv("LOCAL_STORAGE_BASE_DIR", filepath.Join(root, "files"))
 			previousEdition := handler.Edition
 			handler.Edition = tc.edition
@@ -89,7 +89,7 @@ func TestNewRouterFrontendStaticEditionOptIn(t *testing.T) {
 					require.Equal(t, http.StatusUnauthorized, recorder.Code)
 					require.Contains(t, recorder.Header().Get("Content-Type"), "application/json")
 					if request.method == http.MethodGet && request.path == "/mcp/endpoint" {
-						require.Equal(t, `Bearer realm="weknora-mcp"`, recorder.Header().Get("WWW-Authenticate"))
+						require.Equal(t, `Bearer realm="knowledge-one-mcp"`, recorder.Header().Get("WWW-Authenticate"))
 						require.Contains(t, recorder.Body.String(), "missing bearer token")
 					}
 				})
@@ -104,7 +104,7 @@ func TestFrontendStaticDoesNotInterceptMatchedBackendRoute(t *testing.T) {
 	require.NoError(t, os.Mkdir(filepath.Join(webDir, "backend"), 0o700))
 	require.NoError(t, os.WriteFile(filepath.Join(webDir, "index.html"), []byte("spa"), 0o600))
 	require.NoError(t, os.WriteFile(filepath.Join(webDir, "backend", "collision"), []byte("static file"), 0o600))
-	t.Setenv("WEKNORA_WEB_DIR", webDir)
+	t.Setenv("KNOWLEDGE_ONE_WEB_DIR", webDir)
 
 	for _, method := range []string{http.MethodGet, http.MethodHead} {
 		t.Run(method, func(t *testing.T) {
@@ -135,7 +135,7 @@ func TestFrontendStaticDoesNotInterceptResourceGrant(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	webDir := t.TempDir()
 	require.NoError(t, os.WriteFile(filepath.Join(webDir, "index.html"), []byte("spa"), 0o600))
-	t.Setenv("WEKNORA_WEB_DIR", webDir)
+	t.Setenv("KNOWLEDGE_ONE_WEB_DIR", webDir)
 
 	r := gin.New()
 	serveFrontendStatic(r)

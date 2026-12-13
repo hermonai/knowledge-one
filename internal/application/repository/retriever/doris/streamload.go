@@ -11,9 +11,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/common"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/common"
+	"github.com/hermon/knowledge-one/internal/logger"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // Stream Load 相关常量。

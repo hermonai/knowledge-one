@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox/workspace"
+	"github.com/hermon/knowledge-one/internal/sandbox/workspace"
 )
 
 // OwnerKind classifies who sessions.user_id names.

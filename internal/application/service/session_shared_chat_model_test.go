@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/application/access"
-	chatpipeline "github.com/hermonai/knowledge-one/internal/application/service/chat_pipeline"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/access"
+	chatpipeline "github.com/hermon/knowledge-one/internal/application/service/chat_pipeline"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

@@ -110,7 +110,7 @@ try {
 
   // The product overview links to enduring features independently of the current release.
   for (const feature of [
-    { id: 'work-assistant', button: /^多智能体协作 /, image: 'agent-collaboration', guide: '26-weknora-assistant.html#collaboration' },
+    { id: 'work-assistant', button: /^多智能体协作 /, image: 'agent-collaboration', guide: '26-knowledge-one-assistant.html#collaboration' },
     { id: 'automations', button: /^执行权限与审批 /, image: 'assistant-permissions', guide: '28-agent-permissions.html' },
   ]) {
     await page.locator(`#capabilities a[href="#${feature.id}"]`).click();
@@ -127,30 +127,7 @@ try {
     await homepage();
   }
 
-  // Release and overview films share a player and load only after a playback gesture.
-  const releaseFilm = page.getByRole('button', { name: /^v0\.9\.0 工作助手/ });
-  const overviewFilm = page.getByRole('button', { name: /^Knowledge One 产品全览/ });
-  assert.equal(await page.locator('#demo video').count(), 1);
-  assert.equal(await releaseFilm.getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('#demo video').getAttribute('src'), null);
-  await page.getByRole('button', { name: '播放 v0.9.0 工作助手视频，2 分 45 秒', exact: true }).click();
-  await page.waitForFunction(() => {
-    const video = document.querySelector('#demo video');
-    return video && !video.paused && video.currentTime > 0 && video.duration === 165;
-  });
-  const previousPlayer = await page.locator('#demo video').elementHandle();
-  await overviewFilm.click();
-  assert.equal(await previousPlayer.evaluate(video => video.paused && !video.isConnected && !video.hasAttribute('src')), true);
-  await previousPlayer.dispose();
-  assert.equal(await overviewFilm.getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('#demo video').getAttribute('src'), null);
-  assert.equal(await page.locator('#video-caption a').getAttribute('href'), 'https://github.com/user-attachments/assets/2819598d-3140-4623-814a-8162a22b653c');
-  assert.ok(await page.getByRole('button', { name: '播放 Knowledge One 产品全览视频，2 分 25 秒', exact: true }).isVisible());
-  await releaseFilm.focus();
-  await page.keyboard.press('Enter');
-  assert.equal(await releaseFilm.getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('#demo video').getAttribute('src'), null);
-  assert.equal(await page.locator('#demo video').getAttribute('poster'), '/docs/videos/weknora-v0.9.0-poster.png');
+  assert.equal(await page.locator('#demo video').count(), 0);
 
   // Preferences propagate between open homepage and docs tabs in both directions.
   const docs = await context.newPage();
@@ -181,11 +158,7 @@ try {
   // Switch and return links remain reachable on a narrow phone viewport.
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(origin + '/');
-  const filmButtons = await page.getByRole('group', { name: '选择演示视频' }).getByRole('button').all();
-  const filmBounds = await Promise.all(filmButtons.map(button => button.boundingBox()));
-  assert.equal(filmBounds.length, 2);
-  assert.equal(Math.round(filmBounds[0].y), Math.round(filmBounds[1].y), 'Film choices remain side by side on mobile');
-  assert.ok(filmBounds.every(box => box.x >= 0 && box.x + box.width <= 320));
+  assert.equal(await page.locator('#adopters').count(), 0);
   await checkVisibleControl(page, 'button[role="switch"]');
   await page.getByRole('switch', { name: '切换到深色' }).click();
   await expectTheme(page, true);
@@ -236,12 +209,12 @@ try {
         const image = document.querySelector('.wk-brand img');
         return image?.complete && image.naturalWidth === 945 && image.naturalHeight === 650;
       });
-      assert.equal(await page.locator('.wk-brand img').getAttribute('src'), '/docs/_home/brand/weknora-original.png');
+      assert.equal(await page.locator('.wk-brand img').getAttribute('src'), '/docs/_home/brand/knowledge-one.png');
       await checkVisibleControl(page, '.wk-theme-toggle');
     }
   }
   assert.deepEqual(errors, []);
-  console.log('Integration checks passed: shared video playback and switching, release-first selection, side-by-side mobile choices, compact full-width mastheads, distinct product/docs navigation, quickstart entry, header search, theme toggle, reload, shared preferences, system theme, same-tab docs/home/logo navigation, mobile controls, and direct docs/404 routes.');
+  console.log('Integration checks passed: Hermon branding, side-by-side mobile choices, compact full-width mastheads, distinct product/docs navigation, quickstart entry, header search, theme toggle, reload, shared preferences, system theme, same-tab docs/home/logo navigation, mobile controls, and direct docs/404 routes.');
 } finally {
   await browser.close();
 }

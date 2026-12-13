@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 // ensureDesktopSigningKey persists the desktop signing key and, when no
@@ -21,7 +21,7 @@ func ensureDesktopSigningKey() error {
 	if err != nil {
 		return err
 	}
-	return ensureDesktopSigningKeyInDir(filepath.Join(dir, "WeKnora Lite"))
+	return ensureDesktopSigningKeyInDir(filepath.Join(dir, "Hermon Knowledge One Lite"))
 }
 
 func ensureDesktopSigningKeyInDir(dir string) error {
@@ -74,7 +74,7 @@ func ensureDesktopSigningKeyInDir(dir string) error {
 // AES key), so sessions get their own persisted secret.
 func ensureDesktopJWTSecret(dir string, signingKey []byte) error {
 	jwtSecret := strings.TrimSpace(os.Getenv("JWT_SECRET"))
-	if jwtSecret != "" && jwtSecret != "weknora-jwt-secret" && jwtSecret != "CHANGE-ME-jwt-secret" {
+	if jwtSecret != "" && jwtSecret != "knowledge-one-jwt-secret" && jwtSecret != "CHANGE-ME-jwt-secret" {
 		return nil
 	}
 	secret := string(signingKey)

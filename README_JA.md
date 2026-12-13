@@ -1,23 +1,18 @@
 <p align="center">
-  <a href="https://weknora.weixin.qq.com">
+  <a href="https://github.com/hermon/knowledge-one">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./docs/images/readme/hero-ja-dark.svg">
-      <img src="./docs/images/readme/hero-ja-light.svg" alt="Knowledge One：答えを見つけ、知識を実践に活かす。Tencent が公開するオープンソースのエンタープライズ向けナレッジ管理フレームワーク。チームの資料を集約し、Q&A・タスク実行・Wiki 整理に活用します。" width="100%">
+      <img src="./docs/images/readme/hero-ja-light.svg" alt="Hermon Knowledge One：答えを見つけ、知識を実践に活かす。Hermon が公開するオープンソースのエンタープライズ向けナレッジ管理フレームワーク。チームの資料を集約し、Q&A・タスク実行・Wiki 整理に活用します。" width="100%">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://weknora.weixin.qq.com"><img alt="公式サイト" src="https://img.shields.io/badge/website-weknora.weixin.qq.com-b8863b?style=flat-square&labelColor=101f38"></a>
-  <a href="https://weknora.weixin.qq.com/docs/"><img alt="ドキュメント" src="https://img.shields.io/badge/docs-中国語-b8863b?style=flat-square&labelColor=101f38"></a>
+  <a href="https://github.com/hermon/knowledge-one/tree/main/website-docs"><img alt="ドキュメント" src="https://img.shields.io/badge/docs-中国語-b8863b?style=flat-square&labelColor=101f38"></a>
   <a href="./CHANGELOG.md"><img alt="リリース" src="https://img.shields.io/badge/release-v0.9.1-b8863b?style=flat-square&labelColor=101f38"></a>
   <a href="./LICENSE"><img alt="ライセンス" src="https://img.shields.io/badge/license-MIT-b8863b?style=flat-square&labelColor=101f38"></a>
-  <a href="https://github.com/Tencent/Knowledge One/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Tencent/Knowledge One?style=flat-square&labelColor=101f38&color=b8863b"></a>
+  <a href="https://github.com/hermon/knowledge-one/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/hermon/knowledge-one?style=flat-square&labelColor=101f38&color=b8863b"></a>
   <br/>
-  <a href="https://chatbot.weixin.qq.com"><img alt="WeChat 対話オープンプラットフォーム" src="https://img.shields.io/badge/WeChat_Dialog-Open_Platform-07c160?style=flat-square&labelColor=101f38&logo=wechat&logoColor=white"></a>
-  <a href="https://chromewebstore.google.com/detail/jpemjbopikggjlmikmclgbmkhhopjdgd"><img alt="Chrome 拡張機能" src="https://img.shields.io/badge/Chrome-extension-4285f4?style=flat-square&labelColor=101f38&logo=googlechrome&logoColor=white"></a>
-  <a href="https://clawhub.ai/lyingbug/weknora"><img alt="ClawHub Skill" src="https://img.shields.io/badge/ClawHub-skill-ff6b35?style=flat-square&labelColor=101f38"></a>
-  <a href="https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora"><img alt="npm @wxg-prc-cpg/dsh-weknora" src="https://img.shields.io/npm/v/@wxg-prc-cpg/dsh-weknora?style=flat-square&label=dsh-weknora&labelColor=101f38&color=cb3837&logo=npm&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -34,17 +29,9 @@
   <a href="#開発ガイド">開発ガイド</a>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/15289"><img src="https://trendshift.io/api/badge/repositories/15289" alt="Tencent/Knowledge One | Trendshift" width="220" height="48"/></a>
-</p>
-
 ## プロジェクト紹介
 
-**[Knowledge One（ウィーノラ）](https://weknora.weixin.qq.com)** は、大規模言語モデル（LLM）をベースとしたオープンソースのナレッジフレームワークで、エンタープライズ向けの文書理解、セマンティック検索、推論に対応します。チームに散在する文書を集約し、検索・推論に使えるようにし、資料の更新に合わせて維持します。
-
-https://github.com/user-attachments/assets/de0e490a-e738-405e-bb3a-64b63edd7278
-
-<p align="center"><sub>v0.9.0 · 2 分 45 秒 · 1080p60 · 英語ナレーション・字幕付き</sub></p>
+**[Hermon Knowledge One（ウィーノラ）](https://github.com/hermon/knowledge-one)** は、大規模言語モデル（LLM）をベースとしたオープンソースのナレッジフレームワークで、エンタープライズ向けの文書理解、セマンティック検索、推論に対応します。チームに散在する文書を集約し、検索・推論に使えるようにし、資料の更新に合わせて維持します。
 
 資料の検索には RAG、マルチステップのタスクには Agent、ナレッジの整理には Wiki。3 つの機能は同じナレッジベースを共有します。
 
@@ -66,48 +53,21 @@ https://github.com/user-attachments/assets/de0e490a-e738-405e-bb3a-64b63edd7278
 
 ## クイックスタート
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <img src="./website-docs/homepage/public/docs/_home/brands/wechat-dialog.png" width="28" height="28" alt=""><br/>
-      <sub>オンライン</sub><br/>
-      <b>WeChat 対話オープンプラットフォーム</b><br/>
-      ナレッジベースをオンラインで管理し、Q&A を公式アカウントやミニプログラムなどの WeChat シナリオに接続します。<br/><br/>
-      <a href="https://chatbot.weixin.qq.com/login">プラットフォームを開く →</a>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./website-docs/homepage/public/docs/_home/brands/tencent-cloud.ico" width="28" height="28" alt=""><br/>
-      <sub>クラウド</sub><br/>
-      <b>Tencent Cloud Lighthouse</b><br/>
-      アプリケーションテンプレートから Knowledge One をデプロイし、自分のクラウドサーバーで運用します。<br/><br/>
-      <a href="https://mc.tencent.com/s69nKCVz">Tencent Cloud でデプロイ →</a>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./docs/images/readme/icons/server.svg" width="28" height="28" alt=""><br/>
-      <sub>セルフホスト</sub><br/>
-      <b>自分の環境にデプロイ</b><br/>
-      Docker または Kubernetes でデプロイし、モデル・ストレージ・ネットワークを自分で設定します。<br/><br/>
-      <a href="#docker-compose-でデプロイ">Docker Compose でデプロイ ↓</a>
-    </td>
-  </tr>
-</table>
-
 ### Docker Compose でデプロイ
 
 [Docker](https://www.docker.com/)、[Docker Compose](https://docs.docker.com/compose/)、[Git](https://git-scm.com/) が必要です。
 
 ```bash
-git clone https://github.com/Tencent/Knowledge One.git
-cd Knowledge One
+git clone https://github.com/hermon/knowledge-one.git
+cd knowledge-one
 cp .env.example .env    # 必要に応じて .env を編集（詳細はファイル内のコメント参照）
-docker compose pull     # 最新イメージを取得
-docker compose up -d    # コアサービスを起動
+docker compose up -d --build    # コアサービスを起動
 ```
 
-起動後、**[http://localhost](http://localhost)** にアクセスし、オンボーディングガイドに沿って設定してください。サンプルデータ付きの手順は[クイックスタート](https://weknora.weixin.qq.com/docs/01-getting-started/03-quickstart)（中国語）を参照してください。
+起動後、**[http://localhost](http://localhost)** にアクセスし、オンボーディングガイドに沿って設定してください。サンプルデータ付きの手順は[クイックスタート](https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/03-quickstart.md)（中国語）を参照してください。
 
 > [!TIP]
-> ローカル Ollama モデルを使用する場合は、先に `ollama serve > /dev/null 2>&1 &` を実行してください。Ollama の埋め込みモデル名、`OLLAMA_BASE_URL`、メモリの注意は[設定ドキュメント](https://weknora.weixin.qq.com/docs/01-getting-started/04-configuration)を参照してください。
+> ローカル Ollama モデルを使用する場合は、先に `ollama serve > /dev/null 2>&1 &` を実行してください。Ollama の埋め込みモデル名、`OLLAMA_BASE_URL`、メモリの注意は[設定ドキュメント](https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/04-configuration.md)を参照してください。
 
 | サービス | URL |
 |---------|-----|
@@ -128,8 +88,7 @@ docker compose up -d    # コアサービスを起動
 | `langfuse` | トレーシング (Langfuse) |
 
 ```bash
-docker compose --profile neo4j --profile minio pull
-docker compose --profile neo4j --profile minio up -d
+docker compose --profile neo4j --profile minio up -d --build
 docker compose down     # サービスを停止
 ```
 
@@ -138,13 +97,12 @@ docker compose down     # サービスを停止
 既存のデプロイがあり、新しい release をダウンロードした場合：
 
 ```bash
-# .env の WEKNORA_VERSION を対象バージョン（例: v0.9.1）に設定、または latest のまま
-docker compose pull     # WEKNORA_VERSION に一致するイメージを取得
-docker compose up -d    # 新しいイメージでコンテナを再作成
+# .env の KNOWLEDGE_ONE_VERSION を対象バージョン（例: v0.9.1）に設定、または latest のまま
+docker compose up -d --build    # 新しいイメージでコンテナを再作成
 ```
 
 > [!NOTE]
-> `docker compose up -d` のみではローカルキャッシュのイメージが再利用され、Web UI の表示バージョンがダウンロードした release と一致しない場合があります。アップグレードする前に[アップグレードの注意事項](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1#upgrade-notes)を確認してください。
+> `docker compose up -d` のみではローカルキャッシュのイメージが再利用され、Web UI の表示バージョンがダウンロードした release と一致しない場合があります。アップグレードする前に[アップグレードの注意事項](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.1.md#upgrade-notes)を確認してください。
 
 ### その他のデプロイ方法
 
@@ -155,67 +113,67 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 | **Lite シングルバイナリ** | ローカルや低リソース環境向け、外部依存なし（SQLite + インメモリキュー）。標準版との違いは [Lite と標準版の違い](./docs/LITE.md)（中国語） |
 | **デスクトップアプリ** | GUI 付きの Lite ランタイム。ログイン不要で起動し、macOS ではホストサンドボックスを提供。インストーラーは未公開のため、ソースからビルドしてください |
 
-すべてのデプロイ形態、ハードウェア要件、構成例は[インストールガイド](https://weknora.weixin.qq.com/docs/01-getting-started/02-installation)を参照してください。
+すべてのデプロイ形態、ハードウェア要件、構成例は[インストールガイド](https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/02-installation.md)を参照してください。
 
 > [!WARNING]
-> Knowledge One にはログイン認証がありますが、本番環境でのデプロイでは以下を強く推奨します：
-> - Knowledge One サービスはパブリックインターネットではなく、内部 / プライベートネットワーク環境にデプロイする
+> Hermon Knowledge One にはログイン認証がありますが、本番環境でのデプロイでは以下を強く推奨します：
+> - Hermon Knowledge One サービスはパブリックインターネットではなく、内部 / プライベートネットワーク環境にデプロイする
 > - 情報漏洩を防ぐため、サービスを直接パブリックネットワークに公開しない
 > - デプロイ環境に適切なファイアウォールルールとアクセス制御を設定する
 > - セキュリティパッチと改善のため、定期的に最新バージョンに更新する
 
 ## 最新アップデート
 
-### v0.9.1 <sub>· [リリースノート](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1)</sub>
+### v0.9.1 <sub>· [リリースノート](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.1.md)</sub>
 
-- **[チャットの音声入力](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1#voice)** エージェントで音声アップロードを有効にし、音声認識モデルを選択します。マイクを押しながら話し、離すと入力欄に文字が入ります。送信前に編集できます。
-- **[サンドボックスのブラウザー](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1#sandbox)** セッションのデスクトップでサイトにログインすると、エージェントが同じページで作業を続けられます。
-- **[認証情報の保管庫](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1#vault)** サイトのログイン情報は一度だけ使うことも、個人の保管庫に保存することもできます。次回は保存したアカウントを選び、ドメインを確認して入力します。
-- **[画像検索と原文への移動](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1#images)** 検索 API に画像を渡して類似画像を探せます。グローバル検索ではヒットした箇所を原文で直接開けます。回答の引用には出典のナレッジベース名が表示されます。
-- **[資料の取り込みと Wiki の進捗](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1#document-progress)** システム管理者は資料ごとに取り込みと Wiki 処理の状況や過去のエラーを確認し、保留中の Wiki 処理を個別または一括で開始できます。
-- **[アップグレード手順](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1#upgrade-notes)** 更新前にデータベース、ファイルストレージ、暗号化キーをバックアップしてください。
+- **[チャットの音声入力](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.1.md#voice)** エージェントで音声アップロードを有効にし、音声認識モデルを選択します。マイクを押しながら話し、離すと入力欄に文字が入ります。送信前に編集できます。
+- **[サンドボックスのブラウザー](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.1.md#sandbox)** セッションのデスクトップでサイトにログインすると、エージェントが同じページで作業を続けられます。
+- **[認証情報の保管庫](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.1.md#vault)** サイトのログイン情報は一度だけ使うことも、個人の保管庫に保存することもできます。次回は保存したアカウントを選び、ドメインを確認して入力します。
+- **[画像検索と原文への移動](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.1.md#images)** 検索 API に画像を渡して類似画像を探せます。グローバル検索ではヒットした箇所を原文で直接開けます。回答の引用には出典のナレッジベース名が表示されます。
+- **[資料の取り込みと Wiki の進捗](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.1.md#document-progress)** システム管理者は資料ごとに取り込みと Wiki 処理の状況や過去のエラーを確認し、保留中の Wiki 処理を個別または一括で開始できます。
+- **[アップグレード手順](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.1.md#upgrade-notes)** 更新前にデータベース、ファイルストレージ、暗号化キーをバックアップしてください。
 
-### v0.9.0 <sub>· 2026-10-29 · [リリースノート](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0)</sub>
+### v0.9.0 <sub>· 2026-10-29 · [リリースノート](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.0.md)</sub>
 
-- **[Knowledge One アシスタント](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#assistant)**: Knowledge One のバージョン更新、機能や設定について回答。表示中のページをもとに、現在のユーザーの権限でエージェント作成、タスクの定期実行、ナレッジ整理や設定変更を支援。
-- **[マルチエージェント連携](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#collaboration)**: タスクを分担し、進捗を確認して結果をまとめます。
-- **[自動化](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#automations)**: 一回限り・定期実行の計画、実行履歴、結果と承認通知。
-- **[実行権限と承認](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#permissions)**: 読み取り専用、変更前に確認、自動実行の三段階と範囲を限定した許可。
-- **[サンドボックスとバックグラウンド処理](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#sandbox)**: ユーザー単位の再利用、バックグラウンド Shell、スキル更新方式。
-- **[解析・同期・検索](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#knowledge)**: 画像処理パイプライン、OCR 前処理、Feishu/Lark 同期、Confluence PAT と検索の改善。
-- **[アップグレード案内](https://weknora.weixin.qq.com/docs/07-releases/v0.9.0#upgrade-notes)**: DB 移行、Feishu 再同期、サンドボックス再利用スイッチと設定変更を確認してください。
+- **[Hermon Knowledge One アシスタント](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.0.md#assistant)**: Hermon Knowledge One のバージョン更新、機能や設定について回答。表示中のページをもとに、現在のユーザーの権限でエージェント作成、タスクの定期実行、ナレッジ整理や設定変更を支援。
+- **[マルチエージェント連携](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.0.md#collaboration)**: タスクを分担し、進捗を確認して結果をまとめます。
+- **[自動化](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.0.md#automations)**: 一回限り・定期実行の計画、実行履歴、結果と承認通知。
+- **[実行権限と承認](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.0.md#permissions)**: 読み取り専用、変更前に確認、自動実行の三段階と範囲を限定した許可。
+- **[サンドボックスとバックグラウンド処理](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.0.md#sandbox)**: ユーザー単位の再利用、バックグラウンド Shell、スキル更新方式。
+- **[解析・同期・検索](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.0.md#knowledge)**: 画像処理パイプライン、OCR 前処理、Feishu/Lark 同期、Confluence PAT と検索の改善。
+- **[アップグレード案内](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.0.md#upgrade-notes)**: DB 移行、Feishu 再同期、サンドボックス再利用スイッチと設定変更を確認してください。
 
-### v0.8.3 <sub>· 2026-10-14 · [リリースノート](https://weknora.weixin.qq.com/docs/07-releases/v0.8.3)</sub>
+### v0.8.3 <sub>· 2026-10-14 · [リリースノート](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.3.md)</sub>
 
-- **[画像ギャラリー](https://weknora.weixin.qq.com/docs/07-releases/v0.8.3#images)**：文書内の画像を一覧表示し、出典・説明・OCR・画像属性で絞り込み。
-- **[マルチモーダル Embedding](https://weknora.weixin.qq.com/docs/07-releases/v0.8.3#multimodal-embedding)**：テキストと画像を同じベクトル空間で扱うモデルに対応。Tencent WeMM-Embedding や Qwen3-VL-Embedding などを利用でき、画像ベクトル検索と対応モデルによる画像リランキングを任意で有効化。
-- **[Wiki グラフ](https://weknora.weixin.qq.com/docs/07-releases/v0.8.3#wiki-graph)**：グループ配置とテーマ説明を改善。グループへのフォーカス、切り替え、全体表示への復帰に対応。
-- **[原文引用](https://weknora.weixin.qq.com/docs/07-releases/v0.8.3#conversation)**：回答から原文の引用箇所へ直接移動。
-- **[会話とツール](https://weknora.weixin.qq.com/docs/07-releases/v0.8.3#tools)**：サンドボックス不要の添付ファイルのオンデマンド読み取り、未読返信、@ 検索、Docker ターミナル、Lite ローカルスキル、MCP 互換性の改善。
-- **[管理と連携](https://weknora.weixin.qq.com/docs/07-releases/v0.8.3#administration)**：ユーザー管理、招待による登録、管理者モデルカタログ、WeMM、TEI/Pinecone/Cohere、Seafile、繁体字中国語。
-- **[安定性](https://weknora.weixin.qq.com/docs/07-releases/v0.8.3#other-changes)**：検索、解析、同期、Wiki、OAuth、CLI を修正。登録モード、空のツール一覧、DB 移行と再インデックスについては[アップグレード案内](https://weknora.weixin.qq.com/docs/07-releases/v0.8.3#upgrade-notes)を確認してください。
+- **[画像ギャラリー](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.3.md#images)**：文書内の画像を一覧表示し、出典・説明・OCR・画像属性で絞り込み。
+- **[マルチモーダル Embedding](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.3.md#multimodal-embedding)**：テキストと画像を同じベクトル空間で扱うモデルに対応。Tencent WeMM-Embedding や Qwen3-VL-Embedding などを利用でき、画像ベクトル検索と対応モデルによる画像リランキングを任意で有効化。
+- **[Wiki グラフ](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.3.md#wiki-graph)**：グループ配置とテーマ説明を改善。グループへのフォーカス、切り替え、全体表示への復帰に対応。
+- **[原文引用](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.3.md#conversation)**：回答から原文の引用箇所へ直接移動。
+- **[会話とツール](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.3.md#tools)**：サンドボックス不要の添付ファイルのオンデマンド読み取り、未読返信、@ 検索、Docker ターミナル、Lite ローカルスキル、MCP 互換性の改善。
+- **[管理と連携](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.3.md#administration)**：ユーザー管理、招待による登録、管理者モデルカタログ、WeMM、TEI/Pinecone/Cohere、Seafile、繁体字中国語。
+- **[安定性](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.3.md#other-changes)**：検索、解析、同期、Wiki、OAuth、CLI を修正。登録モード、空のツール一覧、DB 移行と再インデックスについては[アップグレード案内](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.3.md#upgrade-notes)を確認してください。
 
-### v0.8.2 <sub>· 2026-09-24 · [リリースノート](https://weknora.weixin.qq.com/docs/07-releases/v0.8.2)</sub>
+### v0.8.2 <sub>· 2026-09-24 · [リリースノート](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.2.md)</sub>
 
 エージェントがあなたのコンピューターのブラウザを操作できるようになり、ナレッジベースを MCP で他の AI ツールに公開でき、実行中の会話に要件を追加したり分岐・巻き戻ししたりできます。
 
-- **[ローカルブラウザ（BrowserSkill）](https://weknora.weixin.qq.com/docs/07-releases/v0.8.2#local-browser)**：オープンソースの BrowserSkill 拡張機能を通じて、エージェントがユーザー自身の Chrome / Edge を操作します。ライブのタスクプレビュー、一時停止 / 再開に対応し、ログインや CAPTCHA はユーザーに引き継ぎます。
-- **[組み込み MCP Server](https://weknora.weixin.qq.com/docs/07-releases/v0.8.2#mcp-server)**：ワークスペース単位の `/mcp/<endpoint_id>` エンドポイント（Streamable HTTP）。エンドポイントごとにトークン・ナレッジベース範囲・レート制限・ツールグループを設定します。Python 版 `mcp-server/` は非推奨です。
-- **[会話コントロール](https://weknora.weixin.qq.com/docs/07-releases/v0.8.2#conversation-control)**：実行中のターンへの要件追加、過去の任意の質問からの分岐、サンドボックスのチェックポイントと連動したその場での巻き戻し、セッション単位の推論強度。生成ファイルは新しい成果物ライブラリにまとまります。
-- **[サンドボックス](https://weknora.weixin.qq.com/docs/07-releases/v0.8.2#sandbox)**：インタラクティブターミナルとグラフィカルデスクトップ、macOS の Lite ホストサンドボックスとプロジェクトフォルダー、スキル・MCP サービス・ブラウザ接続をまとめたサイドバーのツールボックス。
-- **[モデル](https://weknora.weixin.qq.com/docs/07-releases/v0.8.2#models)**：再構築されたモデルカタログ（27 の組み込みベンダー、コンテキストウィンドウ・最大出力・推論レベル・ビジョン対応を自動補完）。Agent の検索ツールを `search_knowledge` / `read_document` / `list_documents` に統合。
-- **[ナレッジとプラットフォーム](https://weknora.weixin.qq.com/docs/07-releases/v0.8.2#knowledge)**：Confluence と DingTalk Docs データソース、Bocha と Serply の Web 検索、日本語 UI、IM チャネル単位の返信言語、ホワイトリスト限定の外部通信モード。
+- **[ローカルブラウザ（BrowserSkill）](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.2.md#local-browser)**：オープンソースの BrowserSkill 拡張機能を通じて、エージェントがユーザー自身の Chrome / Edge を操作します。ライブのタスクプレビュー、一時停止 / 再開に対応し、ログインや CAPTCHA はユーザーに引き継ぎます。
+- **[組み込み MCP Server](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.2.md#mcp-server)**：ワークスペース単位の `/mcp/<endpoint_id>` エンドポイント（Streamable HTTP）。エンドポイントごとにトークン・ナレッジベース範囲・レート制限・ツールグループを設定します。Python 版 `mcp-server/` は非推奨です。
+- **[会話コントロール](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.2.md#conversation-control)**：実行中のターンへの要件追加、過去の任意の質問からの分岐、サンドボックスのチェックポイントと連動したその場での巻き戻し、セッション単位の推論強度。生成ファイルは新しい成果物ライブラリにまとまります。
+- **[サンドボックス](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.2.md#sandbox)**：インタラクティブターミナルとグラフィカルデスクトップ、macOS の Lite ホストサンドボックスとプロジェクトフォルダー、スキル・MCP サービス・ブラウザ接続をまとめたサイドバーのツールボックス。
+- **[モデル](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.2.md#models)**：再構築されたモデルカタログ（27 の組み込みベンダー、コンテキストウィンドウ・最大出力・推論レベル・ビジョン対応を自動補完）。Agent の検索ツールを `search_knowledge` / `read_document` / `list_documents` に統合。
+- **[ナレッジとプラットフォーム](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.2.md#knowledge)**：Confluence と DingTalk Docs データソース、Bocha と Serply の Web 検索、日本語 UI、IM チャネル単位の返信言語、ホワイトリスト限定の外部通信モード。
 
 > [!IMPORTANT]
-> **互換性のない変更：** DingTalk チャネルは Stream モードのみ、サンドボックスのコマンドは既定で `root` で実行されます。[アップグレードの注意事項](https://weknora.weixin.qq.com/docs/07-releases/v0.8.2#upgrade-notes)を参照してください。
+> **互換性のない変更：** DingTalk チャネルは Stream モードのみ、サンドボックスのコマンドは既定で `root` で実行されます。[アップグレードの注意事項](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.2.md#upgrade-notes)を参照してください。
 
-### v0.8.0 <sub>· [リリースノート](https://weknora.weixin.qq.com/docs/07-releases/v0.8.0)</sub>
+### v0.8.0 <sub>· [リリースノート](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.8.0.md)</sub>
 
 - **スキルサンドボックス実行環境**：セッション永続の Docker / E2B / Cube バックエンド、テナント単位のネットワークポリシー。Local ホストプロセスバックエンドを削除し、Docker はオプトイン。
 - **テナントスキルカタログ**：ClawHub / SkillHub / git / zip からインストール、サンドボックス単位のスナップショット、ライブ進捗、ファイル閲覧 / 編集、個人・ワークスペース環境変数。
 - **クロスセッション長期メモリ**：profile / preference / fact / task / interest、確認付き自動抽出、`search_memory`。
 - **解析とデータソース**：プロセス内 anydoc Office パーサー、GitLab と Tencent IMA データソース、XMind 解析。
-- **エコシステム**：公式 DeepSeek Harness プラグイン `@wxg-prc-cpg/dsh-weknora`、LiteLLM、Exa と Metaso の Web 検索。
+- **エコシステム**：公式 DeepSeek Harness プラグイン `@hermon/dsh-knowledge-one`、LiteLLM、Exa と Metaso の Web 検索。
 - **チャット**：チャット成果物、質問アウトライン、タイムスタンプ、コンテキスト圧縮とプロバイダー Prompt Cache マーカー。
 - **セキュリティ**：OIDC JWKS 検証、任意の複雑パスワード、ドキュメント自動タグ付け、広範なサンドボックス / セキュリティ強化。
 
@@ -230,11 +188,11 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 - **v0.6.3** — ウェブサイト埋め込み Widget と統合センター（セキュアモード Token 交換 + レート制限）；チャット体験の全面刷新（引用ポップオーバー、RAG パイプライン進捗、ストリーミング Markdown）；ドキュメント複数タグと一括 reparse；Wiki フォルダーと階層ナビゲーション；RSS データソース；MCP OAuth2；EPUB / MHTML 解析；Agent モデル準備状態チェック；モデルデバッガー；セッションソースフィルター；ワークスペース削除 UI。
 - **v0.6.2** — アップロード単位の解析設定（`process_config`）+ アップロード確認ダイアログ；reparse 時の設定上書き；`kni` CLI v0.9（同梱 Agent Skills、`session stop`、auth/profile 統合）；KB マーキー複数選択；pgvector 1024 次元 HNSW インデックス；チャットリソース Store 刷新；Langfuse のみのトレーシング（Jaeger 削除）。
 - **v0.6.1** — ドキュメント解析トレースタイムライン（Langfuse 風の Span ツリー、ステージごとの進捗表示 + 解析中止）；OpenSearch ベクター DB ドライバー；YAML 宣言型ビルトインモデル設定；システム管理者と統合プラットフォーム設定 + 監査ログ；新規ユーザーオンボーディングガイド；設定 UI 刷新；`kni` CLI v0.7 / v0.8（Agent ファースト ワイヤープロトコル、NDJSON、`--dry-run`）；OpenDataLoader と PaddleOCR-VL 解析エンジン；MCP サーバーのマルチトランスポート（stdio / SSE / HTTP）；モデル単位の思考モード設定；Tencent LKEAP リランク + ネイティブ Gemini Embedding + MiniMax-M3。
-- **v0.6.0** — テナント RBAC（4 階層ロールマトリクス `Owner` / `Admin` / `Contributor` / `Viewer` + KB 単位の所有 + テナントごとの監査ログ）、テナントメンバー管理とマルチワークスペース UX、セルフサービスでのワークスペース作成；`kni` CLI v0.4 GA + `mcp serve`；KB 検索の複数ベクター DB ファンアウト；MCP / データソース資格情報の AES-256-GCM 暗号化 + docreader gRPC TLS + Token；Zhipu Embedder と華為雲 OBS の追加；サーバーサイドユーザー設定；Go 1.26.0。詳細は[テナントと認証](https://weknora.weixin.qq.com/docs/03-features/01-tenant-auth)（中国語）を参照。
+- **v0.6.0** — テナント RBAC（4 階層ロールマトリクス `Owner` / `Admin` / `Contributor` / `Viewer` + KB 単位の所有 + テナントごとの監査ログ）、テナントメンバー管理とマルチワークスペース UX、セルフサービスでのワークスペース作成；`kni` CLI v0.4 GA + `mcp serve`；KB 検索の複数ベクター DB ファンアウト；MCP / データソース資格情報の AES-256-GCM 暗号化 + docreader gRPC TLS + Token；Zhipu Embedder と華為雲 OBS の追加；サーバーサイドユーザー設定；Go 1.26.0。詳細は[テナントと認証](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/01-tenant-auth.md)（中国語）を参照。
 - **v0.5.2** — Wiki インジェストが万件規模 KB に対応（タスクキュー + DLQ）；MCP 工具人機審批；Anthropic / Apache Doris / Tencent VectorDB / 金山雲 KS3 / SearXNG バックエンド；適応型 3 段階チャンキング + ライブプレビュー；グローバル ⌘K コマンドパレット；Yuque コネクタ + WeChat ミニプログラム；`kni` CLI プレビュー版。
 - **v0.5.1** — KB 一括管理；テナント全体の IM チャネル概観；セッション検索 + ユーザー単位ピン留め；モデル / Web 検索 / MCP 統一カード設定；Agent ごとの LLM タイムアウト；デスクトップ版テナント切替。
 - **v0.5.0** — Wiki モード GA — Agent が原文書から構造化・相互リンクされた Markdown Wiki ページとナレッジグラフを自動生成、Wiki ブラウザと可視化グラフを UI に搭載。
-- **v0.4.0** — Knowledge One Cloud（ホスティング LLM + 解析）；Chrome 拡張機能；ClawHub Skill；WeChat IM；添付ファイル処理；Azure OpenAI / Alibaba OSS；Notion コネクタ；Baidu + Ollama Web 検索；VectorStore 管理。
+- **v0.4.0** — WeKnoraCloud（ホスティング LLM + 解析）；Chrome 拡張機能；ClawHub Skill；WeChat IM；添付ファイル処理；Azure OpenAI / Alibaba OSS；Notion コネクタ；Baidu + Ollama Web 検索；VectorStore 管理。
 - **v0.3.6** — ASR（音声）；Feishu データソース自動同期；OIDC；IM 引用返信 + スレッドベースセッション；ドキュメント自動要約；Tavily 検索；並列ツール呼び出し；Agent @メンション範囲制限。
 - **v0.3.5** — Telegram / DingTalk / Mattermost IM；IM スラッシュコマンド + QA キュー；推奨質問；VLM による MCP ツール画像自動説明；Novita AI；チャネルトラッキング。
 - **v0.3.4** — 企業 WeChat / Feishu / Slack IM；マルチモーダル画像；NVIDIA モデル API；Weaviate；AWS S3；AES-256-GCM API キー暗号化；組み込み MCP サービス；ハイブリッド検索最適化；`final_answer` ツール。
@@ -251,7 +209,7 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 
 ### クイック Q&A とスマート推論
 
-**2 つの質問方法。** クイック Q&A はナレッジベースを RAG で検索して回答し、参照した出典を示します。スマート推論ではエージェントがマルチステップの作業を計画し、検索、文書の読み込み、ツールやスキルの呼び出しを行い、各ステップを会話内に表示します。 [ドキュメント →](https://weknora.weixin.qq.com/docs/03-features/18-chat-experience)
+**2 つの質問方法。** クイック Q&A はナレッジベースを RAG で検索して回答し、参照した出典を示します。スマート推論ではエージェントがマルチステップの作業を計画し、検索、文書の読み込み、ツールやスキルの呼び出しを行い、各ステップを会話内に表示します。 [ドキュメント →](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/18-chat-experience.md)
 
 <a href="./docs/images/readme/spotlight-qa-light.webp">
 <picture>
@@ -262,7 +220,7 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 
 ### ローカルブラウザ
 
-**コンピューターのブラウザを操作。** Tencent がオープンソースで公開する BrowserSkill 拡張機能を通じて、エージェントがあなたの Chrome や Edge でページを開き、フォームに入力します。ログインや CAPTCHA ではあなたに引き継ぎます。 [ドキュメント →](https://weknora.weixin.qq.com/docs/05-clients/09-local-browser)
+**コンピューターのブラウザを操作。** Tencent がオープンソースで公開する BrowserSkill 拡張機能を通じて、エージェントがあなたの Chrome や Edge でページを開き、フォームに入力します。ログインや CAPTCHA ではあなたに引き継ぎます。 [ドキュメント →](https://github.com/hermon/knowledge-one/blob/main/website-docs/05-clients/09-local-browser.md)
 
 <a href="./docs/images/readme/spotlight-browser-light.webp">
 <picture>
@@ -273,7 +231,7 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 
 ### スキルとサンドボックス
 
-**スキルを実行し、ファイルを生成。** Docker、E2B、Cube に対応。同じセッションの複数ターンは 1 つのワークスペースを共有し、生成ファイルはプレビューとダウンロードができます。会話の横でグラフィカルデスクトップやインタラクティブターミナルを開き、エージェントの各ステップを確認し、必要に応じて操作を引き継げます。 [ドキュメント →](https://weknora.weixin.qq.com/docs/03-features/22-skills-sandbox)
+**スキルを実行し、ファイルを生成。** Docker、E2B、Cube に対応。同じセッションの複数ターンは 1 つのワークスペースを共有し、生成ファイルはプレビューとダウンロードができます。会話の横でグラフィカルデスクトップやインタラクティブターミナルを開き、エージェントの各ステップを確認し、必要に応じて操作を引き継げます。 [ドキュメント →](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/22-skills-sandbox.md)
 
 <a href="./docs/images/readme/spotlight-sandbox-light.webp">
 <picture>
@@ -284,7 +242,7 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 
 ### ツールボックス：MCP サービスとスキル
 
-**エージェントが使えるツール。** 外部の MCP サービスを接続し、有効にするツールと承認が必要な呼び出しをツールごとに選べます。スキルは ClawHub、SkillHub、Git、ZIP からインストールしてワークスペースで管理し、各サンドボックスで再利用できます。 [ドキュメント →](https://weknora.weixin.qq.com/docs/03-features/22-skills-sandbox)
+**エージェントが使えるツール。** 外部の MCP サービスを接続し、有効にするツールと承認が必要な呼び出しをツールごとに選べます。スキルは ClawHub、SkillHub、Git、ZIP からインストールしてワークスペースで管理し、各サンドボックスで再利用できます。 [ドキュメント →](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/22-skills-sandbox.md)
 
 <a href="./docs/images/readme/spotlight-toolbox-light.webp">
 <picture>
@@ -295,7 +253,7 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 
 ### 自動 Wiki
 
-**ドキュメントを閲覧できる Wiki に。** Wiki を有効にすると、ナレッジベースの文書から人物・製品・概念を抽出し、出典付きのページを生成してディレクトリ別に閲覧できます。ナレッジグラフでページ間の関係を確認でき、ページは直接編集でき、変更はさかのぼれます。 [ドキュメント →](https://weknora.weixin.qq.com/docs/03-features/14-wiki)
+**ドキュメントを閲覧できる Wiki に。** Wiki を有効にすると、ナレッジベースの文書から人物・製品・概念を抽出し、出典付きのページを生成してディレクトリ別に閲覧できます。ナレッジグラフでページ間の関係を確認でき、ページは直接編集でき、変更はさかのぼれます。 [ドキュメント →](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/14-wiki.md)
 
 <a href="./docs/images/readme/spotlight-wiki-light.webp">
 <picture>
@@ -306,7 +264,7 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 
 ### 可観測性
 
-**トレーシングとランタイム監視。** Langfuse がエージェントの各ステップの推論、ツール呼び出し、トークン使用量を追跡します。文書解析タイムラインはステージごとの進捗を表示し、タスクキューダッシュボードは待機中と失敗したタスクを一覧します。 [ドキュメント →](https://weknora.weixin.qq.com/docs/03-features/16-observability)
+**トレーシングとランタイム監視。** Langfuse がエージェントの各ステップの推論、ツール呼び出し、トークン使用量を追跡します。文書解析タイムラインはステージごとの進捗を表示し、タスクキューダッシュボードは待機中と失敗したタスクを一覧します。 [ドキュメント →](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/16-observability.md)
 
 <a href="./docs/images/readme/spotlight-observability-light.webp">
 <picture>
@@ -320,36 +278,36 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 <a href="./docs/images/readme/architecture-ja-light.svg">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/readme/architecture-ja-dark.svg">
-  <img src="./docs/images/readme/architecture-ja-light.svg" alt="Knowledge One アーキテクチャ：クライアントとチャネルが Knowledge One アプリに接続し、RAG Q&A・Agent 推論・自動 Wiki が同じナレッジ処理パイプラインを共有。アプリはランタイムサービスを呼び出し、PostgreSQL・Redis と任意のストレージにデータを保存" width="100%">
+  <img src="./docs/images/readme/architecture-ja-light.svg" alt="Hermon Knowledge One アーキテクチャ：クライアントとチャネルが Hermon Knowledge One アプリに接続し、RAG Q&A・Agent 推論・自動 Wiki が同じナレッジ処理パイプラインを共有。アプリはランタイムサービスを呼び出し、PostgreSQL・Redis と任意のストレージにデータを保存" width="100%">
 </picture>
 </a>
 
-文書解析・ベクトル化・検索から大規模モデル推論まで、各工程をモジュール化し、コンポーネントは差し替え・拡張できます。ローカルとプライベートクラウドへのデプロイに対応し、Web UI はすぐに使い始められます。詳しくは：[アーキテクチャ概要](https://weknora.weixin.qq.com/docs/02-architecture/01-overview) · [RAG パイプライン](https://weknora.weixin.qq.com/docs/02-architecture/04-rag-pipeline) · [拡張ポイント](https://weknora.weixin.qq.com/docs/06-development/03-extension-points)（中国語）。
+文書解析・ベクトル化・検索から大規模モデル推論まで、各工程をモジュール化し、コンポーネントは差し替え・拡張できます。ローカルとプライベートクラウドへのデプロイに対応し、Web UI はすぐに使い始められます。詳しくは：[アーキテクチャ概要](https://github.com/hermon/knowledge-one/blob/main/website-docs/02-architecture/01-overview.md) · [RAG パイプライン](https://github.com/hermon/knowledge-one/blob/main/website-docs/02-architecture/04-rag-pipeline.md) · [拡張ポイント](https://github.com/hermon/knowledge-one/blob/main/website-docs/06-development/03-extension-points.md)（中国語）。
 
 ## 機能概要
 
 | 領域 | 主な機能 |
 |------|----------|
-| [Q&A と Agent](https://weknora.weixin.qq.com/docs/03-features/07-agent) | クイック Q&A はナレッジベースから出典付きで回答し、スマート推論では ReAct エージェントがナレッジベース、Web 検索、MCP ツール、スキル、ローカルブラウザを組み合わせます。実行中の会話への要件追加・分岐・巻き戻しと、セッションをまたぐ[長期メモリ](https://weknora.weixin.qq.com/docs/03-features/23-memory)に対応 |
-| [Wiki](https://weknora.weixin.qq.com/docs/03-features/14-wiki) | エージェントが相互リンクされた Wiki ページとナレッジグラフを生成。ブラウザ内編集、バージョン差分とロールバック |
-| [スキルとサンドボックス](https://weknora.weixin.qq.com/docs/03-features/22-skills-sandbox) | ClawHub / SkillHub / Git / ZIP からインストールするスキルカタログ。セッション単位で永続する Docker / E2B / Cube サンドボックスと設定単位のネットワークポリシー。チャットの横にインタラクティブターミナルとグラフィカルデスクトップ |
-| [ナレッジベース](https://weknora.weixin.qq.com/docs/03-features/02-knowledge-base) | FAQ・ドキュメント・Wiki の 3 種類。フォルダーツリー、チャンク編集とバージョン履歴、アップロード単位の解析・チャンキング・マルチモーダル設定、自動タグ付け |
-| [検索](https://weknora.weixin.qq.com/docs/03-features/05-retrieval-engines) | キーワード + ベクトルのハイブリッド検索、リランク、親子チャンキング、GraphRAG（[Neo4j](https://weknora.weixin.qq.com/docs/03-features/09-knowledge-graph)）。リコール的中率と BLEU / ROUGE によるエンドツーエンド評価 |
-| [権限とセキュリティ](https://weknora.weixin.qq.com/docs/03-features/01-tenant-auth) | 4 階層ロールと監査ログを備えたワークスペース RBAC、スコープ付き API キー、OIDC、AES-256-GCM による資格情報の暗号化、SSRF 対策済みの外部通信とホワイトリスト限定モード |
-| [運用](https://weknora.weixin.qq.com/docs/03-features/16-observability) | Langfuse による Agent ステップ・トークン消費・パイプラインのトレーシング、ドキュメント解析タイムライン、Worker プール付きのタスクキューダッシュボード、バージョンアップ時の自動 DB マイグレーション |
+| [Q&A と Agent](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/07-agent.md) | クイック Q&A はナレッジベースから出典付きで回答し、スマート推論では ReAct エージェントがナレッジベース、Web 検索、MCP ツール、スキル、ローカルブラウザを組み合わせます。実行中の会話への要件追加・分岐・巻き戻しと、セッションをまたぐ[長期メモリ](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/23-memory.md)に対応 |
+| [Wiki](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/14-wiki.md) | エージェントが相互リンクされた Wiki ページとナレッジグラフを生成。ブラウザ内編集、バージョン差分とロールバック |
+| [スキルとサンドボックス](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/22-skills-sandbox.md) | ClawHub / SkillHub / Git / ZIP からインストールするスキルカタログ。セッション単位で永続する Docker / E2B / Cube サンドボックスと設定単位のネットワークポリシー。チャットの横にインタラクティブターミナルとグラフィカルデスクトップ |
+| [ナレッジベース](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/02-knowledge-base.md) | FAQ・ドキュメント・Wiki の 3 種類。フォルダーツリー、チャンク編集とバージョン履歴、アップロード単位の解析・チャンキング・マルチモーダル設定、自動タグ付け |
+| [検索](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/05-retrieval-engines.md) | キーワード + ベクトルのハイブリッド検索、リランク、親子チャンキング、GraphRAG（[Neo4j](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/09-knowledge-graph.md)）。リコール的中率と BLEU / ROUGE によるエンドツーエンド評価 |
+| [権限とセキュリティ](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/01-tenant-auth.md) | 4 階層ロールと監査ログを備えたワークスペース RBAC、スコープ付き API キー、OIDC、AES-256-GCM による資格情報の暗号化、SSRF 対策済みの外部通信とホワイトリスト限定モード |
+| [運用](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/16-observability.md) | Langfuse による Agent ステップ・トークン消費・パイプラインのトレーシング、ドキュメント解析タイムライン、Worker プール付きのタスクキューダッシュボード、バージョンアップ時の自動 DB マイグレーション |
 
 ### 対応バックエンド
 
 | コンポーネント | 選択肢 |
 |----------------|--------|
-| [大規模モデル](https://weknora.weixin.qq.com/docs/03-features/06-models) | 31 の組み込みベンダー。OpenAI / Azure OpenAI / Anthropic / DeepSeek / Qwen（Alibaba Cloud）/ Zhipu / Hunyuan / Doubao（Volcengine）/ Gemini / MiniMax / NVIDIA / SiliconFlow / OpenRouter / LiteLLM / Ollama など |
+| [大規模モデル](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/06-models.md) | 31 の組み込みベンダー。OpenAI / Azure OpenAI / Anthropic / DeepSeek / Qwen（Alibaba Cloud）/ Zhipu / Hunyuan / Doubao（Volcengine）/ Gemini / MiniMax / NVIDIA / SiliconFlow / OpenRouter / LiteLLM / Ollama など |
 | Embedding | Ollama / BGE / GTE / Zhipu / OpenAI 互換 API |
 | ベクトル DB | PostgreSQL (pgvector) / Elasticsearch / OpenSearch / Milvus / Weaviate / Qdrant / Apache Doris / Tencent VectorDB |
-| [オブジェクトストレージ](https://weknora.weixin.qq.com/docs/03-features/19-storage-backends) | ローカル / Tencent Cloud COS / MinIO / AWS S3 / 火山引擎 TOS / Alibaba Cloud OSS / 金山雲 KS3 / 華為雲 OBS |
-| [文書フォーマット](https://weknora.weixin.qq.com/docs/03-features/03-document-parsing) | PDF / Word / PPT / Excel / CSV / TXT / Markdown / HTML / EPUB / MHTML / JSON / XMind / 画像 |
-| [データソース](https://weknora.weixin.qq.com/docs/03-features/10-datasource) | Feishu ナレッジベース / Feishu クラウドドライブ / Lark / Confluence / GitLab / Tencent IMA / Notion / Yuque / DingTalk Docs / Seafile / RSS |
-| [IM 統合](https://weknora.weixin.qq.com/docs/03-features/12-im-integration) | WeChat Work / Feishu / Lark / QQBot / Slack / Telegram / DingTalk / Mattermost / WeChat / Yunzhijia |
-| [Web 検索](https://weknora.weixin.qq.com/docs/03-features/11-web-search) | DuckDuckGo / Bing / Google / Tavily / Baidu / Ollama / SearXNG / Keenable / Zhipu AI / Exa / Metaso / Bocha / Serply / SearchApi |
+| [オブジェクトストレージ](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/19-storage-backends.md) | ローカル / Tencent Cloud COS / MinIO / AWS S3 / 火山引擎 TOS / Alibaba Cloud OSS / 金山雲 KS3 / 華為雲 OBS |
+| [文書フォーマット](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/03-document-parsing.md) | PDF / Word / PPT / Excel / CSV / TXT / Markdown / HTML / EPUB / MHTML / JSON / XMind / 画像 |
+| [データソース](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/10-datasource.md) | Feishu ナレッジベース / Feishu クラウドドライブ / Lark / Confluence / GitLab / Tencent IMA / Notion / Yuque / DingTalk Docs / Seafile / RSS |
+| [IM 統合](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/12-im-integration.md) | WeChat Work / Feishu / Lark / QQBot / Slack / Telegram / DingTalk / Mattermost / WeChat / Yunzhijia |
+| [Web 検索](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/11-web-search.md) | DuckDuckGo / Bing / Google / Tavily / Baidu / Ollama / SearXNG / Keenable / Zhipu AI / Exa / Metaso / Bocha / Serply / SearchApi |
 | デプロイ | Docker Compose / Kubernetes (Helm) / Lite シングルバイナリ / デスクトップアプリ。オフライン・プライベートクラウドに対応。UI は中国語 / 英語 / 日本語 / 韓国語 / ロシア語 |
 
 ## クライアントとエコシステム
@@ -357,15 +315,11 @@ docker compose up -d    # 新しいイメージでコンテナを再作成
 | | クライアント | 用途 |
 |:-:|------------|------|
 | <img src="./docs/images/readme/icons/terminal.svg" width="22" height="22" alt=""> | [**CLI `kni`**](./cli/README.md) | Agent ファーストのコマンドライン。API 全体を扱え、厳選した MCP ツールと同梱の Agent Skills を提供 |
-| <img src="./docs/images/readme/icons/plug.svg" width="22" height="22" alt=""> | [**組み込み MCP Server**](https://weknora.weixin.qq.com/docs/03-features/08-mcp) | Streamable HTTP でナレッジベースを Cursor、Claude などの MCP クライアントに公開。[`mcp-server/`](./mcp-server/MCP_CONFIG.md) の Python サーバーは非推奨 |
-| <img src="./website-docs/homepage/public/docs/_home/brands/browserskill.png" width="22" height="22" alt=""> | [**ローカルブラウザ（BrowserSkill）**](https://weknora.weixin.qq.com/docs/05-clients/09-local-browser) | エージェントがユーザー自身の Chrome / Edge を操作 |
-| <img src="./website-docs/homepage/public/docs/_home/brands/chrome.svg" width="22" height="22" alt=""> | [**Chrome 拡張機能**](https://chromewebstore.google.com/detail/jpemjbopikggjlmikmclgbmkhhopjdgd) | テキスト、画像、ページ全体を選択してワンクリックでナレッジエントリとして保存。コピペやファイルアップロードは不要 |
+| <img src="./docs/images/readme/icons/plug.svg" width="22" height="22" alt=""> | [**組み込み MCP Server**](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/08-mcp.md) | Streamable HTTP でナレッジベースを Cursor、Claude などの MCP クライアントに公開。[`mcp-server/`](./mcp-server/MCP_CONFIG.md) の Python サーバーは非推奨 |
+| <img src="./website-docs/homepage/public/docs/_home/brands/browserskill.png" width="22" height="22" alt=""> | [**ローカルブラウザ（BrowserSkill）**](https://github.com/hermon/knowledge-one/blob/main/website-docs/05-clients/09-local-browser.md) | エージェントがユーザー自身の Chrome / Edge を操作 |
 | <img src="./docs/images/readme/icons/phone.svg" width="22" height="22" alt=""> | [**WeChat ミニプログラム**](./miniprogram/README.md) | 軽量なモバイルクライアント。API の設定、ナレッジベースの選択、URL のインポート、WeChat からのナレッジ Q&A |
-| <img src="./docs/images/readme/icons/skills.svg" width="22" height="22" alt=""> | [**ClawHub Skill**](https://clawhub.ai/lyingbug/weknora) | ClawHub で公開された Knowledge One スキル。REST API でドキュメントのインポート、ハイブリッド検索、ナレッジ管理 |
-| <img src="./website-docs/homepage/public/docs/_home/brands/deepseek-color.svg" width="22" height="22" alt=""> | [**DeepSeek Harness プラグイン**](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora) | `dsh` エージェントがナレッジベースの一覧表示、検索、ドキュメントの読み取りを行い、Knowledge One のチャットセッションで質問できる |
-| <img src="./docs/images/readme/icons/code.svg" width="22" height="22" alt=""> | [**ウェブ埋め込み Widget**](https://weknora.weixin.qq.com/docs/03-features/13-embed-channel) | エージェントを外部サイトに公開 |
-| <img src="./docs/images/readme/icons/braces.svg" width="22" height="22" alt=""> | [**Go SDK**](https://weknora.weixin.qq.com/docs/05-clients/03-go-sdk) | ナレッジベース・ドキュメント・セッションなどの CRUD と SSE ストリーミング Q&A |
-| <img src="./website-docs/homepage/public/docs/_home/brands/wechat-dialog.png" width="22" height="22" alt=""> | [**WeChat 対話オープンプラットフォーム**](https://chatbot.weixin.qq.com) | Knowledge One をベースにしたホスティング型 Q&A。ナレッジをアップロードするだけで WeChat 内に Q&A サービスを公開 |
+| <img src="./docs/images/readme/icons/code.svg" width="22" height="22" alt=""> | [**ウェブ埋め込み Widget**](https://github.com/hermon/knowledge-one/blob/main/website-docs/03-features/13-embed-channel.md) | エージェントを外部サイトに公開 |
+| <img src="./docs/images/readme/icons/braces.svg" width="22" height="22" alt=""> | [**Go SDK**](https://github.com/hermon/knowledge-one/blob/main/website-docs/05-clients/03-go-sdk.md) | ナレッジベース・ドキュメント・セッションなどの CRUD と SSE ストリーミング Q&A |
 
 ### コマンドラインツール
 
@@ -380,20 +334,20 @@ kni doc upload notes.md
 kni chat "設計ドキュメントを要約して"
 ```
 
-ヘッドレス / CI 環境では `WEKNORA_API_KEY` と `WEKNORA_HOST` を設定すれば `auth login` は不要で、資格情報はディスクに書き込まれません。インストールと 5 分間のクイックスタートは [`cli/README.md`](./cli/README.md)、AI エージェントが依存する運用上の約束は [`cli/AGENTS.md`](./cli/AGENTS.md) を参照してください。
+ヘッドレス / CI 環境では `KNOWLEDGE_ONE_API_KEY` と `KNOWLEDGE_ONE_HOST` を設定すれば `auth login` は不要で、資格情報はディスクに書き込まれません。インストールと 5 分間のクイックスタートは [`cli/README.md`](./cli/README.md)、AI エージェントが依存する運用上の約束は [`cli/AGENTS.md`](./cli/AGENTS.md) を参照してください。
 
 ## ドキュメント
 
-製品ドキュメントは **[weknora.weixin.qq.com/docs](https://weknora.weixin.qq.com/docs/)**（中国語）にあります。「入門 → アーキテクチャ → 機能 → API → クライアント → 開発」の 6 セクションで構成され、約 360 の API エンドポイント、約 150 の環境変数、9 つの拡張ポイントを網羅しています。
+製品ドキュメントは **[website-docs](https://github.com/hermon/knowledge-one/tree/main/website-docs)**（中国語）にあります。「入門 → アーキテクチャ → 機能 → API → クライアント → 開発」の 6 セクションで構成され、約 360 の API エンドポイント、約 150 の環境変数、9 つの拡張ポイントを網羅しています。
 
 | ここから | |
 |---------|---|
-| [製品紹介](https://weknora.weixin.qq.com/docs/01-getting-started/01-introduction) | 機能の概要 |
-| [インストール](https://weknora.weixin.qq.com/docs/01-getting-started/02-installation) | Docker Compose、Helm、Lite、デスクトップ |
-| [設定](https://weknora.weixin.qq.com/docs/01-getting-started/04-configuration) | 環境変数とモデル設定 |
-| [トラブルシューティング](https://weknora.weixin.qq.com/docs/01-getting-started/05-troubleshooting) | よくある問題と解決方法 |
-| [API ドキュメント](https://weknora.weixin.qq.com/docs/04-api/01-api-overview) | REST API の概要 |
-| [リリースノート](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1) | 各バージョンの変更点 |
+| [製品紹介](https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/01-introduction.md) | 機能の概要 |
+| [インストール](https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/02-installation.md) | Docker Compose、Helm、Lite、デスクトップ |
+| [設定](https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/04-configuration.md) | 環境変数とモデル設定 |
+| [トラブルシューティング](https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/05-troubleshooting.md) | よくある問題と解決方法 |
+| [API ドキュメント](https://github.com/hermon/knowledge-one/blob/main/website-docs/04-api/01-api-overview.md) | REST API の概要 |
+| [リリースノート](https://github.com/hermon/knowledge-one/blob/main/website-docs/07-releases/v0.9.1.md) | 各バージョンの変更点 |
 
 ## 開発ガイド
 
@@ -410,13 +364,13 @@ make dev-frontend   # フロントエンドを起動（新しいターミナル�
 - Docker イメージの再構築が不要
 - IDE のブレークポイントデバッグに対応
 
-詳細は[開発環境クイックスタート](https://weknora.weixin.qq.com/docs/06-development/01-dev-guide)（中国語）を参照してください。
+詳細は[開発環境クイックスタート](https://github.com/hermon/knowledge-one/blob/main/website-docs/06-development/01-dev-guide.md)（中国語）を参照してください。
 
 ドキュメントサイトと製品ホームページのソースは [`website-docs/`](./website-docs/README.md) にあります。Node.js 24 で `cd website-docs && npm run setup && npm run build && npm run preview` を実行すると両方をプレビューできます。統合された静的出力は `/` でホームページ、`/docs/` でドキュメントを配信します。Nginx と Docker でのデプロイ方法は同ディレクトリの README を参照してください。
 
 ## 貢献ガイド
 
-[Issue](https://github.com/Tencent/Knowledge One/issues) や Pull Request の提出を歓迎します。
+[Issue](https://github.com/hermon/knowledge-one/issues) や Pull Request の提出を歓迎します。
 
 - **フロー：** Fork → ブランチ作成 → 変更をコミット → PR を作成
 - **規約：** `gofmt` でコードをフォーマットし、[Conventional Commits](https://www.conventionalcommits.org/) に従う（`feat:` / `fix:` / `docs:` / `test:` / `refactor:`）
@@ -453,7 +407,7 @@ make test
 
 すべてのコントリビューターに感謝します：
 
-[![Contributors](https://contrib.rocks/image?repo=Tencent/Knowledge One)](https://github.com/Tencent/Knowledge One/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=hermon/knowledge-one)](https://github.com/hermon/knowledge-one/graphs/contributors)
 
 ## ライセンス
 

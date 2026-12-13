@@ -10,15 +10,15 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/api/anthropicmessages"
-	"github.com/hermonai/knowledge-one/internal/models/api/googlegenai"
-	"github.com/hermonai/knowledge-one/internal/models/api/openaicompletions"
-	"github.com/hermonai/knowledge-one/internal/models/api/openairesponses"
-	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
-	"github.com/hermonai/knowledge-one/internal/models/utils/ollama"
-	"github.com/hermonai/knowledge-one/internal/types"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api/anthropicmessages"
+	"github.com/hermon/knowledge-one/internal/models/api/googlegenai"
+	"github.com/hermon/knowledge-one/internal/models/api/openaicompletions"
+	"github.com/hermon/knowledge-one/internal/models/api/openairesponses"
+	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
+	"github.com/hermon/knowledge-one/internal/models/utils/ollama"
+	"github.com/hermon/knowledge-one/internal/types"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // Message and the other aliases below re-export the request model defined

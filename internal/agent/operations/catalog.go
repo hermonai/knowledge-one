@@ -1,4 +1,4 @@
-// Package operations is the catalog of WeKnora HTTP API operations an agent
+// Package operations is the catalog of Hermon Knowledge One HTTP API operations an agent
 // may run on behalf of the signed-in user.
 //
 // The catalog is the allow-list: nothing outside it is reachable. Entries are
@@ -18,8 +18,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/hermonai/knowledge-one/internal/agent/policy"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/policy"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Risk classifies an operation by its effect on user data.

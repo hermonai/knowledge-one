@@ -3,7 +3,7 @@ package service
 import (
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // buildKnowledgeIndexContent adds only the document title to searchable text.

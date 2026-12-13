@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/agent/operations"
+	"github.com/hermon/knowledge-one/internal/agent/operations"
 )
 
 // parsingAndFAQDetail keeps the actual change visible on the approval card.

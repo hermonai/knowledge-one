@@ -15,11 +15,11 @@
 | `desktop` | `-desktop` | E2B 图形桌面模板基础镜像 |
 | `desktop-cube` | `-desktop-cube` | Cube 图形桌面模板，含 envd |
 
-镜像名为 `wechatopenai/weknora-sandbox:<版本><后缀>`。模板 ID 属于具体集群或账号，不应把其他部署的 ID 直接复制过来。生产模板应对应已验证的应用版本；构建 target 和发布架构以仓库 Dockerfile、发布工作流为准。
+镜像名为 `hermon/knowledge-one-sandbox:<版本><后缀>`。模板 ID 属于具体集群或账号，不应把其他部署的 ID 直接复制过来。生产模板应对应已验证的应用版本；构建 target 和发布架构以仓库 Dockerfile、发布工作流为准。
 
 ## Docker 部署
 
-Docker 后端默认关闭。系统管理员在「系统设置 → 网络安全」启用；尚未落库时可由 `WEKNORA_SANDBOX_DOCKER_ENABLED=true` 回退。关闭后仍可查看和删除已有配置，但不会新建会话容器。
+Docker 后端默认关闭。系统管理员在「系统设置 → 网络安全」启用；尚未落库时可由 `KNOWLEDGE_ONE_SANDBOX_DOCKER_ENABLED=true` 回退。关闭后仍可查看和删除已有配置，但不会新建会话容器。
 
 一个配置连接一个 daemon，一个会话使用一个长驻容器。没有跨主机调度；不同 app 副本若连接各自独立的本机 daemon，不能假定会共享容器和技能快照。
 
@@ -40,7 +40,7 @@ app 运行在容器里时，要挂载实际 Docker socket，或改连远端 daem
 
 ### 技能快照与磁盘
 
-技能安装通过 `docker commit` 生成 `weknora-skill/` 本地镜像，后续会话从安装快照启动。它保存文件系统，不保存内存状态；当前不支持租户共享卷或 Docker 图形桌面。
+技能安装通过 `docker commit` 生成 `knowledge-one-skill/` 本地镜像，后续会话从安装快照启动。它保存文件系统，不保存内存状态；当前不支持租户共享卷或 Docker 图形桌面。
 
 增量快照继承旧镜像层，删除旧 tag 不一定释放磁盘；卸载技能会新增删除标记层，原文件仍可能留在父层。当前流程不自动压平镜像或跨 daemon 分发。监控层数和磁盘，清理前确认会话与快照引用；需要新底模时新建配置并重新安装技能。
 
@@ -83,7 +83,7 @@ Cube guest DNS 属于模板配置。更改 DNS/镜像后需重建模板才会进
 Docker 终端是一个 `TTY=true` 的 exec，Engine API 不支持重新附着，因此行为与 Cube/E2B 不同：
 
 - 终端打开期间会定期刷新空闲回收用的活动标记，容器不会因 `DockerIdleTTL` 被回收；关闭后按 `DockerIdleTTL` 正常回收。
-- 终端断开（关闭面板、空闲断开、网络中断）时，Knowledge One 会像关闭终端窗口一样向该 Shell 及其子进程发送 SIGHUP，前台任务随之结束，`nohup` 启动的后台任务保留。
+- 终端断开（关闭面板、空闲断开、网络中断）时，Hermon Knowledge One 会像关闭终端窗口一样向该 Shell 及其子进程发送 SIGHUP，前台任务随之结束，`nohup` 启动的后台任务保留。
 - 前端不会对 Docker 终端自动重连，用户点「重新连接」会得到一个新 Shell。
 - 沙箱未运行时（容器已停止或已被空闲回收）提示「可能已被回收」，启动后若容器已被删除会新建沙箱，之前的文件不会保留。
 
@@ -92,10 +92,10 @@ Docker 终端是一个 `TTY=true` 的 exec，Engine API 不支持重新附着，
 仅 Cube/E2B 桌面模板支持对话侧栏桌面。首次打开时由后端启动桌面进程；配置需选择桌面模板并设置 `desktop_enabled`。技能已安装后不能原地切换底模。
 
 ```text
-浏览器 noVNC → Knowledge One 票据中继 → 提供商网关 → websockify :6080 → 本机 x11vnc :5900
+浏览器 noVNC → Hermon Knowledge One 票据中继 → 提供商网关 → websockify :6080 → 本机 x11vnc :5900
 ```
 
-浏览器不持有沙箱 API Key、入站 token 或 websockify 密码。桌面票据仅可消费一次，完整定义见[会话 API](../04-api/02-api-chat.md#sandbox-desktop)。Cube 桌面模板的 `exposedPorts` 只暴露 envd 的 49983，**不要把 6080 加入宿主机 NAT**，桌面必须经过网关与 Knowledge One 中继。
+浏览器不持有沙箱 API Key、入站 token 或 websockify 密码。桌面票据仅可消费一次，完整定义见[会话 API](../04-api/02-api-chat.md#sandbox-desktop)。Cube 桌面模板的 `exposedPorts` 只暴露 envd 的 49983，**不要把 6080 加入宿主机 NAT**，桌面必须经过网关与 Hermon Knowledge One 中继。
 
 每个会话同时只允许一条桌面中继，多副本槽位由 Redis 协调。沙箱重建后以 `SANDBOX_REBUILT` 提醒断开，不能把新桌面当成保留了原临时文件的旧实例。空闲判断使用 RFB 键鼠活动，截图请求不算用户操作。
 
@@ -122,8 +122,8 @@ go test ./internal/sandbox -run 'TestDocker' -count=1
 真实 Docker 验证需要先构建标准镜像，会创建测试容器：
 
 ```bash
-docker build -f docker/Dockerfile.sandbox --target sandbox -t wechatopenai/weknora-sandbox:dev .
-DOCKER_INTEGRATION_IMAGE=wechatopenai/weknora-sandbox:dev \
+docker build -f docker/Dockerfile.sandbox --target sandbox -t hermon/knowledge-one-sandbox:dev .
+DOCKER_INTEGRATION_IMAGE=hermon/knowledge-one-sandbox:dev \
 go test -tags=docker_integration ./internal/sandbox \
   -run '^TestDocker.*Integration' -count=1 -v -timeout=15m
 ```

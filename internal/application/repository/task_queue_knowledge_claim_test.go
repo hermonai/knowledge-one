@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -59,11 +59,11 @@ func TestClaimKnowledgePreservesWholeKeyExclusion(t *testing.T) {
 
 func progressPostgresDB(t *testing.T) *gorm.DB {
 	t.Helper()
-	dsn := os.Getenv("WEKNORA_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWLEDGE_ONE_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("WEKNORA_TEST_POSTGRES_DSN is not set")
+		t.Skip("KNOWLEDGE_ONE_TEST_POSTGRES_DSN is not set")
 	}
-	require.True(t, strings.Contains(dsn, "dbname=weknora_task_progress_test"),
+	require.True(t, strings.Contains(dsn, "dbname=knowledge_one_task_progress_test"),
 		"use a disposable task-progress test DB")
 	config := &gorm.Config{Logger: logger.Default.LogMode(logger.Silent)}
 	base, err := gorm.Open(postgres.Open(dsn), config)

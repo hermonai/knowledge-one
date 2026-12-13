@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
@@ -513,7 +513,7 @@ func TestStageSessionAttachmentsUsesLayoutInputDir(t *testing.T) {
 	store := newFakeInputStore()
 	layout := sandbox.WorkspaceLayout{
 		Root:     "/Users/dev/My Project",
-		InputDir: "/Users/dev/App Support/WeKnora/sessions/s1/input",
+		InputDir: "/Users/dev/App Support/knowledge-one/sessions/s1/input",
 	}
 
 	staged, err := stageAttachmentsWithLayout(t, store, layout, oneAttachment())

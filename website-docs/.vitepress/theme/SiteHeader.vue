@@ -12,7 +12,7 @@ const docsNavigation = [
   { label: 'API', href: '/docs/04-api/01-api-overview', section: '/docs/04-api/' },
   { label: '客户端', href: '/docs/05-clients/01-frontend', section: '/docs/05-clients/' },
   { label: '开发', href: '/docs/06-development/01-dev-guide', section: '/docs/06-development/' },
-  { label: '版本', href: `/docs/07-releases/${theme.value.weknoraVersion}`, section: '/docs/07-releases/' },
+  { label: '版本', href: `/docs/07-releases/${theme.value.knowledgeOneVersion}`, section: '/docs/07-releases/' },
 ]
 const open = ref(false)
 watch(() => route.path, () => open.value = false)
@@ -29,7 +29,7 @@ onUnmounted(() => document.removeEventListener('keydown', closeMenu))
 <template>
   <header class="wk-header wk-docs-header">
     <div class="wk-header-inner">
-      <a class="wk-brand" href="/" target="_self" aria-label="Knowledge One 首页"><span class="wk-logo"><img :src="`${homeAssets}/brand/weknora-original.png`" alt="Knowledge One" width="945" height="650"></span></a>
+      <a class="wk-brand" href="/" target="_self" aria-label="Hermon Knowledge One 首页"><span class="wk-logo"><img :src="`${homeAssets}/brand/knowledge-one.png`" alt="Hermon Knowledge One" width="904" height="208"></span></a>
       <nav id="main-navigation" class="wk-navigation" :class="{ 'is-open': open }" aria-label="文档导航">
         <a v-for="item in docsNavigation" :key="item.href" :href="item.href" :aria-current="route.path.startsWith(item.section) ? 'page' : undefined" @click="open = false">{{ item.label }}</a>
         <div class="wk-header-search"><Search /></div>

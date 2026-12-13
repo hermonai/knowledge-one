@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/im"
 	"github.com/gin-gonic/gin"
 )
 

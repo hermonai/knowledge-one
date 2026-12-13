@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/searchutil"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/searchutil"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // selectMMRNaive recomputes the redundancy of every candidate against every

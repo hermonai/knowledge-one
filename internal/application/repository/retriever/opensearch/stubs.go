@@ -3,7 +3,7 @@ package opensearch
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // This file holds the remaining stubs for methods whose real implementation

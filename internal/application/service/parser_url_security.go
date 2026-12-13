@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 var parserOutboundURLKeys = []string{

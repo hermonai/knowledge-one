@@ -6,18 +6,18 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/models/utils/ollama"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/utils/ollama"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
 // Opt-in: loads an existing model with synthetic text, without pulling models
 // or writing memory/index data. The model may remain resident for 30 minutes.
 func TestLiveOllamaEmbeddingWarmBudget(t *testing.T) {
-	base := os.Getenv("WEKNORA_OLLAMA_TEST_URL")
-	model := os.Getenv("WEKNORA_OLLAMA_TEST_MODEL")
+	base := os.Getenv("KNOWLEDGE_ONE_OLLAMA_TEST_URL")
+	model := os.Getenv("KNOWLEDGE_ONE_OLLAMA_TEST_MODEL")
 	if base == "" || model == "" {
-		t.Skip("set WEKNORA_OLLAMA_TEST_URL and WEKNORA_OLLAMA_TEST_MODEL for a live warm-budget check")
+		t.Skip("set KNOWLEDGE_ONE_OLLAMA_TEST_URL and KNOWLEDGE_ONE_OLLAMA_TEST_MODEL for a live warm-budget check")
 	}
 	t.Setenv("OLLAMA_BASE_URL", base)
 	svc, err := ollama.GetOllamaService()

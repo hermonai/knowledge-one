@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/format"
+	"github.com/hermon/knowledge-one/cli/internal/format"
 )
 
 // A malformed --jq expression must surface as *format.JQError so the cmdutil

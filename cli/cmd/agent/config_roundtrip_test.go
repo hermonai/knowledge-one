@@ -10,17 +10,17 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/cli/cmd"
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/prompt"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/cmd"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/prompt"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // A rename must send back every config field the server returned: the update
 // replaces the whole stored config.
 func TestAgentUpdate_NamePreservesServerConfigFields(t *testing.T) {
-	t.Setenv("WEKNORA_PROFILE", "")
+	t.Setenv("KNOWLEDGE_ONE_PROFILE", "")
 	iostreams.SetForTest(t)
 	kept := map[string]any{
 		"mcp_auth_wait_timeout":             float64(45),

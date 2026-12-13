@@ -7,7 +7,7 @@ import (
 	"unicode"
 
 	htmltomd "github.com/JohannesKaufmann/html-to-markdown/v2"
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
 )
 
 var (

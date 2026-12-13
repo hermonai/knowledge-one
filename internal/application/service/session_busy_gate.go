@@ -4,7 +4,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // SessionBusyGate is process-local exclusion between send and rewind when

@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/models/providers"
-	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/models/providers"
+	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -93,7 +93,7 @@ func TestCatalogMigrationBaseline(t *testing.T) {
 		}
 	}
 	const path = "testdata/catalog-baseline.json"
-	if os.Getenv("WEKNORA_UPDATE_MODEL_BASELINE") == "1" {
+	if os.Getenv("KNOWLEDGE_ONE_UPDATE_MODEL_BASELINE") == "1" {
 		data, err := json.MarshalIndent(actual, "", "  ")
 		require.NoError(t, err)
 		require.NoError(t, os.MkdirAll("testdata", 0o755))

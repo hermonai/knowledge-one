@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-const shellJobMarkerPrefix = "__WEKNORA_SJ__"
+const shellJobMarkerPrefix = "__KNOWLEDGE_ONE_SJ__"
 
 // shellJobRotateFunc keeps an 8 KiB head and rotates a stream at 16 MiB.
 // Truncating with `: >` leaves no sparse hole; writers only append.
@@ -304,7 +304,7 @@ func shellJobWrapperScript(job ShellJobMeta, execCommand string, docker bool) st
 		shSingleQuote(execCommand))
 	b.WriteString("C=$!;\n")
 	if docker {
-		b.WriteString("( while :; do sleep 30; touch /var/lib/weknora-sandbox-activity; done ) &\n")
+		b.WriteString("( while :; do sleep 30; touch /var/lib/knowledge-one-sandbox-activity; done ) &\n")
 		b.WriteString("TOUCH=$!;\n")
 	} else {
 		b.WriteString("TOUCH=0;\n")
@@ -351,7 +351,7 @@ if [ "$PGID" -gt 1 ] && [ -d "/proc/$PGID" ]; then
   kill -KILL -$PGID 2>/dev/null || true
 fi
 if [ "$TOUCH" -gt 1 ] && [ -r "/proc/$TOUCH/cmdline" ] &&
-  tr '\0' ' ' < "/proc/$TOUCH/cmdline" | grep -F -q weknora-sandbox-activity; then
+  tr '\0' ' ' < "/proc/$TOUCH/cmdline" | grep -F -q knowledge-one-sandbox-activity; then
   kill -KILL "$TOUCH" 2>/dev/null || true
 fi
 true

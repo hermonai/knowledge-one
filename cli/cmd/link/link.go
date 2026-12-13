@@ -1,5 +1,5 @@
 // Package linkcmd implements `kni link` - binds the current working
-// directory to a knowledge base by writing .weknora/project.yaml. Always
+// directory to a knowledge base by writing .knowledge-one/project.yaml. Always
 // overwrites an existing link silently rather than refusing when one is
 // already present. The cobra Long: text covers the user-facing modes
 // (--kb / TTY / non-TTY).
@@ -14,9 +14,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/projectlink"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/projectlink"
 )
 
 // linkFields enumerates the fields surfaced for `--format json` discovery on
@@ -42,10 +42,10 @@ func NewCmd(f *cmdutil.Factory) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "link [kb]",
 		Short: "Bind the current directory to a knowledge base",
-		Long: `Writes .weknora/project.yaml in the current working directory pointing
+		Long: `Writes .knowledge-one/project.yaml in the current working directory pointing
 at the supplied knowledge base. Subsequent commands run from this directory
 (or any subdirectory) automatically resolve --kb from the link unless
-overridden by the --kb flag or WEKNORA_KB_ID env var.
+overridden by the --kb flag or KNOWLEDGE_ONE_KB_ID env var.
 
 Pass the knowledge base as a positional argument (kni link <id-or-name>) or
 via --kb — the two are equivalent — for non-interactive use (scripts, CI). Run
@@ -101,7 +101,7 @@ user explicitly asked to bind this directory; don't run it as a side effect.`,
 	cmdutil.AddFormatFlag(cmd, linkFields...)
 	cmdutil.AddDryRunFlag(cmd, &opts.DryRun)
 	cmdutil.SetAgentHelp(cmd, cmdutil.AgentHelp{
-		UsedFor:       "Bind the current directory to a knowledge base by writing .weknora/project.yaml. Give the KB as a positional arg or --kb (non-interactive); only run when the user explicitly asks to link this directory.",
+		UsedFor:       "Bind the current directory to a knowledge base by writing .knowledge-one/project.yaml. Give the KB as a positional arg or --kb (non-interactive); only run when the user explicitly asks to link this directory.",
 		RequiredFlags: []string{"<kb> positional or --kb (required when no TTY)"},
 		Examples:      []string{"kni link engineering", "kni link --kb a32a63ff-fb36-4874-bcaa-30f48570a694"},
 		Output:        "envelope.data has profile, kb_id, kb_name, project_link_path",
@@ -164,13 +164,13 @@ func resolveProfile(f *cmdutil.Factory) (string, error) {
 	}
 	if cfg.CurrentProfile == "" {
 		// `link` binds a directory to a profile+KB, so it needs a configured
-		// profile — env credentials (WEKNORA_API_KEY) alone have no profile to
+		// profile — env credentials (KNOWLEDGE_ONE_API_KEY) alone have no profile to
 		// record. Point at profile setup (not `auth login`, which loops with no
 		// profile) and name the headless alternative so an env-cred agent isn't
 		// stranded on a misleading hint.
 		return "", cmdutil.NewError(cmdutil.CodeAuthUnauthenticated,
 			"`link` records an active profile, but none is configured").
-			WithHint("register one with `kni profile add <name> --host <url> --use`; for a headless (WEKNORA_API_KEY) workflow, skip `link` and pass --kb per command or set WEKNORA_KB_ID").
+			WithHint("register one with `kni profile add <name> --host <url> --use`; for a headless (KNOWLEDGE_ONE_API_KEY) workflow, skip `link` and pass --kb per command or set KNOWLEDGE_ONE_KB_ID").
 			WithRetryArgv([]string{"kni", "profile", "add", "--help"})
 	}
 	return cfg.CurrentProfile, nil

@@ -52,9 +52,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models"
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 //go:embed assets/openai.svg

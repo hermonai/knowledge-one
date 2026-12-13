@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
 )
 
 // TestAgentInvoke_NowReturnsUnknownSubcommand verifies the deleted v0.6

@@ -4,14 +4,14 @@ Logos identify supported integrations and the teams or products featured in the 
 
 Paths below written as `public/brand/…`, `public/brands/…` and `public/product/…` live under `public/docs/_home/`, so the site serves them from `/docs/_home/` next to the rest of the documentation.
 
-- Knowledge One logo: `docs/images/logo.png` from the Knowledge One repository (the README logo), copied unchanged to `public/brand/weknora-original.png`. The site preserves all lettering, graphics and proportions. CSS hides only the empty outer canvas and blends the white background into the page; dark mode uses an inverted presentation with hue rotation. The source image remains unchanged.
-- Knowledge One browser icon: copied unchanged from the existing product's `frontend/public/favicon.ico` into the documentation (`/docs/favicon.ico`), which the homepage also uses. The replacement square sail SVG is no longer shipped.
-- Feishu, GitLab, Tencent IMA, Notion, Yuque, RSS, WeCom, Slack, Telegram: copied unchanged from the Knowledge One frontend asset library.
+- Hermon Knowledge One logo: `docs/images/logo.png` from the Hermon Knowledge One repository (the README logo), copied unchanged to `public/brand/knowledge-one-original.png`. The site preserves all lettering, graphics and proportions. CSS hides only the empty outer canvas and blends the white background into the page; dark mode uses an inverted presentation with hue rotation. The source image remains unchanged.
+- Hermon Knowledge One browser icon: copied unchanged from the existing product's `frontend/public/favicon.ico` into the documentation (`/docs/favicon.ico`), which the homepage also uses. The replacement square sail SVG is no longer shipped.
+- Feishu, GitLab, Tencent IMA, Notion, Yuque, RSS, WeCom, Slack, Telegram: copied unchanged from the Hermon Knowledge One frontend asset library.
 - Seafile: copied unchanged from `frontend/src/assets/img/datasource-seafile.png` to `public/brands/seafile.png`.
 - OpenAI, DeepSeek, Qwen, Hunyuan, Gemini, Ollama, MCP: static SVGs from [Lobe Icons](https://github.com/lobehub/lobe-icons), `@lobehub/icons-static-svg@1.95.0`. Upstream MIT license included with assets.
-- Confluence, DingTalk: copied unchanged from the Knowledge One frontend asset library (`frontend/src/assets/img/datasource-confluence.svg`, `frontend/src/assets/img/im/dingtalk.svg`).
+- Confluence, DingTalk: copied unchanged from the Hermon Knowledge One frontend asset library (`frontend/src/assets/img/datasource-confluence.svg`, `frontend/src/assets/img/im/dingtalk.svg`).
 - Claude (Anthropic), Zhipu, Kimi (Moonshot), Volcengine, MiniMax: copied unchanged from `internal/models/providers/assets/`, which carries the same Lobe Icons static SVGs; covered by the included Lobe Icons MIT license.
-- BrowserSkill: `frontend/src/assets/browserskill/logo.png` from the Knowledge One frontend (the extension's own icon, [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill)), copied unchanged to `public/brands/browserskill.png` with its MIT license as `public/brands/BROWSERSKILL-LICENSE`.
+- BrowserSkill: `frontend/src/assets/browserskill/logo.png` from the Hermon Knowledge One frontend (the extension's own icon, [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill)), copied unchanged to `public/brands/browserskill.png` with its MIT license as `public/brands/BROWSERSKILL-LICENSE`.
 - Chrome: [official Chrome website asset](https://www.google.com/chrome/static/images/chrome-logo-m100.svg).
 - File formats, REST API, CLI: generic interface icons, not brand logos.
 - LiteLLM: [official documentation favicon](https://docs.litellm.ai/img/favicon.ico).
@@ -20,13 +20,13 @@ Paths below written as `public/brand/…`, `public/brands/…` and `public/produ
 
 ## Community showcase
 
-The first eight logos below were copied from the maintainer-supplied `素材包.zip` on 2026-10-29. Eight more brands were added from `合作素材_20261119.zip` on 2026-11-19; existing brands in that pack are not duplicated. The new logos are copied byte-for-byte. All logos are served locally from `public/docs/_home/adopters/`, preserving the original artwork and proportions; only trailing whitespace in the original Lighthouse SVG was normalized. The entire logo card keeps a white background and dark company names in both themes, so white image canvases share the same surface. Original logo colors are preserved without filters or blending; there is no separate inner backing. The section and hover details follow the site theme. `app/adopters.ts` contains concise display copy based on the supplied use cases and [the public showcase issue](https://github.com/Tencent/WeKnora/issues/4801).
+The first eight logos below were copied from the maintainer-supplied `素材包.zip` on 2026-10-29. Eight more brands were added from `合作素材_20261119.zip` on 2026-11-19; existing brands in that pack are not duplicated. The new logos are copied byte-for-byte. All logos are served locally from `public/docs/_home/adopters/`, preserving the original artwork and proportions; only trailing whitespace in the original Lighthouse SVG was normalized. The entire logo card keeps a white background and dark company names in both themes, so white image canvases share the same surface. Original logo colors are preserved without filters or blending; there is no separate inner backing. The section and hover details follow the site theme. `app/adopters.ts` contains concise display copy based on the supplied use cases and [the public showcase issue](https://github.com/hermon/knowledge-one/issues/4801).
 
 | Brand | Supplied file | Local file | Source |
 | --- | --- | --- | --- |
-| 赛乐医疗 / Sifary | `img/01_logo.svg` | `sifary.svg` | [Community submission](https://github.com/Tencent/WeKnora/issues/4801#issuecomment-6439352798) |
-| 出版人杂志社 / China Publishers | `img/02_logo.png` | `china-publishers.png` | [Community submission](https://github.com/Tencent/WeKnora/issues/4801#issuecomment-6440012673) |
-| 智达创客 | `img/03_logo.png` | `zhida-chuangke.png` | [Community submission](https://github.com/Tencent/WeKnora/issues/4801#issuecomment-6464362211) |
+| 赛乐医疗 / Sifary | `img/01_logo.svg` | `sifary.svg` | [Community submission](https://github.com/hermon/knowledge-one/issues/4801#issuecomment-6439352798) |
+| 出版人杂志社 / China Publishers | `img/02_logo.png` | `china-publishers.png` | [Community submission](https://github.com/hermon/knowledge-one/issues/4801#issuecomment-6440012673) |
+| 智达创客 | `img/03_logo.png` | `zhida-chuangke.png` | [Community submission](https://github.com/hermon/knowledge-one/issues/4801#issuecomment-6464362211) |
 | 腾讯云 ClawPro | `img/04_ClawPro.svg` | `clawpro.svg` | Maintainer collection |
 | 光子工作室群 | `img/05_logo.png` | `lightspeed.png` | Maintainer collection |
 | 腾讯客服 | `img/06_logo.png` | `tencent-customer-service.png` | Maintainer collection |

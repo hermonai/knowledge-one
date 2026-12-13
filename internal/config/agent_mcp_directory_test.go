@@ -19,7 +19,7 @@ func TestMCPDirectoryMaxAge(t *testing.T) {
 func TestMCPDirectoryMaxAgeEnvOverride(t *testing.T) {
 	for value, want := range map[string]int{"30m": 1800, "900": 900, "-1": -1} {
 		t.Run(value, func(t *testing.T) {
-			t.Setenv("WEKNORA_AGENT_MCP_DIRECTORY_MAX_AGE", value)
+			t.Setenv("KNOWLEDGE_ONE_AGENT_MCP_DIRECTORY_MAX_AGE", value)
 			cfg := &Config{}
 			applyAgentEnvOverrides(cfg)
 			require.Equal(t, want, cfg.Agent.MCPDirectoryMaxAgeSeconds)

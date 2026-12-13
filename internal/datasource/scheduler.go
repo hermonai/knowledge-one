@@ -7,11 +7,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/runtime"
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/runtime"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/hibiken/asynq"
 	"github.com/robfig/cron/v3"
 )

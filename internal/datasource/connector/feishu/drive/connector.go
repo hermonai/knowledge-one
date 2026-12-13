@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // DriveConnector implements the datasource.Connector (and StreamingConnector)
@@ -286,7 +286,7 @@ func (c *DriveConnector) FetchIncremental(
 // and incremental paths: with cursor == nil it fetches everything, and with a
 // cursor it skips files whose recorded modified_time is unchanged - the same
 // mechanism that lets a sync which timed out mid-traversal resume from the last
-// checkpoint instead of restarting (Tencent/WeKnora#2136).
+// checkpoint instead of restarting (hermon/knowledge-one#2136).
 //
 // The per-node loop lives in the shared engine (engine.go); this shell only
 // wires the Drive NodeOps adapter.

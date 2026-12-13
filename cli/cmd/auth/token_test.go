@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/config"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/secrets"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/config"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/secrets"
 )
 
 // tokenTestFactory wires a config + in-memory secrets store the same way
@@ -25,7 +25,7 @@ func tokenTestFactory(t *testing.T, cfg *config.Config, store *secrets.MemStore)
 
 // TestAuthToken_DefaultIsRawToken locks the scripting contract: with no
 // explicit --format, `kni auth token` emits the raw token (so
-// WEKNORA_TOKEN=$(kni auth token) works), NOT the JSON envelope — even
+// KNOWLEDGE_ONE_TOKEN=$(kni auth token) works), NOT the JSON envelope — even
 // though the global --format default is json. Explicit --format json still
 // emits the {token,mode,profile} envelope (covered by the JSON test below).
 func TestAuthToken_DefaultIsRawToken(t *testing.T) {

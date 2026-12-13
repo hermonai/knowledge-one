@@ -24,7 +24,7 @@ func TestConvertPageWithTasksKeepsTaskStates(t *testing.T) {
 			t.Errorf("missing %q in converted page:\n%s", want, got)
 		}
 	}
-	if strings.Contains(got, "WEKNORACONFLUENCETASK") || strings.Contains(got, "- [ ] 普通") {
+	if strings.Contains(got, "KNOWLEDGE_ONECONFLUENCETASK") || strings.Contains(got, "- [ ] 普通") {
 		t.Errorf("task placeholder leaked or plain list was marked:\n%s", got)
 	}
 }
@@ -43,7 +43,7 @@ func TestConvertPageWithTasksKeepsNestedTaskStates(t *testing.T) {
 			t.Errorf("missing %q in converted page:\n%s", want, got)
 		}
 	}
-	if strings.Contains(got, "WEKNORACONFLUENCETASK") || strings.Contains(got, "[ ] 备注") {
+	if strings.Contains(got, "KNOWLEDGE_ONECONFLUENCETASK") || strings.Contains(got, "[ ] 备注") {
 		t.Errorf("task placeholder leaked or plain list was marked:\n%s", got)
 	}
 }

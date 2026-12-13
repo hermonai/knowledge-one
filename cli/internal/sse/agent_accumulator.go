@@ -3,7 +3,7 @@ package sse
 import (
 	"strings"
 
-	sdk "github.com/hermonai/knowledge-one/client"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // AgentToolEvent captures one tool_call / tool_result event from an

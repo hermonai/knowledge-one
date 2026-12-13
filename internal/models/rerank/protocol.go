@@ -7,8 +7,8 @@ import (
 	"sort"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/api"
 	"golang.org/x/sync/errgroup"
 )
 

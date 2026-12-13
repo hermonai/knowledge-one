@@ -5,15 +5,15 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
 
 // TestGetOrCreatePageReturnsWinnerOnSlugRace covers the ingest side of
-// Tencent/WeKnora#5656: when a concurrent batch created the slug after
+// hermon/knowledge-one#5656: when a concurrent batch created the slug after
 // the exists snapshot, the losing batch gets the winner's row back
 // instead of a unique-key failure, and can then apply its content
 // through the normal versioned update path.

@@ -1,15 +1,15 @@
 # MCP（Model Context Protocol）集成
 
-MCP 用于智能体与外部工具之间的连接。Knowledge One 支持接入外部 MCP 服务，也提供独立 MCP Server 供其他客户端调用：
+MCP 用于智能体与外部工具之间的连接。Hermon Knowledge One 支持接入外部 MCP 服务，也提供独立 MCP Server 供其他客户端调用：
 
-1. **Knowledge One 作为 MCP 客户端**：在「工具箱 → MCP服务」中接入任意外部 MCP server（SSE / Streamable HTTP），其工具通过目录按需加载，供 Agent 在对话中调用。支持 API Key / Bearer / OAuth 2.0（含动态客户端注册与 PKCE，也可填写预注册客户端；支持以 JWT Bearer 断言代用户获取 token）三种认证策略、按工具粒度的启停与人工审批，以及会话内（in-conversation）OAuth 授权。
-2. **Knowledge One 作为 MCP Server**：在「设置 → 发布集成 → MCP Server」中为当前空间创建一个或多个 MCP 端点，每个端点有独立的令牌、知识库范围和工具清单，支持 Streamable HTTP 和 Bearer 请求头的客户端可直接连接，无需额外部署桥接进程；具体配置方式见下方说明。仓库 `mcp-server/` 目录下的 Python 服务是旧方案，已标记弃用。
+1. **Hermon Knowledge One 作为 MCP 客户端**：在「工具箱 → MCP服务」中接入任意外部 MCP server（SSE / Streamable HTTP），其工具通过目录按需加载，供 Agent 在对话中调用。支持 API Key / Bearer / OAuth 2.0（含动态客户端注册与 PKCE，也可填写预注册客户端；支持以 JWT Bearer 断言代用户获取 token）三种认证策略、按工具粒度的启停与人工审批，以及会话内（in-conversation）OAuth 授权。
+2. **Hermon Knowledge One 作为 MCP Server**：在「设置 → 发布集成 → MCP Server」中为当前空间创建一个或多个 MCP 端点，每个端点有独立的令牌、知识库范围和工具清单，支持 Streamable HTTP 和 Bearer 请求头的客户端可直接连接，无需额外部署桥接进程；具体配置方式见下方说明。仓库 `mcp-server/` 目录下的 Python 服务是旧方案，已标记弃用。
 
-接入外部服务可扩展 Knowledge One 智能体的工具；运行 Knowledge One MCP Server 可让外部客户端使用知识库检索、问答和管理能力。
+接入外部服务可扩展 Hermon Knowledge One 智能体的工具；运行 Hermon Knowledge One MCP Server 可让外部客户端使用知识库检索、问答和管理能力。
 
 **重排模型取决于调用的工具。** 接入外部 MCP 服务本身不需要配置 Rerank。智能推理 Agent 启用知识库范围和内置 `search_knowledge` 时，需在该 Agent 的模型设置里配置 Rerank。默认内置工具包含 `search_knowledge`。如果只使用外部 MCP，可将知识库范围设为「不使用知识库」，或在内置工具中取消勾选 `search_knowledge`。
 
-外部客户端直连 Knowledge One 内置 MCP Server 时，端点的 `search_knowledge` 和 `grep_chunks` 无需配置 Rerank。`ask` 调用端点配置的 Agent 或快速问答，沿用相应模式的模型设置。
+外部客户端直连 Hermon Knowledge One 内置 MCP Server 时，端点的 `search_knowledge` 和 `grep_chunks` 无需配置 Rerank。`ask` 调用端点配置的 Agent 或快速问答，沿用相应模式的模型设置。
 
 空间 Admin 在侧边栏「工具箱 → MCP服务」新建服务（旧的「设置 → MCP 服务」链接会自动跳转到这里），填好连接后同步工具并写使用说明，再在智能体中选择所需服务。需要控制写入或外发操作时，可为相应工具开启人工审批，调用前会显示确认卡片。
 
@@ -31,7 +31,7 @@ MCP 管理页支持按服务名称和卡片显示的用途说明搜索。搜索�
 1. **连接配置**：填写名称和服务 URL，选择 SSE 或 Streamable HTTP 传输，并配置认证（无 / 自定义 Header、API Key / Token、OAuth 2.0）和超时、重试。也可以用「从代码导入」粘贴标准 `mcpServers` JSON 自动填表；只含 `command` / `args` 的 stdio 配置不支持。保存后可测试连接；OAuth 服务点「去授权」时会先自动保存，再按当前用户发起授权。
 2. **工具与用途说明**：连接并拉取 Tools，系统会保存完整的工具描述和参数定义；再填写「使用说明」，说明服务用途、适用场景和关键约束。已同步工具后可点「AI 生成」，根据已启用的工具生成一段精简说明，检查后保存。工具列表中可逐个设置「启用工具」和「调用需审批」，修改即时生效，刷新目录不会覆盖这些设置。
 
-模型先读取服务的使用说明，再按需加载具体工具，所以使用说明直接影响 Agent 能否选对服务。OAuth 服务按调用者分别授权。工具需要审批时，在对话中检查参数并确认；单独停用某个工具后，运行时不会执行该工具。Knowledge One 的 MCP 客户端不支持 stdio 传输。
+模型先读取服务的使用说明，再按需加载具体工具，所以使用说明直接影响 Agent 能否选对服务。OAuth 服务按调用者分别授权。工具需要审批时，在对话中检查参数并确认；单独停用某个工具后，运行时不会执行该工具。Hermon Knowledge One 的 MCP 客户端不支持 stdio 传输。
 
 工具人工审批通过后，如果 OAuth 尚未授权或已经失效，对话会继续给出 OAuth 授权入口；工具审批与第三方授权是两个独立步骤。无需浏览器的调用者可使用 JWT Bearer 断言换取自身主体的 token，前提是上游支持该授权方式，详见 [OAuth API](../04-api/02-api-agent-mcp.md)。
 
@@ -64,7 +64,7 @@ MCP 管理页支持按服务名称和卡片显示的用途说明搜索。搜索�
 将 `<YOUR_CAPY_API_KEY>` 替换为你自己的 Key。导入后核对传输为 Streamable HTTP，认证为
 「API Key / Token」，请求头名称为 `Authorization`，密钥值为 `Bearer ` 加完整 Key。
 `Bearer` 后有一个空格；不要只填 `Bearer`，也不要重复添加前缀。此表单不会自动展开
-`${CAPY_API_KEY}` 等环境变量占位符。Key 会交给你部署的 Knowledge One 后端，并在工具请求中
+`${CAPY_API_KEY}` 等环境变量占位符。Key 会交给你部署的 Hermon Knowledge One 后端，并在工具请求中
 发送到百智云服务；不要把填过真实 Key 的配置放进公开文档或共享聊天。
 
 保存后测试连接、同步工具，初次验证仅启用 `browser_auth_check`，暂时禁用其余工具。
@@ -74,7 +74,7 @@ MCP 管理页支持按服务名称和卡片显示的用途说明搜索。搜索�
 > 只调用一次 browser_auth_check，仅报告校验成功或失败，不复述账户详情，不创建浏览器运行。
 
 发现工具或账户校验成功，仅表示连接可用。此 MCP 负责云资源管理；页面导航、点击等操作
-需要另接兼容的 CDP 客户端。它不会自动把 Knowledge One 的 BrowserSkill 或本地 Chrome 连接到云端。
+需要另接兼容的 CDP 客户端。它不会自动把 Hermon Knowledge One 的 BrowserSkill 或本地 Chrome 连接到云端。
 若后续要创建运行，请先阅读[服务安装与生命周期说明](https://capybrowser.app.baizhi.cloud/docs/installation.md)，
 逐项启用所需工具，并给创建、停止等操作开启「调用需审批」。
 
@@ -89,11 +89,11 @@ MCP 管理页支持按服务名称和卡片显示的用途说明搜索。搜索�
 
 在「设置 → 发布集成 → MCP Server」新建端点：填写名称、选择可访问的知识库（留空为全部）、勾选要暴露的工具，并按需指定 `ask` 使用的默认 Agent（留空时使用内置快速问答）和每分钟调用上限（默认 60 次）。创建后会一次性展示令牌和地址 `/mcp/<endpoint_id>`，页面给出 Cursor 可用的 `mcpServers` JSON、VS Code 专用的 `servers` JSON、Claude Code 的一行命令，以及 STDIO 备用配置。将 VS Code 选项卡中的 JSON 写入工作区的 `.vscode/mcp.json`；若已有配置，请将对应条目合并到现有 `servers` 对象中，保留其他服务。该配置使用 `type: "http"`、端点 URL 和 `Authorization` 请求头，无需桥接进程。Claude Desktop 需在自定义连接器中填写可访问的 HTTPS 地址，并在可用时选择「无需登录」和 Request headers；该请求头功能为有限开放的测试版，并非所有组织都可用。
 
-仅支持 stdio，或无法使用原生 HTTP/Bearer 配置的客户端，可使用固定版本 `mcp-remote@0.15.1`。STDIO 示例在 `args` 中保留字面量 `Authorization:${WEKNORA_MCP_AUTH}`，完整的 `Bearer <token>` 填入对应服务的 `env.WEKNORA_MCP_AUTH`，避免将令牌直接写入命令参数。令牌仍保存在客户端配置中，请按凭证妥善管理。
+仅支持 stdio，或无法使用原生 HTTP/Bearer 配置的客户端，可使用固定版本 `mcp-remote@0.15.1`。STDIO 示例在 `args` 中保留字面量 `Authorization:${KNOWLEDGE_ONE_MCP_AUTH}`，完整的 `Bearer <token>` 填入对应服务的 `env.KNOWLEDGE_ONE_MCP_AUTH`，避免将令牌直接写入命令参数。令牌仍保存在客户端配置中，请按凭证妥善管理。
 
-`ask` 是同步调用，服务端时限默认 4 分钟，可用 `WEKNORA_MCP_ASK_TIMEOUT` 调整（Go duration，如 `10m`，也接受纯秒数，如 `600`）。客户端在请求 `_meta.progressToken` 中提供 token 后，服务端会立即发送进度通知，并在运行期间约每 15 秒发送一次 `notifications/progress`；不提供 token 时不发通知。进度通知是尽力发送，不能替代客户端或反向代理自身的超时配置；超时值只控制 Knowledge One 服务端等待本次问答的时长。
+`ask` 是同步调用，服务端时限默认 4 分钟，可用 `KNOWLEDGE_ONE_MCP_ASK_TIMEOUT` 调整（Go duration，如 `10m`，也接受纯秒数，如 `600`）。客户端在请求 `_meta.progressToken` 中提供 token 后，服务端会立即发送进度通知，并在运行期间约每 15 秒发送一次 `notifications/progress`；不提供 token 时不发通知。进度通知是尽力发送，不能替代客户端或反向代理自身的超时配置；超时值只控制 Hermon Knowledge One 服务端等待本次问答的时长。
 
-使用自定义反向代理时，除 `/api/` 外，还需将 `/mcp/` 原路径转发到 Knowledge One 后端，保留 `Authorization` 和 MCP 协议头，并关闭响应缓冲、为长连接设置足够的读写超时。仓库自带的 Nginx、Vite 开发及预览配置已包含该代理，可直接使用网站域名连接，无需另行暴露后端 8080 端口。若 MCP 对外地址与管理端域名不同（例如管理端位于额外认证之后、MCP 走独立域名），在 frontend 容器设置 `MCP_BASE_URL`，页面展示的地址和客户端配置会改用该地址。
+使用自定义反向代理时，除 `/api/` 外，还需将 `/mcp/` 原路径转发到 Hermon Knowledge One 后端，保留 `Authorization` 和 MCP 协议头，并关闭响应缓冲、为长连接设置足够的读写超时。仓库自带的 Nginx、Vite 开发及预览配置已包含该代理，可直接使用网站域名连接，无需另行暴露后端 8080 端口。若 MCP 对外地址与管理端域名不同（例如管理端位于额外认证之后、MCP 走独立域名），在 frontend 容器设置 `MCP_BASE_URL`，页面展示的地址和客户端配置会改用该地址。
 
 <Screenshot
   src="/screenshots/mcp-server-endpoint.png"
@@ -147,18 +147,18 @@ MCP 管理页支持按服务名称和卡片显示的用途说明搜索。搜索�
 
 ## 接入方式对照 {#两个方向的对照速览}
 
-| 维度 | Knowledge One 作为 MCP 客户端 | Knowledge One 作为 MCP Server |
+| 维度 | Hermon Knowledge One 作为 MCP 客户端 | Hermon Knowledge One 作为 MCP Server |
 |---|---|---|
 | 代码位置 | `internal/mcp/` + handler/service/repository + `internal/agent/tools/` | `internal/mcpserver/` + `internal/middleware/mcp_endpoint_auth.go` + `internal/handler/mcp_endpoint.go` |
 | 协议库 | `github.com/mark3labs/mcp-go`（client） | `github.com/mark3labs/mcp-go`（server，Streamable HTTP，无状态模式） |
 | 传输 | SSE、Streamable HTTP（stdio 因安全禁用） | Streamable HTTP；无法使用原生 HTTP/Bearer 时，可用 `mcp-remote@0.15.1` 作为 STDIO 备用配置 |
 | 认证 | API Key / Bearer / OAuth 2.0（DCR + PKCE，token AES 加密、按 principal 隔离） | 入站 `Authorization: Bearer mcp_…`，每个端点独立令牌（SHA-256 存储，可轮换） |
 | 安全控制 | 工具级人工审批、SSRF 校验、不可信输出前缀、DTO 级密钥隔离 | 端点级工具白名单（列表与调用双重校验）、知识库范围、每分钟限流、令牌只展示一次 |
-| 消费者 | Knowledge One Agent（对话中自动调用） | Claude Desktop / Cursor / Claude Code / VS Code Copilot 等任意 MCP 客户端 |
+| 消费者 | Hermon Knowledge One Agent（对话中自动调用） | Claude Desktop / Cursor / Claude Code / VS Code Copilot 等任意 MCP 客户端 |
 
 ## 配置与实现参考
 
-### MCP 客户端参考 {#第一部分-weknora-作为-mcp-客户端}
+### MCP 客户端参考 {#第一部分-knowledge-one-作为-mcp-客户端}
 
 #### 总体架构 {#_1-1-总体架构}
 
@@ -271,7 +271,7 @@ type MCPService struct {
 `Initialize` 握手中客户端标识为：
 
 ```go
-ClientInfo: mcp.Implementation{ Name: "Knowledge One", Version: "1.0.0" }
+ClientInfo: mcp.Implementation{ Name: "Hermon Knowledge One", Version: "1.0.0" }
 ```
 
 #### REST API 端点 {#_1-5-rest-api-端点}
@@ -315,7 +315,7 @@ PUT body 中字段为指针语义：**缺省 = 保留原值**，**空字符串 =
 
 #### OAuth 2.0 授权全流程 {#_1-6-oauth-2-0-授权全流程}
 
-当 MCP server 要求 OAuth（`auth_type: "oauth"`）时，Knowledge One 实现了完整的授权码流程：**RFC 9728 / RFC 8414 发现 → RFC 7591 动态客户端注册 → Authorization Code + PKCE → token 加密持久化 → 带分布式租约的自动刷新**。token 按 `(tenant_id, principal_type, principal_id, service_id)` 维度隔离——同一服务，每个用户（或 embed 访客、IM 用户等 principal，见 `internal/types/principal.go`）都持有自己的 token。
+当 MCP server 要求 OAuth（`auth_type: "oauth"`）时，Hermon Knowledge One 实现了完整的授权码流程：**RFC 9728 / RFC 8414 发现 → RFC 7591 动态客户端注册 → Authorization Code + PKCE → token 加密持久化 → 带分布式租约的自动刷新**。token 按 `(tenant_id, principal_type, principal_id, service_id)` 维度隔离——同一服务，每个用户（或 embed 访客、IM 用户等 principal，见 `internal/types/principal.go`）都持有自己的 token。
 
 ##### 授权时序
 
@@ -323,8 +323,8 @@ PUT body 中字段为指针语义：**缺省 = 保留原值**，**空字符串 =
 sequenceDiagram
     autonumber
     participant B as "用户浏览器"
-    participant FE as "Knowledge One 前端"
-    participant BE as "Knowledge One 后端（OAuthManager）"
+    participant FE as "Hermon Knowledge One 前端"
+    participant BE as "Hermon Knowledge One 后端（OAuthManager）"
     participant ST as "State 存储（Redis / 内存，TTL 10 分钟）"
     participant AS as "OAuth 授权服务器"
     participant DB as "PostgreSQL（mcp_oauth_clients / mcp_oauth_tokens）"
@@ -332,7 +332,7 @@ sequenceDiagram
     FE->>BE: "POST /mcp-services/{id}/oauth/authorize-url<br/>{redirect_uri, frontend_redirect}"
     BE->>AS: "元数据发现（AuthServerMetadataURL 或按 RFC 9728/8414 自动发现）"
     alt "该服务尚无已注册客户端"
-        BE->>AS: "RFC 7591 动态客户端注册（client_name = Knowledge One）"
+        BE->>AS: "RFC 7591 动态客户端注册（client_name = Hermon Knowledge One）"
         AS-->>BE: "client_id（可含 client_secret）"
         BE->>DB: "SaveClient：按（tenant, service）持久化，secret AES 加密"
     end
@@ -357,9 +357,9 @@ sequenceDiagram
 
 ##### 流程要点（对应源码）
 
-- **发现与动态注册**（`internal/mcp/oauth_manager.go`）：`StartAuthorization` 先构造 `transport.OAuthHandler`（`AuthServerMetadataURL` 为空时由 mcp-go 依据 MCP URL 自动发现授权服务器）；服务配置了预注册客户端（`auth_config.client_id`）时直接使用它，否则若 `mcp_oauth_clients` 表中该 `(tenant, service)` 尚无客户端，调用 `h.RegisterClient(ctx, "Knowledge One")` 做一次性 RFC 7591 注册并 `SaveClient` 持久化，之后所有用户复用同一 client_id。
+- **发现与动态注册**（`internal/mcp/oauth_manager.go`）：`StartAuthorization` 先构造 `transport.OAuthHandler`（`AuthServerMetadataURL` 为空时由 mcp-go 依据 MCP URL 自动发现授权服务器）；服务配置了预注册客户端（`auth_config.client_id`）时直接使用它，否则若 `mcp_oauth_clients` 表中该 `(tenant, service)` 尚无客户端，调用 `h.RegisterClient(ctx, "Hermon Knowledge One")` 做一次性 RFC 7591 注册并 `SaveClient` 持久化，之后所有用户复用同一 client_id。
 - **PKCE**：`transport.GenerateCodeVerifier()` / `GenerateCodeChallenge()` / `GenerateState()`；`code_verifier` 是秘密，**只存服务端 state**（`internal/mcp/oauth_state.go` 注释明确禁止编码进 state 参数）。
-- **State 存储**（`oauth_state.go`）：有 Redis 时写 `weknora:mcp_oauth_state:<state>`（支持 `WEKNORA_REDIS_NAMESPACE` 命名空间，回调可落在任意后端副本）；Lite 模式退化为带 GC 的内存 map。TTL 固定 10 分钟；`Take` 为**取即删**的单次消费。另存一份不含秘密的 `OAuthAttempt` 记录，`CompleteAttempt` 仅在 token 成功落库后置 `Completed=true`——因此新弹窗的授权状态查询（`status?authorization_attempt=`）**绝不会被历史 token 误判为已完成**。
+- **State 存储**（`oauth_state.go`）：有 Redis 时写 `knowledge-one:mcp_oauth_state:<state>`（支持 `KNOWLEDGE_ONE_REDIS_NAMESPACE` 命名空间，回调可落在任意后端副本）；Lite 模式退化为带 GC 的内存 map。TTL 固定 10 分钟；`Take` 为**取即删**的单次消费。另存一份不含秘密的 `OAuthAttempt` 记录，`CompleteAttempt` 仅在 token 成功落库后置 `Completed=true`——因此新弹窗的授权状态查询（`status?authorization_attempt=`）**绝不会被历史 token 误判为已完成**。
 - **回调**（`oauth_manager.go` 的 `CompleteAuthorization` + `internal/handler/mcp_oauth.go` 的 `Callback`）：回调路由公开无鉴权，靠单次 state 认证；由于浏览器收到重定向后 Gin 请求 ctx 即取消，token 交换用 `context.WithoutCancel + 60s` 超时（`oauthCallbackTimeout`）脱离请求生命周期。交换成功后 `CloseClientsAfterAuthorization(ctx, tenantID, serviceID, principal)` 回收当前授权主体的连接，以及同空间仍使用旧 client_id 的过期连接；其余用户的有效连接保留。注册信息读取失败时会保守清理该服务连接，请求已取消时仅清理当前主体，最后把结果编码在 URL fragment（`#mcp_oauth_result=success` / `#mcp_oauth_error=...`）重定向回前端。
 - **重建 handler 的 CSRF 检查**：回调请求里 handler 是重新构造的，需 `h.SetExpectedState(state)` 重新灌入期望 state，mcp-go 的 CSRF 校验才能通过。
 
@@ -370,7 +370,7 @@ sequenceDiagram
 `internal/mcp/oauth_tokenstore.go` 提供两层 TokenStore：
 
 - `dbTokenStore`：实现 mcp-go 的 `transport.TokenStore`，授权/刷新成功后由 mcp-go 回调 `SaveToken` 落库（缺省 `TokenType` 补 `Bearer`，`ExpiresIn` 换算成 `ExpiresAt`）。
-- `managedTokenStore`：运行时传输实际使用的包装——**`GetToken` 抹掉 `ExpiresAt`**，让 mcp-go 永远认为 token 未过期，从而禁用依赖库自身的自动刷新；刷新决策完全收归 Knowledge One 的协调生命周期（否则会绕过跨实例租约，并把刷新失败折叠成笼统的 authorization-required）。
+- `managedTokenStore`：运行时传输实际使用的包装——**`GetToken` 抹掉 `ExpiresAt`**，让 mcp-go 永远认为 token 未过期，从而禁用依赖库自身的自动刷新；刷新决策完全收归 Hermon Knowledge One 的协调生命周期（否则会绕过跨实例租约，并把刷新失败折叠成笼统的 authorization-required）。
 
 ##### Token 刷新与跨实例租约（oauth_lifecycle.go）
 
@@ -428,7 +428,7 @@ Mention 只是优先选择，不改变 Agent 的 `all / selected / none` 范围�
 
 ##### 工具调用失败与重试
 
-远端工具可能已经执行操作，但响应在网络中丢失，或服务端在操作完成后返回错误。此时 Knowledge One 会提示执行结果不确定，在同一次调用中不自动重复提交工具。请先在远端系统核实操作是否已完成，再决定是否重新调用；新调用仍按原有工具审批策略处理。
+远端工具可能已经执行操作，但响应在网络中丢失，或服务端在操作完成后返回错误。此时 Hermon Knowledge One 会提示执行结果不确定，在同一次调用中不自动重复提交工具。请先在远端系统核实操作是否已完成，再决定是否重新调用；新调用仍按原有工具审批策略处理。
 
 客户端尚未连接，或服务端因会话失效返回 HTTP 404 时，保留最多一次重连重试；请求取消后不发起该重试。OAuth 401 的刷新和重试仍按原有授权流程处理。
 
@@ -480,8 +480,8 @@ flowchart LR
 - **阻塞与恢复**：`RequestAndWait` 生成 `pending_id`，向 EventBus 发 `EventToolApprovalRequired`（含工具名、参数 JSON、超时秒数），在内存 waiter 上等待；用户通过 `POST /agent/tool-approvals/{pending_id}` 传 `decision: approve|reject` 解除。审批放行后 `mcp_tool.go` 会**从 ApprovalCtx 重新派生完整的工具执行超时**（审批可能耗尽原 60 秒预算）。
 - **参数修改**：approve 时可附 `modified_args`（必须是非 null JSON object，handler 侧显式拒绝 `"null"`），替换原始参数后执行。
 - **鉴权**：Resolve 校验 tenant 与 session 属主（`ErrTenantMismatch` / `ErrUserMismatch`，空 userID 按不匹配处理，fail-close）；重复决议返回 `ErrAlreadyResolved`。
-- **跨实例**：waiter 在发起等待的实例内存中；配置 Redis 时，落在其他副本的 Resolve 经 `weknora:mcp_approval:resolve` Pub/Sub 广播，属主实例投递决议并通过 per-pending 回复通道回 ack（3 秒窗口），使 HTTP 状态码跨实例仍准确；无 Redis 时退化为单实例（需 sticky session）。
-- **超时与失败策略**：等待超时默认 10 分钟，可由 `config.Agent.ToolApprovalTimeoutSeconds` 配置。审批检查默认 **fail-close**——查询 DB 出错时按「需要审批」处理，可设 `WEKNORA_AGENT_TOOL_APPROVAL_FAIL_OPEN=true` 恢复旧的 fail-open 行为。
+- **跨实例**：waiter 在发起等待的实例内存中；配置 Redis 时，落在其他副本的 Resolve 经 `knowledge-one:mcp_approval:resolve` Pub/Sub 广播，属主实例投递决议并通过 per-pending 回复通道回 ack（3 秒窗口），使 HTTP 状态码跨实例仍准确；无 Redis 时退化为单实例（需 sticky session）。
+- **超时与失败策略**：等待超时默认 10 分钟，可由 `config.Agent.ToolApprovalTimeoutSeconds` 配置。审批检查默认 **fail-close**——查询 DB 出错时按「需要审批」处理，可设 `KNOWLEDGE_ONE_AGENT_TOOL_APPROVAL_FAIL_OPEN=true` 恢复旧的 fail-open 行为。
 
 #### 单工具启停
 
@@ -501,7 +501,7 @@ flowchart LR
 
 ---
 
-### 内置 MCP Server 参考 {#第二部分-weknora-作为-mcp-server}
+### 内置 MCP Server 参考 {#第二部分-knowledge-one-作为-mcp-server}
 
 #### 协议兼容
 
@@ -509,7 +509,7 @@ flowchart LR
 
 调用白名单以外的工具返回 JSON-RPC `-32602`，工具不会执行；这与旧 SDK 返回工具结果 `isError=true` 的错误形状不同。知识库越权仍由原有作用域检查拒绝。
 
-Knowledge One 调用外部 MCP 服务时，由 `mcp-go v1.1.1` 按每个对端独立自动协商：先尝试新版发现，失败后尝试 legacy 初始化。忽略发现请求的旧服务最多增加约 5 秒探测等待；401/503 等探测失败也会尝试 legacy 初始化，两次失败则返回初始化错误。父请求取消或超时不会被标记为初始化成功。该协商不取决于调用 Knowledge One 的客户端所用版本。
+Hermon Knowledge One 调用外部 MCP 服务时，由 `mcp-go v1.1.1` 按每个对端独立自动协商：先尝试新版发现，失败后尝试 legacy 初始化。忽略发现请求的旧服务最多增加约 5 秒探测等待；401/503 等探测失败也会尝试 legacy 初始化，两次失败则返回初始化错误。父请求取消或超时不会被标记为初始化成功。该协商不取决于调用 Hermon Knowledge One 的客户端所用版本。
 
 外部工具目录保留完整 JSON Schema；新版工具调用会按 schema 的 `x-mcp-header` 标注生成 `Mcp-Param-*` 请求头。目录刷新失败时不会用部分结果替换上一次完整目录的参数头定义，断开连接时清除这些定义。
 
@@ -552,8 +552,8 @@ flowchart LR
 ```json
 {
   "mcpServers": {
-    "weknora-docs": {
-      "url": "https://your-weknora.example.com/mcp/<endpoint_id>",
+    "knowledge-one-docs": {
+      "url": "https://your-knowledge-one.example.com/mcp/<endpoint_id>",
       "headers": { "Authorization": "Bearer mcp_xxxxxxxx" }
     }
   }
@@ -563,7 +563,7 @@ flowchart LR
 Claude Code：
 
 ```bash
-claude mcp add --transport http weknora-docs https://your-weknora.example.com/mcp/<endpoint_id> --header "Authorization: Bearer mcp_xxxxxxxx"
+claude mcp add --transport http knowledge-one-docs https://your-knowledge-one.example.com/mcp/<endpoint_id> --header "Authorization: Bearer mcp_xxxxxxxx"
 ```
 
 仅支持 stdio 的客户端：
@@ -571,25 +571,25 @@ claude mcp add --transport http weknora-docs https://your-weknora.example.com/mc
 ```json
 {
   "mcpServers": {
-    "weknora-docs": {
+    "knowledge-one-docs": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://your-weknora.example.com/mcp/<endpoint_id>", "--header", "Authorization: Bearer mcp_xxxxxxxx"]
+      "args": ["-y", "mcp-remote", "https://your-knowledge-one.example.com/mcp/<endpoint_id>", "--header", "Authorization: Bearer mcp_xxxxxxxx"]
     }
   }
 }
 ```
 
-### Python MCP Server 参考（旧版，已弃用） {#第二部分-weknora-作为-mcp-server-mcp-server}
+### Python MCP Server 参考（旧版，已弃用） {#第二部分-knowledge-one-作为-mcp-server-mcp-server}
 
 ::: warning 已弃用
 `mcp-server/` 下的 Python 服务是内置 MCP Server 之前的方案：每个进程绑定一把 API Key，只能访问一个空间，工具与 REST 接口一一对应。新部署请使用上面的内置 MCP Server；本节仅供仍在使用旧方案的用户参考，后续版本会移除该目录。
 :::
 
 
-`mcp-server/` 是一个独立的 Python 包，PyPI 名 **`tencent-weknora-mcp`**（当前 1.1.1，Python ≥ 3.10，依赖 `mcp>=2,<3`、`requests>=2.31.0`、`starlette`、`uvicorn`），核心实现在 `mcp-server/weknora_mcp_server.py`：`WeKnoraClient` 用 `requests.Session` 携带 `X-API-Key` 调 Knowledge One REST API，`MCPServer("weknora-server", version="1.1.1")` 注册工具并通过所选传输对外服务。
+`mcp-server/` 是一个独立的 Python 包，PyPI 名 **`hermon-knowledge-one-mcp`**（当前 1.1.1，Python ≥ 3.10，依赖 `mcp>=2,<3`、`requests>=2.31.0`、`starlette`、`uvicorn`），核心实现在 `mcp-server/knowledge_one_mcp_server.py`：`KnowledgeOneClient` 用 `requests.Session` 携带 `X-API-Key` 调 Hermon Knowledge One REST API，`MCPServer("knowledge-one-server", version="1.1.1")` 注册工具并通过所选传输对外服务。
 
 ::: warning 包名与 API 变更（v1.1.x）
-- 官方包名是 `tencent-weknora-mcp`（由 Tencent/WeKnora 通过 Trusted Publishing 发布）；社区早期的 `weknora-mcp` 已不再使用。命令行入口仍是 `weknora-mcp-server` / `weknora-server`。
+- 官方包名是 `hermon-knowledge-one-mcp`（由 hermon/knowledge-one 通过 Trusted Publishing 发布）；社区早期的 `knowledge-one-mcp` 已不再使用。命令行入口仍是 `knowledge-one-mcp-server` / `knowledge-one-server`。
 - 实现已迁移到 mcp 2.x 的高层 API：工具是加了 `@mcp.tool()` 装饰器的普通函数，入参 JSON Schema 由类型标注自动推导，描述取自 docstring，返回值自动序列化。旧的 `handle_list_tools()` / `handle_call_tool()` 分发写法已移除——扩展工具时只需新增一个带装饰器的函数。
 - 阻塞式网络 I/O（`chat` / `agent_chat`）被投递到线程池执行，不阻塞 asyncio 事件循环。
 :::
@@ -606,14 +606,14 @@ pip install -r requirements.txt
 python main.py            # 或 python run.py / python run_server.py
 ```
 
-**从 PyPI 安装**（提供两个 console 入口 `weknora-mcp-server` 与 `weknora-server`）：
+**从 PyPI 安装**（提供两个 console 入口 `knowledge-one-mcp-server` 与 `knowledge-one-server`）：
 
 ```bash
-pip install tencent-weknora-mcp
-weknora-mcp-server
+pip install hermon-knowledge-one-mcp
+knowledge-one-mcp-server
 
 # 或者不预装，直接用 uvx 运行
-uvx --from tencent-weknora-mcp weknora-mcp-server
+uvx --from hermon-knowledge-one-mcp knowledge-one-mcp-server
 ```
 
 **本地开发安装**：
@@ -621,7 +621,7 @@ uvx --from tencent-weknora-mcp weknora-mcp-server
 ```bash
 cd mcp-server
 pip install -e .          # 开发模式；或 pip install .
-weknora-mcp-server
+knowledge-one-mcp-server
 ```
 
 **Docker**（`mcp-server/Dockerfile`，基于 `python:3.11-slim`，默认以 Streamable HTTP 传输启动并暴露 8000 端口）：
@@ -629,14 +629,14 @@ weknora-mcp-server
 ```dockerfile
 ENV MCP_HOST=0.0.0.0
 ENV MCP_PORT=8000
-ENV WEKNORA_BASE_URL=http://app:8080/api/v1
+ENV KNOWLEDGE_ONE_BASE_URL=http://app:8080/api/v1
 EXPOSE 8000
-CMD ["weknora-mcp-server", "--transport", "http", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["knowledge-one-mcp-server", "--transport", "http", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
 运行容器时必须注入 `MCP_SERVER_AUTH_TOKEN`（HTTP 传输没有它会拒绝启动，见 2.3）。
 
-三个入口脚本的分工：`main.py` 是功能最全的主入口（`--check-only` 环境检查、`--verbose`、`--transport/--host/--port`）；`run.py` 是转调 `main.sync_main` 的简化脚本；`run_server.py` 走 `weknora_mcp_server.run`（stdio 别名）。
+三个入口脚本的分工：`main.py` 是功能最全的主入口（`--check-only` 环境检查、`--verbose`、`--transport/--host/--port`）；`run.py` 是转调 `main.sync_main` 的简化脚本；`run_server.py` 走 `knowledge_one_mcp_server.run`（stdio 别名）。
 
 ::: tip stdio 传输下的诊断输出
 stdio 传输把 stdout 当作协议通道，任何多余的 `print` 都会污染协议流，客户端会直接判定「启动失败」。因此入口脚本的所有诊断信息一律写 stderr（#2371）。自行封装启动脚本时务必遵守同样的约定。
@@ -644,14 +644,14 @@ stdio 传输把 stdout 当作协议通道，任何多余的 `print` 都会污染
 
 #### 环境变量 {#_2-2-环境变量}
 
-均以 `weknora_mcp_server.py` / `upload_paths.py` 实际读取为准：
+均以 `knowledge_one_mcp_server.py` / `upload_paths.py` 实际读取为准：
 
 | 环境变量 | 默认值 | 说明 |
 |---|---|---|
-| `WEKNORA_BASE_URL` | `http://localhost:8080/api/v1` | Knowledge One API 基础 URL |
-| `WEKNORA_API_KEY` | 空 | 租户 API Key，以 `X-API-Key` header 发送 |
-| `WEKNORA_CHAT_TIMEOUT` | `300` | chat / agent_chat 的 SSE 读超时（秒），非法值回退 300 |
-| `WEKNORA_VERIFY_SSL` | `true` | 设为 `false` 关闭 SSL 证书校验（仅限自签名证书的开发环境） |
+| `KNOWLEDGE_ONE_BASE_URL` | `http://localhost:8080/api/v1` | Hermon Knowledge One API 基础 URL |
+| `KNOWLEDGE_ONE_API_KEY` | 空 | 租户 API Key，以 `X-API-Key` header 发送 |
+| `KNOWLEDGE_ONE_CHAT_TIMEOUT` | `300` | chat / agent_chat 的 SSE 读超时（秒），非法值回退 300 |
+| `KNOWLEDGE_ONE_VERIFY_SSL` | `true` | 设为 `false` 关闭 SSL 证书校验（仅限自签名证书的开发环境） |
 | `MCP_TRANSPORT` | `stdio` | 传输方式：`stdio` / `sse` / `http`（CLI `--transport` 优先） |
 | `MCP_HOST` | `127.0.0.1` | 网络传输绑定地址 |
 | `MCP_PORT` | `8000` | 网络传输绑定端口 |
@@ -674,7 +674,7 @@ SSE 与 HTTP 传输由 `MCPAuthMiddleware`（ASGI 中间件）统一鉴权：客
 
 #### 暴露的 MCP 工具清单 {#_2-4-暴露的-mcp-工具清单}
 
-共 31 个工具，对应 `weknora_mcp_server.py` 中带 `@mcp.tool()` 装饰器的函数（参数列 `*` 表示 required；`WeKnoraClient.update_knowledge_base` 方法存在但**未注册**为工具）：
+共 31 个工具，对应 `knowledge_one_mcp_server.py` 中带 `@mcp.tool()` 装饰器的函数（参数列 `*` 表示 required；`KnowledgeOneClient.update_knowledge_base` 方法存在但**未注册**为工具）：
 
 **租户管理**
 
@@ -756,29 +756,29 @@ stdio 传输（Claude Desktop 的 `claude_desktop_config.json`）：
 ```json
 {
   "mcpServers": {
-    "weknora": {
+    "knowledge-one": {
       "command": "python",
-      "args": ["/path/to/Knowledge One/mcp-server/main.py"],
+      "args": ["/path/to/knowledge-one/mcp-server/main.py"],
       "env": {
-        "WEKNORA_BASE_URL": "http://localhost:8080/api/v1",
-        "WEKNORA_API_KEY": "your-weknora-api-key"
+        "KNOWLEDGE_ONE_BASE_URL": "http://localhost:8080/api/v1",
+        "KNOWLEDGE_ONE_API_KEY": "your-knowledge-one-api-key"
       }
     }
   }
 }
 ```
 
-已从 PyPI 安装时，`command` 可直接写 `weknora-mcp-server`，或者用 `uvx` 免安装运行：
+已从 PyPI 安装时，`command` 可直接写 `knowledge-one-mcp-server`，或者用 `uvx` 免安装运行：
 
 ```json
 {
   "mcpServers": {
-    "weknora": {
+    "knowledge-one": {
       "command": "uvx",
-      "args": ["--from", "tencent-weknora-mcp", "weknora-mcp-server"],
+      "args": ["--from", "hermon-knowledge-one-mcp", "knowledge-one-mcp-server"],
       "env": {
-        "WEKNORA_BASE_URL": "http://localhost:8080/api/v1",
-        "WEKNORA_API_KEY": "your-weknora-api-key"
+        "KNOWLEDGE_ONE_BASE_URL": "http://localhost:8080/api/v1",
+        "KNOWLEDGE_ONE_API_KEY": "your-knowledge-one-api-key"
       }
     }
   }
@@ -787,7 +787,7 @@ stdio 传输（Claude Desktop 的 `claude_desktop_config.json`）：
 
 远程部署（Docker / `--transport http`）时，客户端连接 `http://<host>:8000/mcp` 并携带 `Authorization: Bearer <MCP_SERVER_AUTH_TOKEN>`。
 
-顺带一提：Knowledge One 主程序（第一部分）也可以作为 MCP 客户端接入这个 mcp-server——在「工具箱 → MCP服务」中新建 Streamable HTTP 服务指向 `/mcp` 端点，认证方式选「API Key / Token」，请求头名称填 `Authorization`，密钥值填 `Bearer <MCP_SERVER_AUTH_TOKEN>` 即可，从而让 Knowledge One Agent 操作另一套 Knowledge One 实例。
+顺带一提：Hermon Knowledge One 主程序（第一部分）也可以作为 MCP 客户端接入这个 mcp-server——在「工具箱 → MCP服务」中新建 Streamable HTTP 服务指向 `/mcp` 端点，认证方式选「API Key / Token」，请求头名称填 `Authorization`，密钥值填 `Bearer <MCP_SERVER_AUTH_TOKEN>` 即可，从而让 Hermon Knowledge One Agent 操作另一套 Hermon Knowledge One 实例。
 
 #### 文件上传路径安全（upload_paths.py） {#_2-6-文件上传路径安全-upload-paths-py}
 

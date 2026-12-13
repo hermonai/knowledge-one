@@ -16,8 +16,8 @@ const (
 	defaultVersion     = "1.0"
 	defaultHost        = ""
 	defaultBasePath    = "/api/v1"
-	defaultTitle       = "WeKnora API"
-	defaultDescription = "WeKnora 知识库管理系统 API 文档"
+	defaultTitle       = "Hermon Knowledge One API"
+	defaultDescription = "Hermon Knowledge One 知识库管理系统 API 文档"
 )
 
 // Spec wraps swag.Spec so callers can read or override metadata fields while

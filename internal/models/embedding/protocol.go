@@ -6,14 +6,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/api/arkembeddings"
-	"github.com/hermonai/knowledge-one/internal/models/api/dashscopeembeddings"
-	"github.com/hermonai/knowledge-one/internal/models/api/googleembeddings"
-	"github.com/hermonai/knowledge-one/internal/models/api/openaiembeddings"
-	"github.com/hermonai/knowledge-one/internal/models/imageprep"
-	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api/arkembeddings"
+	"github.com/hermon/knowledge-one/internal/models/api/dashscopeembeddings"
+	"github.com/hermon/knowledge-one/internal/models/api/googleembeddings"
+	"github.com/hermon/knowledge-one/internal/models/api/openaiembeddings"
+	"github.com/hermon/knowledge-one/internal/models/imageprep"
+	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // retryPolicy is the transport-error retry budget; tests shorten it.

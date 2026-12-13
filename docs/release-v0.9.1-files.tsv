@@ -1294,7 +1294,7 @@ A	mcp-server/test_create_knowledge_base.py
 A	mcp-server/test_create_session.py
 A	mcp-server/test_request_timeout.py
 M	mcp-server/tests/test_agent_id_resolution.py
-M	mcp-server/weknora_mcp_server.py
+M	mcp-server/knowledge_one_mcp_server.py
 A	migrations/sqlite/000052_credential_vault.down.sql
 A	migrations/sqlite/000052_credential_vault.up.sql
 A	migrations/sqlite/000053_im_session_mode_indexes.down.sql

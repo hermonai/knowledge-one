@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	skillsfs "github.com/hermonai/knowledge-one/cli/skills"
+	skillsfs "github.com/hermon/knowledge-one/cli/skills"
 )
 
 // TestEmbeddedSkillsPresent: the binary embeds the bundled skills with their

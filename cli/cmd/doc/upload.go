@@ -10,9 +10,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // uploadChannel is the default ingestion-channel tag the server records for
@@ -74,7 +74,7 @@ func NewCmdUpload(f *cmdutil.Factory) *cobra.Command {
 		Short: "Upload a local file to the knowledge base",
 		Long: `Uploads a file (PDF / DOCX / Markdown / TXT / etc.) to the resolved
 knowledge base. KB resolution follows the standard 4-level chain:
---kb flag > WEKNORA_KB_ID env > .weknora/project.yaml > error. The --kb
+--kb flag > KNOWLEDGE_ONE_KB_ID env > .knowledge-one/project.yaml > error. The --kb
 flag accepts either a KB UUID (passed through) or a name (resolved via list).
 
 Pass --name to override the recorded file name (useful when the local file
@@ -192,8 +192,8 @@ Server-side ingestion knobs:
 	cmdutil.AddFormatFlag(cmd, docUploadFields...)
 	cmdutil.AddDryRunFlag(cmd, &opts.DryRun)
 	cmdutil.SetAgentHelp(cmd, cmdutil.AgentHelp{
-		UsedFor:       "Upload a local file to the resolved knowledge base. KB resolved via --kb flag, WEKNORA_KB_ID env, or project link. Emits the created Knowledge object with its id.",
-		RequiredFlags: []string{"<file> (positional)", "--kb (or WEKNORA_KB_ID / project link)"},
+		UsedFor:       "Upload a local file to the resolved knowledge base. KB resolved via --kb flag, KNOWLEDGE_ONE_KB_ID env, or project link. Emits the created Knowledge object with its id.",
+		RequiredFlags: []string{"<file> (positional)", "--kb (or KNOWLEDGE_ONE_KB_ID / project link)"},
 		Examples: []string{
 			`kni doc upload report.pdf --kb kb_eng`,
 			`kni doc upload report.pdf --kb kb_eng --jq .data.id   # then: doc wait <id>`,

@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
-	werrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
+	werrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/hibiken/asynq"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -86,7 +86,7 @@ func decodeFeishuWikiCursor(t *testing.T, ds *types.DataSource) core.FeishuCurso
 	return out
 }
 
-// Reproduces Tencent/WeKnora#5724 on Feishu Drive: a single PNG failing ingest
+// Reproduces hermon/knowledge-one#5724 on Feishu Drive: a single PNG failing ingest
 // in the first selected folder must not block unrelated files in that folder
 // or files in folders added later. The failed file stays out of the cursor so
 // it retries once the underlying issue clears.

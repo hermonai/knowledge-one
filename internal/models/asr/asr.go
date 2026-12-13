@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Segment represents a transcribed segment with timestamps.

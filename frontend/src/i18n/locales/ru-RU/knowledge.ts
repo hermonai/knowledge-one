@@ -107,8 +107,8 @@ export default {
           desc: 'Конвертер Microsoft MarkItDown (PDF/Office/HTML и др.)'
         },
         weknoracloud: {
-          name: 'Knowledge One Cloud',
-          desc: 'Парсинг документов через Knowledge One Cloud'
+          name: 'WeKnoraCloud',
+          desc: 'Парсинг документов через WeKnoraCloud'
         },
         paddleocr_vl_cloud: {
           name: 'PaddleOCR-VL Cloud',
@@ -912,7 +912,7 @@ export default {
       systemActor: 'Система',
       actorWithAPIKey: '{actor} · API Key · {name}',
       actorAPIKey: 'API Key · {name}',
-      viaAssistant: 'Через ассистента Knowledge One',
+      viaAssistant: 'Через ассистента Hermon Knowledge One',
       knowledgeBase: 'База знаний',
       countItems: '{count} элем.',
       titleWithCount: '{title} и ещё {count}',

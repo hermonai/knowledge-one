@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
 )
 
 // Chunk represents a piece of split text with position tracking.

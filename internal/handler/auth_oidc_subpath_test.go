@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/config"
 	"github.com/gin-gonic/gin"
 )
 
@@ -22,8 +22,8 @@ func TestOIDCRedirectCallback_SubpathAndRoot(t *testing.T) {
 		},
 		{
 			name:    "subpath deployment",
-			baseURL: "https://example.com/weknora/",
-			want:    "https://example.com/weknora/#oidc_error=access_denied",
+			baseURL: "https://example.com/knowledge-one/",
+			want:    "https://example.com/knowledge-one/#oidc_error=access_denied",
 		},
 	}
 

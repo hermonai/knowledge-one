@@ -7,8 +7,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 func TestTerminalIdleExpired(t *testing.T) {

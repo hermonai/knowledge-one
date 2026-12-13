@@ -11,8 +11,8 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 // HandleTTL bounds how long a submitted form can still be filled.
@@ -69,9 +69,9 @@ func NewHandleStore(rdb *redis.Client, vault *Vault) *HandleStore {
 	if rdb == nil || vault == nil {
 		return nil
 	}
-	ns := strings.TrimSpace(os.Getenv("WEKNORA_REDIS_NAMESPACE"))
+	ns := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_REDIS_NAMESPACE"))
 	if ns == "" {
-		ns = "weknora"
+		ns = "knowledge-one"
 	}
 	return &HandleStore{rdb: rdb, vault: vault, prefix: ns + ":cred:", ttl: HandleTTL}
 }

@@ -89,16 +89,16 @@ export default {
     reopen: 'プロダクトツアー',
     steps: {
       assistant: {
-        title: 'Knowledge One アシスタントのご紹介',
-        desc: 'Knowledge One のバージョン、機能、設定について質問できます。現在のページをもとに、あなたの権限でエージェントの作成、定期タスクの設定、ナレッジの整理も行えます。'
+        title: 'Hermon Knowledge One アシスタントのご紹介',
+        desc: 'Hermon Knowledge One のバージョン、機能、設定について質問できます。現在のページをもとに、あなたの権限でエージェントの作成、定期タスクの設定、ナレッジの整理も行えます。'
       },
       welcome: {
-        title: 'Knowledge Oneへようこそ',
+        title: 'Hermon Knowledge Oneへようこそ',
         desc: '数ステップでナレッジベース、チャット、エージェントの使い方をご紹介します。「次へ」をクリックして開始してください。'
       },
       knowledge: {
         title: 'ナレッジベースを作成',
-        desc: 'すべてはここから始まります。ドキュメント、Webページ、FAQをアップロードすると、Knowledge Oneが自動で解析してインデックスを作成します。ここをクリックしてナレッジベースを開いてください。'
+        desc: 'すべてはここから始まります。ドキュメント、Webページ、FAQをアップロードすると、Hermon Knowledge Oneが自動で解析してインデックスを作成します。ここをクリックしてナレッジベースを開いてください。'
       },
       chat: {
         title: 'AIチャットを開始',

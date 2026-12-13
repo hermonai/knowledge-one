@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/datasource"
 )
 
 func TestConnectorValidationResourcesAncestorsAndBatch(t *testing.T) {

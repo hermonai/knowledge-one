@@ -1,4 +1,4 @@
-# Makefile for the Knowledge One CLI (cli/ Go module).
+# Makefile for the Hermon Knowledge One CLI (cli/ Go module).
 #
 # Usage:
 #   make build         compile to ./bin/kni with version metadata
@@ -10,7 +10,7 @@
 
 BINARY      := kni
 BUILD_DIR   := bin
-PKG         := github.com/hermonai/knowledge-one/cli
+PKG         := github.com/hermon/knowledge-one/cli
 
 VERSION     := $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 COMMIT      := $(shell git rev-parse --short HEAD 2>/dev/null || echo none)

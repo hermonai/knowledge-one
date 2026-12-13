@@ -4,10 +4,10 @@ import (
 	"context"
 	_ "embed"
 
-	"github.com/hermonai/knowledge-one/internal/agent/skills"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/skills"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // agentBrowserSkillMD teaches the model the agent-browser CLI that the desktop

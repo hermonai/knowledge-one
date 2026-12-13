@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/config"
-	infra_web_search "github.com/hermonai/knowledge-one/internal/infrastructure/web_search"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/searchutil"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/config"
+	infra_web_search "github.com/hermon/knowledge-one/internal/infrastructure/web_search"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/searchutil"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // WebSearchService provides web search functionality.

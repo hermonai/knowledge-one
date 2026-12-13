@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/utils"
 	"github.com/redis/go-redis/v9"
 )
 

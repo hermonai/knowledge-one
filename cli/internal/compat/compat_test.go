@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/compat"
+	"github.com/hermon/knowledge-one/cli/internal/compat"
 )
 
 func TestCompat(t *testing.T) {

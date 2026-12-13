@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/browserskill"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/browserskill"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func browserToolFailure(method string, err error) *types.ToolResult {

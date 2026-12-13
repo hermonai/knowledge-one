@@ -68,7 +68,7 @@ except (AttributeError, ImportError) as e:
 # those sections as text blocks, finds no paragraphs inside ``#js_content``
 # and falls back to "wild" text recovery, which on the rendered page picks
 # up popup/dialog strings (e.g. "微信扫一扫 关注该公众号") instead of the
-# article. See Tencent/WeKnora#4513.
+# article. See hermon/knowledge-one#4513.
 _WECHAT_BLOCK_TAGS = frozenset(
     {
         "section", "div", "p", "h1", "h2", "h3", "h4", "h5", "h6",

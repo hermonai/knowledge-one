@@ -7,11 +7,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/asr"
-	"github.com/hermonai/knowledge-one/internal/sourceloc"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/asr"
+	"github.com/hermon/knowledge-one/internal/sourceloc"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // attachStructureBlocks gives a parse result source blocks when the parser

@@ -7,9 +7,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/gin-gonic/gin"
 )
 
@@ -37,7 +37,7 @@ func newOIDCStartTestRouter(h *AuthHandler) *gin.Engine {
 // to the IdP authorization URL and bind the nonce via cookie (CSRF/replay
 // defence), exactly like /auth/oidc/url.
 func TestOIDCStart_RedirectsToAuthProvider(t *testing.T) {
-	const authURL = "http://idp.example.com/authorize?client_id=weknora"
+	const authURL = "http://idp.example.com/authorize?client_id=knowledge-one"
 	us := &stubOIDCStartUserService{
 		getOIDCAuthorizationURL: func(context.Context, string) (*types.OIDCAuthURLResponse, error) {
 			return &types.OIDCAuthURLResponse{
@@ -52,7 +52,7 @@ func TestOIDCStart_RedirectsToAuthProvider(t *testing.T) {
 	r := newOIDCStartTestRouter(h)
 
 	req := httptest.NewRequest(http.MethodGet, "/auth/oidc/start", nil)
-	req.Host = "weknora.example.com"
+	req.Host = "knowledge-one.example.com"
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, req)
 
@@ -88,12 +88,12 @@ func TestOIDCStart_BuildsCallbackURLFromRequestOrigin(t *testing.T) {
 	r := newOIDCStartTestRouter(h)
 
 	req := httptest.NewRequest(http.MethodGet, "/auth/oidc/start", nil)
-	req.Host = "weknora.example.com"
+	req.Host = "knowledge-one.example.com"
 	req.Header.Set("X-Forwarded-Proto", "https")
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, req)
 
-	const want = "https://weknora.example.com/api/v1/auth/oidc/callback"
+	const want = "https://knowledge-one.example.com/api/v1/auth/oidc/callback"
 	if captured != want {
 		t.Errorf("callback URL passed to IdP = %q, want %q", captured, want)
 	}
@@ -144,7 +144,7 @@ func TestOIDCStart_BuildsCallbackURLWithSubpath(t *testing.T) {
 
 	h := NewAuthHandler(
 		&config.Config{
-			FrontendBaseURL: "https://example.com/weknora",
+			FrontendBaseURL: "https://example.com/knowledge-one",
 		},
 		us, nil, nil, nil,
 	)
@@ -162,7 +162,7 @@ func TestOIDCStart_BuildsCallbackURLWithSubpath(t *testing.T) {
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, req)
 
-	const want = "https://example.com/weknora/api/v1/auth/oidc/callback"
+	const want = "https://example.com/knowledge-one/api/v1/auth/oidc/callback"
 
 	if captured != want {
 		t.Errorf("callback URL = %q, want %q", captured, want)

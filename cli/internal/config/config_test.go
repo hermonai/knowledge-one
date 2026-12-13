@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/cli/internal/testutil"
+	"github.com/hermon/knowledge-one/cli/internal/testutil"
 )
 
 func TestLoad_FileMissing(t *testing.T) {

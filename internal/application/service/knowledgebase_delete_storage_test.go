@@ -11,9 +11,9 @@ import (
 	"sync"
 	"testing"
 
-	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/hibiken/asynq"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

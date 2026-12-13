@@ -3,8 +3,8 @@ package adapter
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/localsandbox"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/localsandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // approverBridge adapts the agent-side approval port to the sandbox's own

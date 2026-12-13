@@ -10,9 +10,9 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/localsandbox"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/localsandbox"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // newShellJobService wires Lite shell jobs. Remote sandboxes are hidden, so
@@ -46,7 +46,7 @@ func newShellJobService(
 		return nil, err
 	}
 	local, err := service.NewLocalShellJobService(
-		provider.LocalSandboxService(), bg, events, filepath.Join(home, ".weknora", "jobs"),
+		provider.LocalSandboxService(), bg, events, filepath.Join(home, ".knowledge-one", "jobs"),
 	)
 	if err != nil {
 		return nil, err

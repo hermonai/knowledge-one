@@ -12,11 +12,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	webfetch "github.com/hermonai/knowledge-one/internal/infrastructure/web_fetch"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	webfetch "github.com/hermon/knowledge-one/internal/infrastructure/web_fetch"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 const (

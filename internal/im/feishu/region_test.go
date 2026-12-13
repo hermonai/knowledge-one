@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/im"
 )
 
 // The two regions must stay distinct in every dimension that reaches the

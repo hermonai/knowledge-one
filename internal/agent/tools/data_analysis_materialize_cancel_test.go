@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -64,7 +64,7 @@ func TestMaterializeKnowledgeFileStopsAfterCancellation(t *testing.T) {
 				maxReads = 0
 			}
 			require.LessOrEqual(t, reader.reads, maxReads)
-			matches, err := filepath.Glob(filepath.Join(dir, "weknora-data-analysis-*"))
+			matches, err := filepath.Glob(filepath.Join(dir, "knowledge-one-data-analysis-*"))
 			require.NoError(t, err)
 			require.Empty(t, matches)
 		})

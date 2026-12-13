@@ -15,10 +15,10 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/sandbox/admission"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func TestExecutionOutputDir(t *testing.T) {
@@ -47,7 +47,7 @@ func TestExecutionOutputDir(t *testing.T) {
 			name: "rejects path outside workspace",
 			cfg: &ExecuteConfig{
 				Env: map[string]string{
-					skillOutputEnvVar: "/tmp/weknora-skill-output",
+					skillOutputEnvVar: "/tmp/knowledge-one-skill-output",
 				},
 			},
 			want: SessionOutputRoot,
@@ -116,7 +116,7 @@ func TestWorkspaceBootstrapPreservesExistingData(t *testing.T) {
 }
 
 // The agent can delete /workspace/output between turns. Preparing only once
-// per process would leave later writes failing until WeKnora restarted.
+// per process would leave later writes failing until Hermon Knowledge One restarted.
 func TestSessionBoundManagerPreparesWorkspaceOnEveryCall(t *testing.T) {
 	client := newFakeRemoteClient(SandboxTypeCube)
 	cfg := DefaultConfig()
@@ -294,16 +294,16 @@ func TestExecShellCommandKeepsOrdinaryRemoteRequest(t *testing.T) {
 		Shell:   true,
 		Env: map[string]string{
 			"A":                    "B",
-			"WEKNORA_SESSION_ID":   "sess-1",
-			"WEKNORA_BROWSER_ROOT": "/var/lib/weknora/browser/session",
+			"KNOWLEDGE_ONE_SESSION_ID":   "sess-1",
+			"KNOWLEDGE_ONE_BROWSER_ROOT": "/var/lib/knowledge-one/browser/session",
 		},
 		WorkDir: "/workspace/project",
 		User:    DefaultSandboxExecUser,
 		Timeout: time.Second,
 	}, last)
 	require.Equal(t, map[string]string{"A": "B"}, env, "caller map must not be mutated")
-	require.Equal(t, "/var/lib/weknora/browser/session", last.Env["WEKNORA_BROWSER_ROOT"])
-	require.NotEmpty(t, last.Env["WEKNORA_SESSION_ID"])
+	require.Equal(t, "/var/lib/knowledge-one/browser/session", last.Env["KNOWLEDGE_ONE_BROWSER_ROOT"])
+	require.NotEmpty(t, last.Env["KNOWLEDGE_ONE_SESSION_ID"])
 }
 
 func TestExecShellCommandEmptyWorkDirUsesWorkspace(t *testing.T) {
@@ -534,7 +534,7 @@ func TestBuildSessionCreateRequestMarksSkillSnapshot(t *testing.T) {
 	require.NoError(t, err)
 	require.True(t, request.FromSnapshot)
 	require.Equal(t, "secret", request.EnvVars["HF_TOKEN"])
-	require.NotEmpty(t, request.EnvVars["WEKNORA_SKILL_OUTPUT_DIR"])
+	require.NotEmpty(t, request.EnvVars["KNOWLEDGE_ONE_SKILL_OUTPUT_DIR"])
 }
 
 func newSessionManagerExecTestHarness(t *testing.T) (*SessionBoundManager, *fakeRemoteClient) {
@@ -918,7 +918,7 @@ func (b *clientBoundRecordingBootstrapper) AfterCreate(
 		return errors.New("AfterCreate must use the bound remote client")
 	}
 	_, err := b.client.Exec(ctx, handle, RemoteExecRequest{
-		Command: "echo weknora-fork-after-create",
+		Command: "echo knowledge-one-fork-after-create",
 		Shell:   true,
 		WorkDir: SessionWorkspaceRoot,
 		Timeout: time.Second,
@@ -965,7 +965,7 @@ func TestNewSessionBoundManagerBindsBootstrapperToClient(t *testing.T) {
 	found := false
 	client.mu.Lock()
 	for _, req := range client.execRequests {
-		if strings.Contains(req.Command, "weknora-fork-after-create") {
+		if strings.Contains(req.Command, "knowledge-one-fork-after-create") {
 			found = true
 			require.True(t, req.Shell)
 			require.Equal(t, SessionWorkspaceRoot, req.WorkDir)
@@ -1087,7 +1087,7 @@ func newUserManagerHarnessWith(
 	assignments ...allocation.Assignment,
 ) *userHarness {
 	t.Helper()
-	return newUserManagerHarnessWithDirectory(t, client, store, reg, newFakeAllocations(assignments...), "weknora")
+	return newUserManagerHarnessWithDirectory(t, client, store, reg, newFakeAllocations(assignments...), "knowledge-one")
 }
 
 // newUserManagerHarnessWithDirectory is newUserManagerHarnessWith with the
@@ -1112,7 +1112,7 @@ func newUserManagerHarnessWithDirectory(
 }
 
 // integrationEnv returns an integration dependency's address. Missing, the
-// test is skipped — unless WEKNORA_REQUIRE_INTEGRATION=1, which turns the
+// test is skipped — unless KNOWLEDGE_ONE_REQUIRE_INTEGRATION=1, which turns the
 // skip into a failure so an enablement run cannot pass by skipping.
 func integrationEnv(t *testing.T, name string) string {
 	t.Helper()
@@ -1120,8 +1120,8 @@ func integrationEnv(t *testing.T, name string) string {
 	if v != "" {
 		return v
 	}
-	if os.Getenv("WEKNORA_REQUIRE_INTEGRATION") == "1" {
-		t.Fatalf("%s is required when WEKNORA_REQUIRE_INTEGRATION=1", name)
+	if os.Getenv("KNOWLEDGE_ONE_REQUIRE_INTEGRATION") == "1" {
+		t.Fatalf("%s is required when KNOWLEDGE_ONE_REQUIRE_INTEGRATION=1", name)
 	}
 	t.Skipf("set %s to run against a real dependency", name)
 	return ""
@@ -1138,7 +1138,7 @@ func multiReplicaPair(
 	if redisAddr == "" {
 		redisAddr = miniredis.RunT(t).Addr()
 	}
-	ns := "weknora-it-" + uuid.NewString()[:8]
+	ns := "knowledge-one-it-" + uuid.NewString()[:8]
 	client := newFakeRemoteClient(SandboxTypeCube)
 	allocs := newFakeAllocations(assignments...)
 	replica := func() *userHarness {
@@ -1162,7 +1162,7 @@ func machineDigest(t *testing.T, sessionID string) string {
 	t.Helper()
 	m, ok := userAssignmentFor(sessionID).UserMachine()
 	require.True(t, ok)
-	return m.Digest("weknora")
+	return m.Digest("knowledge-one")
 }
 
 func TestUserSessionsShareOneMachineWithSeparateDirectories(t *testing.T) {
@@ -1173,7 +1173,7 @@ func TestUserSessionsShareOneMachineWithSeparateDirectories(t *testing.T) {
 	require.NoError(t, err)
 	reqA := lastExecRequest(t, h.client)
 	_, err = h.mgr.ExecShellCommand(ctx, userSessionB, "true", "", time.Second, map[string]string{
-		"WEKNORA_SKILL_OUTPUT_DIR": "/workspace/output", // a config value must not win
+		"KNOWLEDGE_ONE_SKILL_OUTPUT_DIR": "/workspace/output", // a config value must not win
 	})
 	require.NoError(t, err)
 	reqB := lastExecRequest(t, h.client)
@@ -1182,8 +1182,8 @@ func TestUserSessionsShareOneMachineWithSeparateDirectories(t *testing.T) {
 	require.Equal(t, 1, creates)
 	require.Equal(t, userSessionRoot(userSessionA), reqA.WorkDir)
 	require.Equal(t, userSessionRoot(userSessionB), reqB.WorkDir)
-	require.Equal(t, userSessionRoot(userSessionB)+"/output", reqB.Env["WEKNORA_SKILL_OUTPUT_DIR"])
-	require.Equal(t, userSessionRoot(userSessionB)+"/input", reqB.Env["WEKNORA_SESSION_INPUT_DIR"])
+	require.Equal(t, userSessionRoot(userSessionB)+"/output", reqB.Env["KNOWLEDGE_ONE_SKILL_OUTPUT_DIR"])
+	require.Equal(t, userSessionRoot(userSessionB)+"/input", reqB.Env["KNOWLEDGE_ONE_SESSION_INPUT_DIR"])
 
 	idA, ok := h.mgr.BoundSandboxID(ctx, userSessionA)
 	require.True(t, ok)
@@ -1507,7 +1507,7 @@ func TestUploadedScriptsStayInTheSessionDirectory(t *testing.T) {
 	h.client.mu.Lock()
 	defer h.client.mu.Unlock()
 	require.NotEmpty(t, h.client.writeFiles)
-	require.Equal(t, userSessionRoot(userSessionA)+"/.weknora/scripts/run.py",
+	require.Equal(t, userSessionRoot(userSessionA)+"/.knowledge-one/scripts/run.py",
 		h.client.writeFiles[len(h.client.writeFiles)-1].path)
 }
 
@@ -1641,7 +1641,7 @@ func TestDeleteSessionWorkspacesStopsTheCommandWhenALeaseIsLost(t *testing.T) {
 	m, _ := userAssignmentFor(userSessionA).UserMachine()
 	h.client.execHook = func(req RemoteExecRequest) (*RemoteExecResult, error) {
 		if strings.Contains(req.Command, "rm -rf") {
-			h.admission.LoseBarrier(admission.SessionScope(m.Digest("weknora"), userSessionA))
+			h.admission.LoseBarrier(admission.SessionScope(m.Digest("knowledge-one"), userSessionA))
 			time.Sleep(50 * time.Millisecond) // the cancellation reaches the call
 			return nil, context.Canceled
 		}
@@ -1685,7 +1685,7 @@ func TestWorkspaceForkHoldsLeasesAndCopiesWithOneGuardedScript(t *testing.T) {
 	require.NoError(t, err)
 	require.NotEmpty(t, fork.SandboxID())
 	machine, _ := userAssignmentFor(userSessionA).UserMachine()
-	active, err := h.admission.ActiveExcept(ctx, admission.MachineScope(machine.Digest("weknora")))
+	active, err := h.admission.ActiveExcept(ctx, admission.MachineScope(machine.Digest("knowledge-one")))
 	require.NoError(t, err)
 	require.Equal(t, 1, active, "the fork holds the machine until Release")
 
@@ -1694,7 +1694,7 @@ func TestWorkspaceForkHoldsLeasesAndCopiesWithOneGuardedScript(t *testing.T) {
 	require.Equal(t, map[string]bool{sha: true, older: true}, reachable)
 	req := lastExecRequest(t, h.client)
 	require.Equal(t, "root", req.User)
-	require.Contains(t, req.Command, "/var/lib/weknora/sessions/c812e1edb644.git")
+	require.Contains(t, req.Command, "/var/lib/knowledge-one/sessions/c812e1edb644.git")
 	require.Contains(t, req.Command, userSessionRoot(userSessionB))
 	require.Contains(t, req.Command, "core.hooksPath=/dev/null")
 	require.Contains(t, req.Command, `"160000"`, "gitlinks are refused")
@@ -1708,7 +1708,7 @@ func TestWorkspaceForkHoldsLeasesAndCopiesWithOneGuardedScript(t *testing.T) {
 	require.NoError(t, fork.Remove(userSessionB))
 	require.Contains(t, lastExecRequest(t, h.client).Command, userSessionRoot(userSessionB))
 	fork.Release()
-	active, _ = h.admission.ActiveExcept(ctx, admission.MachineScope(machine.Digest("weknora")))
+	active, _ = h.admission.ActiveExcept(ctx, admission.MachineScope(machine.Digest("knowledge-one")))
 	require.Zero(t, active)
 }
 
@@ -1721,7 +1721,7 @@ func TestWorkspaceForkStopsAfterTheLeaseIsLost(t *testing.T) {
 	require.NoError(t, err)
 	defer fork.Release()
 	machine, _ := userAssignmentFor(userSessionA).UserMachine()
-	h.admission.ExpireMember(admission.MachineScope(machine.Digest("weknora")),
+	h.admission.ExpireMember(admission.MachineScope(machine.Digest("knowledge-one")),
 		fork.(interface{ Member() string }).Member())
 
 	require.Eventually(t, func() bool {
@@ -1766,7 +1766,7 @@ func TestUserModeTerminalNeverReattachesAClientPID(t *testing.T) {
 }
 
 func TestMultiReplicaRealRedisFirstAllocationCreatesOneMachine(t *testing.T) {
-	r1, r2, _ := multiReplicaPair(t, integrationEnv(t, "WEKNORA_TEST_REDIS_ADDR"),
+	r1, r2, _ := multiReplicaPair(t, integrationEnv(t, "KNOWLEDGE_ONE_TEST_REDIS_ADDR"),
 		userAssignmentFor(userSessionA), userAssignmentFor(userSessionB))
 	ctx := ownerCtx()
 	var wg sync.WaitGroup
@@ -1799,7 +1799,7 @@ func TestMultiReplicaRealRedisFirstAllocationCreatesOneMachine(t *testing.T) {
 }
 
 func TestMultiReplicaRealRedisLeaseBlocksReclaimAndKeepsSharedSandbox(t *testing.T) {
-	r1, r2, _ := multiReplicaPair(t, integrationEnv(t, "WEKNORA_TEST_REDIS_ADDR"),
+	r1, r2, _ := multiReplicaPair(t, integrationEnv(t, "KNOWLEDGE_ONE_TEST_REDIS_ADDR"),
 		userAssignmentFor(userSessionA), userAssignmentFor(userSessionB))
 	ctx := ownerCtx()
 	_, err := r1.mgr.ExecShellCommand(ctx, userSessionA, "true", "", time.Second, nil)
@@ -1829,7 +1829,7 @@ func TestMultiReplicaRealRedisLeaseBlocksReclaimAndKeepsSharedSandbox(t *testing
 }
 
 func TestMultiReplicaRealRedisLostLeaseStopsTheHolderAndFreesTheMachine(t *testing.T) {
-	r1, r2, raw := multiReplicaPair(t, integrationEnv(t, "WEKNORA_TEST_REDIS_ADDR"),
+	r1, r2, raw := multiReplicaPair(t, integrationEnv(t, "KNOWLEDGE_ONE_TEST_REDIS_ADDR"),
 		userAssignmentFor(userSessionA), userAssignmentFor(userSessionB))
 	ctx := ownerCtx()
 	_, err := r1.mgr.ExecShellCommand(ctx, userSessionA, "true", "", time.Second, nil)
@@ -1867,15 +1867,15 @@ func TestMultiReplicaRealRedisLostLeaseStopsTheHolderAndFreesTheMachine(t *testi
 
 func TestWithBrowserEnvOverridesCallerValues(t *testing.T) {
 	in := map[string]string{
-		"WEKNORA_SESSION_ID":   "spoofed",
-		"WEKNORA_BROWSER_ROOT": "/tmp/spoofed",
+		"KNOWLEDGE_ONE_SESSION_ID":   "spoofed",
+		"KNOWLEDGE_ONE_BROWSER_ROOT": "/tmp/spoofed",
 		"KEEP":                 "1",
 	}
 	out := withBrowserEnv(in, "sid-1", RemoteWorkspaceLayout())
-	require.Equal(t, "sid-1", out["WEKNORA_SESSION_ID"])
-	require.Equal(t, "/var/lib/weknora/browser/session", out["WEKNORA_BROWSER_ROOT"])
+	require.Equal(t, "sid-1", out["KNOWLEDGE_ONE_SESSION_ID"])
+	require.Equal(t, "/var/lib/knowledge-one/browser/session", out["KNOWLEDGE_ONE_BROWSER_ROOT"])
 	require.Equal(t, "1", out["KEEP"])
-	require.Equal(t, "spoofed", in["WEKNORA_SESSION_ID"], "input map must not be mutated")
+	require.Equal(t, "spoofed", in["KNOWLEDGE_ONE_SESSION_ID"], "input map must not be mutated")
 }
 
 func TestWithBrowserEnvLeavesLayoutsWithoutBrowserRootAlone(t *testing.T) {
@@ -1887,12 +1887,12 @@ func TestUserSessionExecGetsItsOwnBrowserEnv(t *testing.T) {
 	h := newUserManagerHarness(t, userAssignmentFor(userSessionA), userAssignmentFor(userSessionB))
 	ctx := ownerCtx()
 	_, err := h.mgr.ExecShellCommand(ctx, userSessionB, "true", "", time.Second, map[string]string{
-		"WEKNORA_SESSION_ID": userSessionA, // a model-supplied value must not win
+		"KNOWLEDGE_ONE_SESSION_ID": userSessionA, // a model-supplied value must not win
 	})
 	require.NoError(t, err)
 	req := lastExecRequest(t, h.client)
-	require.Equal(t, userSessionB, req.Env["WEKNORA_SESSION_ID"])
-	require.Equal(t, "/var/lib/weknora/sessions/"+userSessionB+".browser", req.Env["WEKNORA_BROWSER_ROOT"])
+	require.Equal(t, userSessionB, req.Env["KNOWLEDGE_ONE_SESSION_ID"])
+	require.Equal(t, "/var/lib/knowledge-one/sessions/"+userSessionB+".browser", req.Env["KNOWLEDGE_ONE_BROWSER_ROOT"])
 }
 
 func TestDesktopEnsureStyleExecCarriesTheSessionIdentity(t *testing.T) {
@@ -1902,6 +1902,6 @@ func TestDesktopEnsureStyleExecCarriesTheSessionIdentity(t *testing.T) {
 	})
 	require.NoError(t, err)
 	req := lastExecRequest(t, h.client)
-	require.Equal(t, userSessionB, req.Env["WEKNORA_SESSION_ID"],
+	require.Equal(t, userSessionB, req.Env["KNOWLEDGE_ONE_SESSION_ID"],
 		"ensure.sh reads it to choose this session's workspace")
 }

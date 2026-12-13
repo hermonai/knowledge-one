@@ -9,13 +9,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	apprepo "github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	apprepo "github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // TenantMemberHandler exposes /tenants/:id/members CRUD. The route layer

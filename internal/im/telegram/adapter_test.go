@@ -12,7 +12,7 @@ import (
 	"unicode/utf16"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/im"
 )
 
 func TestParseTelegramMessage_ForumTopicThread(t *testing.T) {
@@ -70,7 +70,7 @@ func TestParseUpdate_ReplyChainIsNotATopic(t *testing.T) {
 
 	reply := parse(`{"update_id":1,"message":{"message_id":210,"message_thread_id":205,
 		"from":{"id":1002,"first_name":"Bob"},"chat":{"id":-1008888,"type":"supergroup"},
-		"reply_to_message":{"message_id":205},"text":"@weknora_bot and this one?"}}`)
+		"reply_to_message":{"message_id":205},"text":"@knowledge_one_bot and this one?"}}`)
 	if reply.ThreadID != "" {
 		t.Errorf("ThreadID = %q, want empty for a reply outside a forum topic", reply.ThreadID)
 	}
@@ -111,14 +111,14 @@ func TestParseTelegramMessage_GroupCommandAddressedToBot(t *testing.T) {
 		text string
 		want string
 	}{
-		{"/help@weknora_bot", "/help"},
-		{"/search@weknora_bot 报销流程", "/search 报销流程"},
-		{"/search@weknora_bot\n报销流程", "/search 报销流程"},
-		{"  /stop@weknora_bot  ", "/stop"},
+		{"/help@knowledge_one_bot", "/help"},
+		{"/search@knowledge_one_bot 报销流程", "/search 报销流程"},
+		{"/search@knowledge_one_bot\n报销流程", "/search 报销流程"},
+		{"  /stop@knowledge_one_bot  ", "/stop"},
 		{"/stop", "/stop"},
 		{"/search 报销流程", "/search 报销流程"},
-		{"@weknora_bot 报销流程是什么", "报销流程是什么"},
-		{"@weknora_bot\n报销流程是什么", "报销流程是什么"},
+		{"@knowledge_one_bot 报销流程是什么", "报销流程是什么"},
+		{"@knowledge_one_bot\n报销流程是什么", "报销流程是什么"},
 		{"报销流程是什么", "报销流程是什么"},
 		{"报销找 @alice 还是 @bob", "报销找 @alice 还是 @bob"},
 	}
@@ -162,7 +162,7 @@ func TestParseUpdate_CaptionIsTheQuestion(t *testing.T) {
 	document := parse(`{"update_id":2,"message":{"message_id":601,
 		"from":{"id":1006,"first_name":"Frank"},"chat":{"id":-1005555,"type":"supergroup"},
 		"document":{"file_id":"doc-9","file_name":"合同.pdf","file_size":4096},
-		"caption":"@weknora_bot 总结一下这份合同"}}`)
+		"caption":"@knowledge_one_bot 总结一下这份合同"}}`)
 	if document.MessageType != im.MessageTypeFile {
 		t.Errorf("document MessageType = %q, want %q", document.MessageType, im.MessageTypeFile)
 	}

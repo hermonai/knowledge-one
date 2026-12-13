@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
+	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

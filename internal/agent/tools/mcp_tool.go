@@ -14,12 +14,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/approval"
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	"github.com/hermonai/knowledge-one/internal/agent/policy"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/mcp"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/approval"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	"github.com/hermon/knowledge-one/internal/agent/policy"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/mcp"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 

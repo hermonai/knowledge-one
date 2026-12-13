@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	sdk "github.com/hermonai/knowledge-one/client"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // AuthRetryTransport wraps a base http.RoundTripper with transparent

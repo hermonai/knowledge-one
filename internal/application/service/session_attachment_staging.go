@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 type stagedSessionAttachment struct {
@@ -554,7 +554,7 @@ func buildSandboxAttachmentsPrompt(attachments []stagedSessionAttachment, layout
 		if workspace == "" {
 			workspace = remote.Root
 		}
-		b.WriteString(" $WEKNORA_SKILL_OUTPUT_DIR (" + escapeAttachmentXML(outputDir) + ") " +
+		b.WriteString(" $KNOWLEDGE_ONE_SKILL_OUTPUT_DIR (" + escapeAttachmentXML(outputDir) + ") " +
 			"is the only directory collected for download, so put finished deliverables there " +
 			"and keep drafts and intermediate files in any other directory under " +
 			escapeAttachmentXML(workspace) + ".")

@@ -4,8 +4,8 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // ModelCost is priced per million tokens, in USD unless Currency says otherwise.
@@ -24,7 +24,7 @@ type ModelCost struct {
 type ModelSpec struct {
 	ID   string `json:"id"`
 	Name string `json:"name,omitempty"`
-	// Type is the WeKnora model type this entry describes. Chat models with
+	// Type is the Hermon Knowledge One model type this entry describes. Chat models with
 	// image input are still KnowledgeQA; the UI derives VLM eligibility from
 	// Input. Embedding / Rerank / ASR entries exist for the model picker.
 	Type types.ModelType `json:"type,omitempty"`

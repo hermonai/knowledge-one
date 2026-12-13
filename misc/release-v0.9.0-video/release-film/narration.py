@@ -21,7 +21,7 @@ CACHE.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("HF_HOME", str(ROOT.parent / "media/hf-cache"))
 # espeak's wheel contains a build-machine default. Give it a short directory
 # containing espeak-ng-data, rather than the deeply nested workspace path.
-data_root = Path(tempfile.gettempdir()) / "weknora-voice-espeak"
+data_root = Path(tempfile.gettempdir()) / "knowledge-one-voice-espeak"
 data_root.mkdir(exist_ok=True)
 data_link = data_root / "espeak-ng-data"
 if not data_link.exists():
@@ -90,7 +90,7 @@ for index, item in enumerate(plan):
             groups.append(group)
     for group in groups:
         text = "".join(t["text"] + t["space"] for t in group).strip()
-        text = re.sub(r"Wee\s+Nora", "WeKnora", text)
+        text = re.sub(r"Wee\s+Nora", "Hermon Knowledge One", text)
         text = text.replace("zero point nine", "v0.9.0").replace("M C P", "MCP")
         a = item["start"] + max(0, group[0]["start"] - .055)
         b = min(item["end"], item["start"] + group[-1]["end"] + .13)
@@ -108,5 +108,5 @@ sf.write(OUT / "narration-raw.wav", bed, RATE, subtype="FLOAT")
 def stamp(t):
     ms = round(t * 1000)
     return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
-(OUT / "weknora-v0.9.0-en.srt").write_text("\n\n".join(f"{i+1}\n{stamp(a)} --> {stamp(b)}\n{text}" for i, (a, b, text) in enumerate(captions)) + "\n")
+(OUT / "knowledge-one-v0.9.0-en.srt").write_text("\n\n".join(f"{i+1}\n{stamp(a)} --> {stamp(b)}\n{text}" for i, (a, b, text) in enumerate(captions)) + "\n")
 print(f"Saved {len(captions)} captions and 165s narration bed.", flush=True)

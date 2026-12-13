@@ -24,13 +24,13 @@ import (
 
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/hermonai/knowledge-one/cli/internal/build"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/build"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // ServiceClient bundles the SDK methods the tool registry needs. *sdk.Client
 // satisfies it; tests substitute a fake to exercise the tool handlers
-// in-process without standing up a real WeKnora server.
+// in-process without standing up a real Hermon Knowledge One server.
 //
 // Embedding the full SDK Client would couple every tool test to every SDK
 // method; declaring the narrow surface here keeps the seam tight.

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/alicebob/miniredis/v2"
 	"github.com/hibiken/asynq"
 	"github.com/redis/go-redis/v9"

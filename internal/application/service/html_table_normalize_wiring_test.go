@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
 )
 
 // Regression guard for the central "normalize inline HTML tables before

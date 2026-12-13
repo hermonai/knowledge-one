@@ -3,11 +3,11 @@ package sourceloc
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
-// Regression test for Tencent/WeKnora#5617: a unit whose text survives only
+// Regression test for hermon/knowledge-one#5617: a unit whose text survives only
 // in a displaced spot (here a figure caption at the end of the document,
 // in the real report a title dropped from its page body) used to jump the
 // match cursor past every later unit, so a whole section lost its source

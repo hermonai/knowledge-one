@@ -7,8 +7,8 @@ import (
 	"sort"
 	"sync"
 
-	apprepo "github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/types"
+	apprepo "github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // wikiDocumentSettlement 只管理本批次的文档结算；页面与回执仍以数据库为准。

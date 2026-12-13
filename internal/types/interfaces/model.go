@@ -3,12 +3,12 @@ package interfaces
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/models/asr"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/models/embedding"
-	"github.com/hermonai/knowledge-one/internal/models/rerank"
-	"github.com/hermonai/knowledge-one/internal/models/vlm"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/asr"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/models/embedding"
+	"github.com/hermon/knowledge-one/internal/models/rerank"
+	"github.com/hermon/knowledge-one/internal/models/vlm"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // ModelService defines the model service interface

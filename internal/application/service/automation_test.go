@@ -10,13 +10,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
@@ -109,8 +109,8 @@ type automationAgents struct {
 }
 
 func (f *automationAgents) GetAgentByID(_ context.Context, id string) (*types.CustomAgent, error) {
-	if id != types.BuiltinWeKnoraAssistantID {
-		return nil, errors.New("automations must load the WeKnora assistant")
+	if id != types.BuiltinKnowledgeOneAssistantID {
+		return nil, errors.New("automations must load the Hermon Knowledge One assistant")
 	}
 	return f.agent, nil
 }
@@ -146,7 +146,7 @@ func newAutomationFixture(t *testing.T) *automationFixture {
 		users:    &collaborationUsers{active: true},
 		members:  &collaborationMembers{active: true},
 		agents: &automationAgents{agent: &types.CustomAgent{
-			ID: types.BuiltinWeKnoraAssistantID, IsBuiltin: true,
+			ID: types.BuiltinKnowledgeOneAssistantID, IsBuiltin: true,
 			Config: types.CustomAgentConfig{AgentMode: types.AgentModeSmartReasoning, AllowedTools: []string{"x"}},
 		}},
 		broker: hitl.NewBroker(nil, nil),
@@ -297,7 +297,7 @@ func TestAutomationRunSucceedsAsOwnerUnattended(t *testing.T) {
 	require.Equal(t, types.AutomationRunSucceeded, done.Status)
 	require.Equal(t, "done", done.Answer)
 	call := f.sessions.last()
-	require.Equal(t, types.BuiltinWeKnoraAssistantID, call.req.CustomAgent.ID)
+	require.Equal(t, types.BuiltinKnowledgeOneAssistantID, call.req.CustomAgent.ID)
 	require.Equal(t, types.RunModeDeferred, call.mode)
 	require.Equal(t, types.AutomationActingVia(a.ID), call.via)
 	require.Equal(t, types.GrantScope{
@@ -312,7 +312,7 @@ func TestAutomationRunSucceedsAsOwnerUnattended(t *testing.T) {
 	var session types.Session
 	require.NoError(t, f.db.Where("id = ?", done.SessionID).First(&session).Error)
 	require.Equal(t, types.SessionKindAutomation, session.Kind)
-	require.Equal(t, types.BuiltinWeKnoraAssistantID, session.LastRequestState.AgentID)
+	require.Equal(t, types.BuiltinKnowledgeOneAssistantID, session.LastRequestState.AgentID)
 	require.Equal(t, "u", session.UserID)
 	stored := f.reload(t, a.ID)
 	require.Equal(t, types.AutomationRunSucceeded, stored.LastRunStatus)
@@ -341,7 +341,7 @@ func TestAutomationPausesWhenAssistantUnavailable(t *testing.T) {
 	require.NoError(t, err)
 	run := f.settleRun(t, queued.ID)
 	require.Equal(t, types.AutomationRunFailed, run.Status)
-	require.Contains(t, run.Error, "WeKnora assistant is unavailable")
+	require.Contains(t, run.Error, "Hermon Knowledge One assistant is unavailable")
 	require.False(t, f.reload(t, a.ID).Enabled)
 	require.Empty(t, f.sessions.calls)
 }

@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/common/redislock"
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/common/redislock"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Lite mode has one process and no Redis. Standard deployments share a
@@ -22,7 +22,7 @@ func (s *messageService) withChatHistoryLock(
 	if tenantID == 0 {
 		return apperrors.NewBadRequestError("Workspace is empty")
 	}
-	key := fmt.Sprintf("weknora-chat-history-lock:%d", tenantID)
+	key := fmt.Sprintf("knowledge-one-chat-history-lock:%d", tenantID)
 	if s.historyRedis != nil {
 		return redislock.WithRenewableLock(ctx, s.historyRedis, key, 30*time.Second, 10*time.Second, fn)
 	}

@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	modelruntime "github.com/hermonai/knowledge-one/internal/models/runtime"
+	modelruntime "github.com/hermon/knowledge-one/internal/models/runtime"
 
 	sqlite_vec "github.com/asg017/sqlite-vec-go-bindings/cgo"
 	_ "github.com/duckdb/duckdb-go/v2"
@@ -36,77 +36,77 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 
-	"github.com/hermonai/knowledge-one/internal/agent/approval"
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	"github.com/hermonai/knowledge-one/internal/agent/operations"
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	dorisRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/doris"
-	elasticsearchRepoV7 "github.com/hermonai/knowledge-one/internal/application/repository/retriever/elasticsearch/v7"
-	elasticsearchRepoV8 "github.com/hermonai/knowledge-one/internal/application/repository/retriever/elasticsearch/v8"
-	milvusRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/milvus"
-	neo4jRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/neo4j"
-	openSearchRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/opensearch"
-	postgresRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/postgres"
-	qdrantRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/qdrant"
-	sqliteRetrieverRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/sqlite"
-	tencentVectorDBRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/tencentvectordb"
-	weaviateRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/weaviate"
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	chatpipeline "github.com/hermonai/knowledge-one/internal/application/service/chat_pipeline"
-	"github.com/hermonai/knowledge-one/internal/application/service/credential"
-	"github.com/hermonai/knowledge-one/internal/application/service/file"
-	"github.com/hermonai/knowledge-one/internal/application/service/memory"
-	"github.com/hermonai/knowledge-one/internal/application/service/retriever"
-	"github.com/hermonai/knowledge-one/internal/application/service/sandboxalloc"
-	"github.com/hermonai/knowledge-one/internal/browserskill"
-	"github.com/hermonai/knowledge-one/internal/common"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/database"
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	confluenceConnector "github.com/hermonai/knowledge-one/internal/datasource/connector/confluence"
-	dingtalkConnector "github.com/hermonai/knowledge-one/internal/datasource/connector/dingtalk"
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/drive"
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/wiki"
-	gitlabConnector "github.com/hermonai/knowledge-one/internal/datasource/connector/gitlab"
-	imaConnector "github.com/hermonai/knowledge-one/internal/datasource/connector/ima"
-	nextcloudConnector "github.com/hermonai/knowledge-one/internal/datasource/connector/nextcloud"
-	notionConnector "github.com/hermonai/knowledge-one/internal/datasource/connector/notion"
-	rssConnector "github.com/hermonai/knowledge-one/internal/datasource/connector/rss"
-	seafileConnector "github.com/hermonai/knowledge-one/internal/datasource/connector/seafile"
-	yuqueConnector "github.com/hermonai/knowledge-one/internal/datasource/connector/yuque"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/handler"
-	"github.com/hermonai/knowledge-one/internal/handler/session"
-	imPkg "github.com/hermonai/knowledge-one/internal/im"
-	"github.com/hermonai/knowledge-one/internal/im/dingtalk"
-	"github.com/hermonai/knowledge-one/internal/im/feishu"
-	"github.com/hermonai/knowledge-one/internal/im/mattermost"
-	"github.com/hermonai/knowledge-one/internal/im/qqbot"
-	"github.com/hermonai/knowledge-one/internal/im/slack"
-	"github.com/hermonai/knowledge-one/internal/im/telegram"
-	"github.com/hermonai/knowledge-one/internal/im/wechat"
-	"github.com/hermonai/knowledge-one/internal/im/wecom"
-	"github.com/hermonai/knowledge-one/internal/im/yunzhijia"
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
-	infra_web_search "github.com/hermonai/knowledge-one/internal/infrastructure/web_search"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/mcp"
-	"github.com/hermonai/knowledge-one/internal/mcpserver"
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/embedding"
-	"github.com/hermonai/knowledge-one/internal/models/limiter" // register built-in vendors
-	"github.com/hermonai/knowledge-one/internal/models/utils/ollama"
-	"github.com/hermonai/knowledge-one/internal/router"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
-	"github.com/hermonai/knowledge-one/internal/storageallowlist"
-	"github.com/hermonai/knowledge-one/internal/stream"
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/agent/approval"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	"github.com/hermon/knowledge-one/internal/agent/operations"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	dorisRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/doris"
+	elasticsearchRepoV7 "github.com/hermon/knowledge-one/internal/application/repository/retriever/elasticsearch/v7"
+	elasticsearchRepoV8 "github.com/hermon/knowledge-one/internal/application/repository/retriever/elasticsearch/v8"
+	milvusRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/milvus"
+	neo4jRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/neo4j"
+	openSearchRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/opensearch"
+	postgresRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/postgres"
+	qdrantRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/qdrant"
+	sqliteRetrieverRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/sqlite"
+	tencentVectorDBRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/tencentvectordb"
+	weaviateRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/weaviate"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	chatpipeline "github.com/hermon/knowledge-one/internal/application/service/chat_pipeline"
+	"github.com/hermon/knowledge-one/internal/application/service/credential"
+	"github.com/hermon/knowledge-one/internal/application/service/file"
+	"github.com/hermon/knowledge-one/internal/application/service/memory"
+	"github.com/hermon/knowledge-one/internal/application/service/retriever"
+	"github.com/hermon/knowledge-one/internal/application/service/sandboxalloc"
+	"github.com/hermon/knowledge-one/internal/browserskill"
+	"github.com/hermon/knowledge-one/internal/common"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/database"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	confluenceConnector "github.com/hermon/knowledge-one/internal/datasource/connector/confluence"
+	dingtalkConnector "github.com/hermon/knowledge-one/internal/datasource/connector/dingtalk"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/drive"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/wiki"
+	gitlabConnector "github.com/hermon/knowledge-one/internal/datasource/connector/gitlab"
+	imaConnector "github.com/hermon/knowledge-one/internal/datasource/connector/ima"
+	nextcloudConnector "github.com/hermon/knowledge-one/internal/datasource/connector/nextcloud"
+	notionConnector "github.com/hermon/knowledge-one/internal/datasource/connector/notion"
+	rssConnector "github.com/hermon/knowledge-one/internal/datasource/connector/rss"
+	seafileConnector "github.com/hermon/knowledge-one/internal/datasource/connector/seafile"
+	yuqueConnector "github.com/hermon/knowledge-one/internal/datasource/connector/yuque"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/handler"
+	"github.com/hermon/knowledge-one/internal/handler/session"
+	imPkg "github.com/hermon/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/im/dingtalk"
+	"github.com/hermon/knowledge-one/internal/im/feishu"
+	"github.com/hermon/knowledge-one/internal/im/mattermost"
+	"github.com/hermon/knowledge-one/internal/im/qqbot"
+	"github.com/hermon/knowledge-one/internal/im/slack"
+	"github.com/hermon/knowledge-one/internal/im/telegram"
+	"github.com/hermon/knowledge-one/internal/im/wechat"
+	"github.com/hermon/knowledge-one/internal/im/wecom"
+	"github.com/hermon/knowledge-one/internal/im/yunzhijia"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
+	infra_web_search "github.com/hermon/knowledge-one/internal/infrastructure/web_search"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/mcp"
+	"github.com/hermon/knowledge-one/internal/mcpserver"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/embedding"
+	"github.com/hermon/knowledge-one/internal/models/limiter" // register built-in vendors
+	"github.com/hermon/knowledge-one/internal/models/utils/ollama"
+	"github.com/hermon/knowledge-one/internal/router"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox/admission"
+	"github.com/hermon/knowledge-one/internal/storageallowlist"
+	"github.com/hermon/knowledge-one/internal/stream"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/tencent/vectordatabase-sdk-go/tcvectordb"
 	"github.com/weaviate/weaviate-go-client/v5/weaviate"
 	"github.com/weaviate/weaviate-go-client/v5/weaviate/auth"
@@ -932,7 +932,7 @@ func initLangfuse() (*langfuse.Manager, error) {
 }
 
 // defaultModelMaxConcurrency is the per-model cap on concurrent background
-// (ingestion/enrichment) chat calls when WEKNORA_MODEL_MAX_CONCURRENCY /
+// (ingestion/enrichment) chat calls when KNOWLEDGE_ONE_MODEL_MAX_CONCURRENCY /
 // model.max_concurrency is unset. summary / question / graph enrichment all
 // share the same model, so this bounds their combined pressure on one provider
 // across every replica. Interactive chat is never gated.
@@ -947,7 +947,7 @@ func resolveModelMaxConcurrency(ss interfaces.SystemSettingService) int {
 		return defaultModelMaxConcurrency
 	}
 	return int(ss.GetInt(context.Background(), "model.max_concurrency",
-		"WEKNORA_MODEL_MAX_CONCURRENCY", int64(defaultModelMaxConcurrency)))
+		"KNOWLEDGE_ONE_MODEL_MAX_CONCURRENCY", int64(defaultModelMaxConcurrency)))
 }
 
 // registerModelConcurrencyLimiter builds the Redis-backed per-model background
@@ -1068,7 +1068,7 @@ func initDatabase(cfg *config.Config) (*gorm.DB, error) {
 	case "sqlite":
 		dbPath := os.Getenv("DB_PATH")
 		if dbPath == "" {
-			dbPath = "./data/weknora.db"
+			dbPath = "./data/knowledge-one.db"
 		}
 		if dir := filepath.Dir(dbPath); dir != "." && dir != "" {
 			if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -1449,7 +1449,7 @@ func initRawFileService(_ *config.Config) (interfaces.FileService, error) {
 		}
 		pathPrefix := os.Getenv("S3_PATH_PREFIX")
 		if pathPrefix == "" {
-			pathPrefix = "weknora/"
+			pathPrefix = "knowledge-one/"
 		}
 		return file.NewS3FileService(
 			os.Getenv("S3_ENDPOINT"),
@@ -1469,7 +1469,7 @@ func initRawFileService(_ *config.Config) (interfaces.FileService, error) {
 		obsRegion := os.Getenv("OBS_REGION")
 		obsPathPrefix := os.Getenv("OBS_PATH_PREFIX")
 		if obsPathPrefix == "" {
-			obsPathPrefix = "weknora/"
+			obsPathPrefix = "knowledge-one/"
 		}
 		return file.NewObsFileService(
 			os.Getenv("OBS_ENDPOINT"),
@@ -1489,7 +1489,7 @@ func initRawFileService(_ *config.Config) (interfaces.FileService, error) {
 		}
 		pathPrefix := os.Getenv("OSS_PATH_PREFIX")
 		if pathPrefix == "" {
-			pathPrefix = "weknora/"
+			pathPrefix = "knowledge-one/"
 		}
 		return file.NewOssFileServiceWithTempBucket(
 			os.Getenv("OSS_ENDPOINT"),
@@ -1767,7 +1767,7 @@ func initRetrieveEngineRegistry(
 		}
 		dorisDatabase := os.Getenv("DORIS_DATABASE")
 		if dorisDatabase == "" {
-			dorisDatabase = "weknora"
+			dorisDatabase = "knowledge-one"
 		}
 		dorisUsername := os.Getenv("DORIS_USERNAME")
 		if dorisUsername == "" {

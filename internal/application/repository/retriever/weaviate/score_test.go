@@ -3,7 +3,7 @@ package weaviate
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Weaviate certainty is (1 + cos) / 2; vector hits leave the driver as

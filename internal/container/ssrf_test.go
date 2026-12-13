@@ -4,8 +4,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 func TestMain(m *testing.M) {

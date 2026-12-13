@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // Delivery is background-work context for the model at one round boundary.

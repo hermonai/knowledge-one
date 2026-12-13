@@ -8,7 +8,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/hermonai/knowledge-one/cli/internal/xdg"
+	"github.com/hermon/knowledge-one/cli/internal/xdg"
 )
 
 const ttl = 24 * time.Hour

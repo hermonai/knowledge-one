@@ -10,10 +10,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/types"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/types"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // ListCatalog godoc
@@ -155,7 +155,7 @@ func (h *SkillHandler) registerCatalogFromSource(c *gin.Context) {
 }
 
 type catalogInstallRequest struct {
-	// Sandbox config ids to install onto: an agent's sandbox_config_id, or host on WeKnora Lite
+	// Sandbox config ids to install onto: an agent's sandbox_config_id, or host on Hermon Knowledge One Lite
 	SandboxConfigIDs []string `json:"sandbox_config_ids" validate:"required" extensions:"x-agent,x-agent-maximum=20"`
 }
 

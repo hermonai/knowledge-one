@@ -1,8 +1,8 @@
 package compaction
 
 import (
-	agenttoken "github.com/hermonai/knowledge-one/internal/agent/token"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
+	agenttoken "github.com/hermon/knowledge-one/internal/agent/token"
+	"github.com/hermon/knowledge-one/internal/models/chat"
 )
 
 // CutPoint is where the conversation is divided into "summarize this" and

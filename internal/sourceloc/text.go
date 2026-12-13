@@ -1,6 +1,6 @@
 package sourceloc
 
-import "github.com/hermonai/knowledge-one/internal/types"
+import "github.com/hermon/knowledge-one/internal/types"
 
 // TextBlocks splits a plain-text original (Markdown, TXT) that the parser
 // passed through unchanged into paragraph blocks whose text locators point at

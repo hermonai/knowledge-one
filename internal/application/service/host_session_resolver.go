@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // sessionConfigReader reads the session sandbox pin. *SessionSandboxPinner

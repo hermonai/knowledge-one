@@ -90,7 +90,7 @@ env:
   GO_VERSION: "1.26"
   GOPROXY: https://proxy.golang.org,direct
   # Keep tests independent of a developer machine's custom log template.
-  WEKNORA_LOG_FORMAT: ""
+  KNOWLEDGE_ONE_LOG_FORMAT: ""
   BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
 
 jobs:
@@ -104,11 +104,11 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: pg
-          POSTGRES_DB: weknora
+          POSTGRES_DB: knowledge-one
         ports:
           - 5432:5432
         options: >-
-          --health-cmd="pg_isready -U postgres -d weknora"
+          --health-cmd="pg_isready -U postgres -d knowledge-one"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=15
@@ -182,30 +182,30 @@ jobs:
             sudo apt-get update && sudo apt-get install -y postgresql-client
           fi
           for i in $(seq 1 30); do
-            if pg_isready -h 127.0.0.1 -p 5432 -U postgres -d weknora >/dev/null 2>&1; then
+            if pg_isready -h 127.0.0.1 -p 5432 -U postgres -d knowledge-one >/dev/null 2>&1; then
               break
             fi
             sleep 1
           done
           psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
-          CREATE DATABASE weknora_repository_test;
-          CREATE DATABASE weknora_memory_test;
-          CREATE DATABASE weknora_task_progress_test;
-          CREATE DATABASE weknora_retriever_test TEMPLATE template0;
+          CREATE DATABASE knowledge_one_repository_test;
+          CREATE DATABASE knowledge_one_memory_test;
+          CREATE DATABASE knowledge_one_task_progress_test;
+          CREATE DATABASE knowledge_one_retriever_test TEMPLATE template0;
           SQL
-          psql -h 127.0.0.1 -p 5432 -U postgres -d weknora_retriever_test -v ON_ERROR_STOP=1 \
+          psql -h 127.0.0.1 -p 5432 -U postgres -d knowledge_one_retriever_test -v ON_ERROR_STOP=1 \
             -c "DROP EXTENSION IF EXISTS pg_search CASCADE; DROP SCHEMA IF EXISTS paradedb, pgsearch CASCADE;"
 
       - name: Vet and test
         shell: bash
         env:
-          WEKNORA_MIGRATION_TEST_POSTGRES_DSN: postgres://postgres:pg@127.0.0.1:5432/weknora?sslmode=disable
-          WEKNORA_REPOSITORY_TEST_POSTGRES_DSN: postgres://postgres:pg@127.0.0.1:5432/weknora_repository_test?sslmode=disable
-          WEKNORA_MEMORY_TEST_POSTGRES_DSN: host=127.0.0.1 port=5432 user=postgres password=pg dbname=weknora_memory_test sslmode=disable
-          WEKNORA_TEST_POSTGRES_DSN: host=127.0.0.1 port=5432 user=postgres password=pg dbname=weknora_task_progress_test sslmode=disable
-          WEKNORA_RETRIEVER_TEST_POSTGRES_DSN: postgres://postgres:pg@127.0.0.1:5432/weknora_retriever_test?sslmode=disable
-          WEKNORA_TEST_REDIS_ADDR: 127.0.0.1:6379
-          WEKNORA_REQUIRE_INTEGRATION: "1"
+          KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN: postgres://postgres:pg@127.0.0.1:5432/knowledge-one?sslmode=disable
+          KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN: postgres://postgres:pg@127.0.0.1:5432/knowledge_one_repository_test?sslmode=disable
+          KNOWLEDGE_ONE_MEMORY_TEST_POSTGRES_DSN: host=127.0.0.1 port=5432 user=postgres password=pg dbname=knowledge_one_memory_test sslmode=disable
+          KNOWLEDGE_ONE_TEST_POSTGRES_DSN: host=127.0.0.1 port=5432 user=postgres password=pg dbname=knowledge_one_task_progress_test sslmode=disable
+          KNOWLEDGE_ONE_RETRIEVER_TEST_POSTGRES_DSN: postgres://postgres:pg@127.0.0.1:5432/knowledge_one_retriever_test?sslmode=disable
+          KNOWLEDGE_ONE_TEST_REDIS_ADDR: 127.0.0.1:6379
+          KNOWLEDGE_ONE_REQUIRE_INTEGRATION: "1"
         run: |
           mapfile -t all_pkgs < <(go list ./... | grep -v '/docreader/')
           go vet -tags sqlite_fts5 "${all_pkgs[@]}"
@@ -229,8 +229,8 @@ jobs:
         run: |
           go vet -tags "desktop,sqlite_fts5" ./internal/container ./internal/application/service ./cmd/desktop
           go test -tags "desktop,sqlite_fts5" ./internal/container ./internal/application/service ./cmd/desktop
-          go build -tags "desktop,sqlite_fts5" -o /tmp/weknora-desktop ./cmd/desktop
-          rm -f /tmp/weknora-desktop
+          go build -tags "desktop,sqlite_fts5" -o /tmp/knowledge-one-desktop ./cmd/desktop
+          rm -f /tmp/knowledge-one-desktop
 
           GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go vet ./internal/localsandbox/...
           GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build ./internal/localsandbox/...
@@ -250,5 +250,5 @@ jobs:
       - name: Build server
         run: |
           go build ./cmd/server
-          go build -tags sqlite_fts5 -o /tmp/weknora-lite ./cmd/server
-          rm -f /tmp/weknora-lite
+          go build -tags sqlite_fts5 -o /tmp/knowledge-one-lite ./cmd/server
+          rm -f /tmp/knowledge-one-lite

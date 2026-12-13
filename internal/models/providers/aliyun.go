@@ -80,8 +80,8 @@ import (
 	_ "embed"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 //go:embed assets/aliyun.svg
@@ -166,7 +166,7 @@ func newAliyunProvider() *Definition {
 			// Multimodal models "不支持OpenAI兼容接口" and override the protocol
 			// in models.json. The native APIs' text_type / instruct are not
 			// declared: both change the document vectors
-			// (Tencent/WeKnora#1401).
+			// (hermon/knowledge-one#1401).
 			Embeddings: api.EmbeddingsCompat{
 				SendEncodingFormat: api.Ptr(true),
 				DimensionsField:    api.Ptr("dimensions"),

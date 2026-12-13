@@ -23,9 +23,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // apiFields is intentionally a marker - api wraps arbitrary HTTP responses
@@ -56,7 +56,7 @@ func NewCmd(f *cmdutil.Factory) *cobra.Command {
 	opts := &Options{}
 	cmd := &cobra.Command{
 		Use:   "api <path>",
-		Short: "Make a raw API request to the Knowledge One server",
+		Short: "Make a raw API request to the Hermon Knowledge One server",
 		Long: `Raw HTTP API access. JSON body via -d/--data (inline) or --input <file>/- (stdin).
 
 The default method is GET; supplying a body (-d or --input) auto-promotes it

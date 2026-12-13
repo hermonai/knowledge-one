@@ -6,10 +6,10 @@ import (
 	"sync"
 	"time"
 
-	infrawebsearch "github.com/hermonai/knowledge-one/internal/infrastructure/web_search"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	infrawebsearch "github.com/hermon/knowledge-one/internal/infrastructure/web_search"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // PluginWebFetch fetches full page content for reranked web search results.

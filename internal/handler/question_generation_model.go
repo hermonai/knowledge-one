@@ -3,8 +3,8 @@ package handler
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func (h *InitializationHandler) resolveQuestionGenerationModel(

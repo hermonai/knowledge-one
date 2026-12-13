@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 	"github.com/stretchr/testify/require"
 )
 

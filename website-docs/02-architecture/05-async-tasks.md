@@ -11,7 +11,7 @@
 
 ## 总体架构：双执行模式 {#_1-总体架构-双执行模式}
 
-Knowledge One 有两种任务执行模式，通过部署形态选择：
+Hermon Knowledge One 有两种任务执行模式，通过部署形态选择：
 
 - **asynq 模式（标准部署）**：任务经 `asynq.Client` 序列化为 JSON payload 写入 Redis 队列，由多个独立的 `asynq.Server`（worker pool）消费。`internal/router/task.go` 中 `RunAsynqServer()` 构建统一的 `asynq.ServeMux` 并在 6 个 pool 上运行。
 - **Lite 模式（单机 / macOS App，无 Redis）**：`internal/router/sync_task.go` 的 `SyncTaskExecutor` 实现同一个 `interfaces.TaskEnqueuer` 接口，`Enqueue` 直接把任务派发到 goroutine 执行，支持 `ProcessIn` / `ProcessAt`（延迟）、`MaxRetry`、`Timeout` 与 `Deadline` 选项，写在 `asynq.NewTask` 或 `Enqueue` 上都生效（后者优先）。没有设置超时的任务不限时，这一点与 asynq 默认 30 分钟不同。重试为线性退避（`attempt * 5s`，上限 30s），返回 `asynq.SkipRetry` 的任务不再重试。handler 内的 panic 会被捕获并按失败处理，不会导致进程退出。重试耗尽后执行与标准模式死信回调相同的收尾：文档类任务会把知识标为 `failed`。
@@ -35,7 +35,7 @@ Knowledge One 有两种任务执行模式，通过部署形态选择：
 | 异步迁移/导入任务进度 | FAQ 导入、知识库复制、跨库文档移动的任务进度缓存（24h TTL）；Lite 模式回退为进程内缓存 | `internal/application/service/knowledge_faq_import.go`、`knowledge_clone_move.go` |
 | 限流 | 滑动窗口限流 ZSET（见可观测性文档） | `internal/ratelimit/limiter.go` |
 
-Redis 连接参数来自环境变量 `REDIS_ADDR` / `REDIS_USERNAME` / `REDIS_PASSWORD` / `REDIS_DB` / TLS 配置。读写超时由 `WEKNORA_REDIS_OP_TIMEOUT_MS` 控制，默认 500ms（写超时为其 2 倍以吸收队头阻塞）：
+Redis 连接参数来自环境变量 `REDIS_ADDR` / `REDIS_USERNAME` / `REDIS_PASSWORD` / `REDIS_DB` / TLS 配置。读写超时由 `KNOWLEDGE_ONE_REDIS_OP_TIMEOUT_MS` 控制，默认 500ms（写超时为其 2 倍以吸收队头阻塞）：
 
 ```go
 // internal/router/task.go
@@ -93,12 +93,12 @@ opt := &asynq.RedisClientOpt{
 
 | Pool | 默认并发 | 消费队列（权重） | 配置键 / 环境变量 |
 | --- | --- | --- | --- |
-| `core` | 8 | `default`(1)、`chat_attachment`(3) | `asynq.core_concurrency` / `WEKNORA_ASYNQ_CORE_CONCURRENCY` |
-| `postprocess` | 2 | `postprocess`(1) | `asynq.postprocess_concurrency` / `WEKNORA_ASYNQ_POSTPROCESS_CONCURRENCY` |
-| `enrichment` | 12 | `summary`(2)、`multimodal`(1)、`graph`(1)、`question`(1)、`memory`(1) | `asynq.enrichment_concurrency` / `WEKNORA_ASYNQ_ENRICHMENT_CONCURRENCY` |
-| `maintenance` | 4 | `sync`(2)、`low`(1) | `asynq.maintenance_concurrency` / `WEKNORA_ASYNQ_MAINTENANCE_CONCURRENCY` |
-| `shared`（弹性层） | 6 | core + enrichment 中 `SharedWeight > 0` 的队列 | `asynq.shared_concurrency` / `WEKNORA_ASYNQ_SHARED_CONCURRENCY` |
-| `wiki` | 8 | `wiki`(1) | `asynq.wiki_concurrency` / `WEKNORA_WIKI_ASYNQ_CONCURRENCY` |
+| `core` | 8 | `default`(1)、`chat_attachment`(3) | `asynq.core_concurrency` / `KNOWLEDGE_ONE_ASYNQ_CORE_CONCURRENCY` |
+| `postprocess` | 2 | `postprocess`(1) | `asynq.postprocess_concurrency` / `KNOWLEDGE_ONE_ASYNQ_POSTPROCESS_CONCURRENCY` |
+| `enrichment` | 12 | `summary`(2)、`multimodal`(1)、`graph`(1)、`question`(1)、`memory`(1) | `asynq.enrichment_concurrency` / `KNOWLEDGE_ONE_ASYNQ_ENRICHMENT_CONCURRENCY` |
+| `maintenance` | 4 | `sync`(2)、`low`(1) | `asynq.maintenance_concurrency` / `KNOWLEDGE_ONE_ASYNQ_MAINTENANCE_CONCURRENCY` |
+| `shared`（弹性层） | 6 | core + enrichment 中 `SharedWeight > 0` 的队列 | `asynq.shared_concurrency` / `KNOWLEDGE_ONE_ASYNQ_SHARED_CONCURRENCY` |
+| `wiki` | 8 | `wiki`(1) | `asynq.wiki_concurrency` / `KNOWLEDGE_ONE_WIKI_ASYNQ_CONCURRENCY` |
 
 设计要点（源码注释均可佐证）：
 
@@ -109,7 +109,7 @@ opt := &asynq.RedisClientOpt{
 
 ### 容量估算与扩容 {#capacity-planning}
 
-旧聚合配置 `asynq.concurrency` / `WEKNORA_ASYNQ_CONCURRENCY` 已停用，存量部署应改为上表的各池配置。设置修改后需要重启服务。默认前五个池合计每实例 32 个 worker，Wiki 的 8 个另外计算。
+旧聚合配置 `asynq.concurrency` / `KNOWLEDGE_ONE_ASYNQ_CONCURRENCY` 已停用，存量部署应改为上表的各池配置。设置修改后需要重启服务。默认前五个池合计每实例 32 个 worker，Wiki 的 8 个另外计算。
 
 可以用下面的估算作为起点，再以运行时面板和实际负载调整：
 
@@ -307,9 +307,9 @@ stateDiagram-v2
 
 ### 兜底：housekeeping 清扫 {#_7-3-兜底-housekeeping-清扫}
 
-`internal/application/service/knowledge_housekeeping.go`：cron 每 5 分钟（`0 */5 * * * *`）运行一轮，是 asynq 重试、死信回调、multimodal finalize 之外的最后防线（worker 被 kill 在 handler 中间、defer 没跑到等场景）。可用 `WEKNORA_HOUSEKEEPING_ENABLED=false` 关闭。
+`internal/application/service/knowledge_housekeeping.go`：cron 每 5 分钟（`0 */5 * * * *`）运行一轮，是 asynq 重试、死信回调、multimodal finalize 之外的最后防线（worker 被 kill 在 handler 中间、defer 没跑到等场景）。可用 `KNOWLEDGE_ONE_HOUSEKEEPING_ENABLED=false` 关闭。
 
-阈值为 `max(1h, WEKNORA_DOCUMENT_PROCESS_TIMEOUT) + 10min`。每轮包含：
+阈值为 `max(1h, KNOWLEDGE_ONE_DOCUMENT_PROCESS_TIMEOUT) + 10min`。每轮包含：
 
 | 清扫 | 对象 | 处理 |
 | --- | --- | --- |

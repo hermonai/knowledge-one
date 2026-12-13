@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/utils"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 )
@@ -152,7 +152,7 @@ type MCPTool struct {
 	Annotations *MCPToolAnnotations `json:"annotations,omitempty"`
 }
 
-// MCPToolAnnotations are the MCP tool annotations WeKnora reads.
+// MCPToolAnnotations are the MCP tool annotations Hermon Knowledge One reads.
 type MCPToolAnnotations struct {
 	ReadOnlyHint    *bool `json:"readOnlyHint,omitempty"`
 	DestructiveHint *bool `json:"destructiveHint,omitempty"`

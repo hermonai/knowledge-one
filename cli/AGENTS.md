@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This is the WeKnora CLI (`kni`), a command-line client for the WeKnora RAG server. The module path is `github.com/Tencent/WeKnora/cli`.
+This is the Hermon Knowledge One CLI (`kni`), a command-line client for the Hermon Knowledge One RAG server. The module path is `github.com/hermon/knowledge-one/cli`.
 
 The wire contract for AI agents *consuming* `kni` output (JSON shape, exit codes, error format) is documented below and in [README.md](README.md). Read this file if you're integrating with the CLI binary — build / test / architecture details follow the wire contract sections.
 
@@ -125,21 +125,21 @@ Make errors structured, actionable, and specific.
 
 | Variable | Purpose |
 |---|---|
-| `WEKNORA_PROFILE` | Active profile name. Equivalent to the global `--profile <name>` flag; overridden by `--profile`. Useful in CI scripts that cannot pass global flags. |
-| `WEKNORA_FORMAT` | Default `--format` value (`text \| json \| ndjson`). Overridden by explicit `--format`. Invalid values ignored silently. |
-| `WEKNORA_KB_ID` | Default KB ID for commands that accept `--kb`. Overridden by `--kb`. |
-| `WEKNORA_LOG_LEVEL` | SDK debug log level (`error \| warn \| info \| debug`). Overridden by `--log-level`. |
-| `WEKNORA_AGENT_HELP` | Set to `1` to emit structured JSON agent-help (machine-readable) instead of human help text when `--help` is invoked. |
+| `KNOWLEDGE_ONE_PROFILE` | Active profile name. Equivalent to the global `--profile <name>` flag; overridden by `--profile`. Useful in CI scripts that cannot pass global flags. |
+| `KNOWLEDGE_ONE_FORMAT` | Default `--format` value (`text \| json \| ndjson`). Overridden by explicit `--format`. Invalid values ignored silently. |
+| `KNOWLEDGE_ONE_KB_ID` | Default KB ID for commands that accept `--kb`. Overridden by `--kb`. |
+| `KNOWLEDGE_ONE_LOG_LEVEL` | SDK debug log level (`error \| warn \| info \| debug`). Overridden by `--log-level`. |
+| `KNOWLEDGE_ONE_AGENT_HELP` | Set to `1` to emit structured JSON agent-help (machine-readable) instead of human help text when `--help` is invoked. |
 
 > **Note for agents — machine-readable version and help:** The `--version` flag
 > and `--help` flag on the root command bypass `--format json` and always emit
 > prose (cobra built-in paths). For machine-readable output use the `version`
-> subcommand (`kni version --format json`) or `WEKNORA_AGENT_HELP=1
+> subcommand (`kni version --format json`) or `KNOWLEDGE_ONE_AGENT_HELP=1
 > kni <cmd> --help`. Planned fix for v0.8.
 
 ## Design decisions worth flagging
 
-Five design decisions readers may want context on: where WeKnora picks an
+Five design decisions readers may want context on: where Hermon Knowledge One picks an
 opinionated default, what the trade-off is, and what mainstream practice it
 is or isn't aligned with.
 
@@ -147,28 +147,28 @@ is or isn't aligned with.
 
 | | |
 |---|---|
-| **WeKnora** | success envelope → stdout; error envelope → stderr |
+| **Hermon Knowledge One** | success envelope → stdout; error envelope → stderr |
 | **Rationale** | `kni ... --format json \| jq '.data[]'` must not mix error objects into the data stream. Channel split lets pipeline consumers suppress errors with `2>/dev/null` and still get clean JSON on stdout. |
 
 ### 2. `kni api DELETE` triggers exit-10 confirmation
 
 | | |
 |---|---|
-| **WeKnora** | DELETE triggers exit-10 (`input.confirmation_required`); user bypasses with `-y/--yes` |
+| **Hermon Knowledge One** | DELETE triggers exit-10 (`input.confirmation_required`); user bypasses with `-y/--yes` |
 | **Rationale** | DELETE is irreversible. Most raw-API CLI commands rely on restricted credentials for safety, but self-hosted deployments may not have restricted-credential infrastructure available. Defensive default because agents are common consumers. |
 
 ### 3. `retry_argv` distinct from `hint`
 
 | | |
 |---|---|
-| **WeKnora** | two separate fields: `retry_argv` (suggested next argv as a string array, directly executable for non-destructive errors; informational only on exit-10) + `hint` (prose) |
+| **Hermon Knowledge One** | two separate fields: `retry_argv` (suggested next argv as a string array, directly executable for non-destructive errors; informational only on exit-10) + `hint` (prose) |
 | **Rationale** | Agents don't regex-extract argv from prose — known fragility. Trade-off: one extra envelope field. On exit-10, the user must approve the destructive write; agents surface `retry_argv` for human review, not auto-execution. |
 
 ### 4. NDJSON event stream has no envelope wrapping
 
 | | |
 |---|---|
-| **WeKnora** | streaming commands (`chat`, `session ask`) emit bare `{type:...}` per line; no envelope |
+| **Hermon Knowledge One** | streaming commands (`chat`, `session ask`) emit bare `{type:...}` per line; no envelope |
 | **Rationale** | This matches established practice across NDJSON-emitting CLIs and webhook protocols. A streaming envelope requires unwrap before dispatch — net burden with no benefit. |
 
 ### 5. No `schema_version` field in payload
@@ -176,7 +176,7 @@ is or isn't aligned with.
 | | |
 |---|---|
 | **Mainstream** | some APIs (Anthropic / OpenAI) embed a `version` field in payload |
-| **WeKnora** | version identity via CLI binary semver + CHANGELOG `### BREAKING` + skill `tested_against` + CI parity tests |
+| **Hermon Knowledge One** | version identity via CLI binary semver + CHANGELOG `### BREAKING` + skill `tested_against` + CI parity tests |
 | **Rationale** | Mainstream CLIs don't embed version in payload. Agents have complete version awareness via `kni --version` and skill version binding. |
 
 ## Pre-1.0 breaking policy
@@ -406,7 +406,7 @@ Agents parse the first colon to extract the typed code. The exit code class (see
 | `local.kb_id_required` | 1 | no | run `kni link` to bind this directory to a knowledge base, or pass `--kb` |
 | `local.kb_not_found` | 1 | no | list available with `kni kb list` |
 | `local.keychain_denied` | 1 | no (system-level) | verify keyring access; falls back to file storage |
-| `local.project_link_corrupt` | 1 | no | remove `.weknora/project.yaml` and run `kni link` again |
+| `local.project_link_corrupt` | 1 | no | remove `.knowledge-one/project.yaml` and run `kni link` again |
 | `local.sse_stream_aborted` | 1 | yes (rerun chat / session ask) | the streaming answer was cut off mid-flight; retry, or pass `--format json` to buffer the full response |
 | `local.unimplemented` | 1 | no | (planned in a future release) |
 | `local.upload_file_not_found` | 1 | no | verify the path is correct and readable |
@@ -498,7 +498,7 @@ Success envelope (exit 0) with `data` field omitted (omitempty) and `meta.dry_ru
 
 ### Side effects suppressed
 
-The dry-run path is **offline** — no SDK calls, no Factory.Client() init, no ResolveKB network query, no writes (keyring / `.weknora/project.yaml` / files). Works without active profile or network access.
+The dry-run path is **offline** — no SDK calls, no Factory.Client() init, no ResolveKB network query, no writes (keyring / `.knowledge-one/project.yaml` / files). Works without active profile or network access.
 
 ### Interactions
 
@@ -534,7 +534,7 @@ The three surfaces do not auto-sync: each is wired separately so agents that onl
 
 ## MCP Tool Surface
 
-WeKnora's MCP server exposes a curated read-only tool surface. Many MCP servers in the wild ship write / mutation operations on by default and rely on credential-scope or sandbox restrictions for safety. WeKnora opts for curation instead: the server side doesn't yet enforce per-token scope, so an agent holding a user's token has full write access. Until server-side scope ships, the CLI keeps mutation tools out of the MCP surface as a belt-and-braces second line of defense. When server scope arrives this stance can loosen.
+Hermon Knowledge One's MCP server exposes a curated read-only tool surface. Many MCP servers in the wild ship write / mutation operations on by default and rely on credential-scope or sandbox restrictions for safety. Hermon Knowledge One opts for curation instead: the server side doesn't yet enforce per-token scope, so an agent holding a user's token has full write access. Until server-side scope ships, the CLI keeps mutation tools out of the MCP surface as a belt-and-braces second line of defense. When server scope arrives this stance can loosen.
 
 The curated 10 tools (`cli/internal/mcp/tools.go`):
 
@@ -581,12 +581,12 @@ Reasons hard-required-flags is the v0.5+ default:
 
 - Admin / debug commands have no natural human-interactive prompt to lean on.
 - Agent-friendly: MCP callers do not stall waiting for stdin prompts.
-- Consistent with every existing non-auth WeKnora command.
+- Consistent with every existing non-auth Hermon Knowledge One command.
 
 - **Agent help blob**: Commands MAY call
   `cmdutil.SetAgentHelp(cmd, cmdutil.AgentHelp{...})` to expose a stable
   JSON used_for / required_flags / examples / output / warnings shape.
-  Activated by `WEKNORA_AGENT_HELP=1` at `--help` time. Warnings are
+  Activated by `KNOWLEDGE_ONE_AGENT_HELP=1` at `--help` time. Warnings are
   always rendered in human help (stderr, not env-gated). Applied to
   `chat`, `kb list`, `session ask`, and all destructive commands.
   Extending to another command requires touching only that command's `NewCmd`.

@@ -3,7 +3,7 @@ from urllib.parse import urlsplit
 import pytest
 from requests import Response
 
-from weknora_mcp_server import WeKnoraClient
+from knowledge_one_mcp_server import KnowledgeOneClient
 
 
 @pytest.mark.parametrize(
@@ -14,7 +14,7 @@ from weknora_mcp_server import WeKnoraClient
     ],
 )
 def test_wiki_read_page_preserves_the_full_slug(monkeypatch, slug, path_slug):
-    client = WeKnoraClient("http://example.test/api/v1", "")
+    client = KnowledgeOneClient("http://example.test/api/v1", "")
 
     def send(request, **kwargs):
         url = urlsplit(request.url)

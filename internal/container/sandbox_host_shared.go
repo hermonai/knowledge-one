@@ -3,8 +3,8 @@ package container
 import (
 	"sync"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/handler/session"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/handler/session"
 )
 
 // HostApprovalModeLoader reads the desktop approval-mode preference.

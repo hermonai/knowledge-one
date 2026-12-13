@@ -4,7 +4,7 @@
 
 ## 版本范围
 
-- 起点为 v0.9.0 的 `f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7`，终点为 2026-11-24 合入资料进度页更新后的上游 main `89cb4ba6e41dc0ff3f614c03f6c84d5e55e7e0cb`。[固定范围对比](https://github.com/Tencent/WeKnora/compare/v0.9.0...89cb4ba6e41dc0ff3f614c03f6c84d5e55e7e0cb)
+- 起点为 v0.9.0 的 `f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7`，终点为 2026-11-24 合入资料进度页更新后的上游 main `89cb4ba6e41dc0ff3f614c03f6c84d5e55e7e0cb`。[固定范围对比](https://github.com/hermon/knowledge-one/compare/v0.9.0...89cb4ba6e41dc0ff3f614c03f6c84d5e55e7e0cb)
 - 这个范围有 **379 个提交，1,381 个变化路径**，其中新增 551 个、修改 829 个、删除 1 个。提交日期按提交者日期记录。两份 TSV 收录全部差异，本轮发布文档和元数据改动在该范围之后。[提交清单](release-v0.9.1-commits.tsv) · [文件清单](release-v0.9.1-files.tsv)
 - 上次发版的图文、通知、历史视频和材料分工沿用自 [v0.9.0 发布记录](release-v0.9.0-audit.md)。本次按图文发布，网站和四种语言的 README 均保留 v0.9.0 英文视频及其真实版本标识。
 
@@ -17,27 +17,27 @@
 | 英文变化记录 | [CHANGELOG](../CHANGELOG.md) |
 | 首页当版四项重点与常设产品介绍 | [官网首页](../website-docs/homepage/app/page.tsx) |
 | README 入口 | [中文](../README_CN.md) · [English](../README.md) · [日本語](../README_JA.md) · [한국어](../README_KO.md) |
-| 独立官网包和部署步骤 | 运行 `npm run package:site` 得到 `website-docs/releases/weknora-site-v0.9.1.tar.gz`。[部署指南](../website-docs/README.md) |
+| 独立官网包和部署步骤 | 运行 `npm run package:site` 得到 `website-docs/releases/knowledge-one-site-v0.9.1.tar.gz`。[部署指南](../website-docs/README.md) |
 
 ## 变更与公开说法的依据
 
 | 内容 | 这次交付的具体变化 | 已合入的依据 |
 | --- | --- | --- |
-| 语音输入 | 普通聊天复用智能体的「语音上传」和 ASR 模型配置。按住录音，松开转写，编辑后由用户发送 | [#4804](https://github.com/Tencent/WeKnora/pull/4804) |
-| 图像与搜索 | 编辑已有 OCR 和说明，按 PDF 原页排列，通过 API 以图查询，搜索命中定位到原文，引用显示知识库 | [#4942](https://github.com/Tencent/WeKnora/pull/4942) · [#4649](https://github.com/Tencent/WeKnora/pull/4649) · [#4823](https://github.com/Tencent/WeKnora/pull/4823) · [#5177](https://github.com/Tencent/WeKnora/pull/5177) · [#5343](https://github.com/Tencent/WeKnora/pull/5343) |
-| 桌面与登录 | 支持会话隔离桌面的沙箱中，同一会话的桌面和智能体共用浏览器。Lite 可以按会话启用模型审查，工作区外的写入授权绑定文件与内容 | [#4785](https://github.com/Tencent/WeKnora/pull/4785) · [#5035](https://github.com/Tencent/WeKnora/pull/5035) · [#5050](https://github.com/Tencent/WeKnora/pull/5050) |
-| 个人凭据保险库 | 每人每个空间单独保存网站登录信息。默认仅用一次，用户也可保存并在同站点再次请求登录时主动选用。密码加密保存，填写范围受这条凭据和本次请求共同限制 | [#5047](https://github.com/Tencent/WeKnora/pull/5047) |
-| 资料与 Wiki 进度 | 系统管理员可分别查看入库和 Wiki 状态，查阅当前阶段及失败历史，按资料或当前搜索范围安排已有 Wiki 待办。新版页签改进了筛选和自动刷新 | [#4732](https://github.com/Tencent/WeKnora/pull/4732) · [#5895](https://github.com/Tencent/WeKnora/pull/5895) |
-| 知识库与 Wiki | 批量重解析保留旧索引到读取结束、开始替换分块时。重处理会保留 Wiki 来源，支持关闭自动生成，问题生成模型可单独配置 | [#5024](https://github.com/Tencent/WeKnora/pull/5024) · [#5186](https://github.com/Tencent/WeKnora/pull/5186) · [#4707](https://github.com/Tencent/WeKnora/pull/4707) · [#4718](https://github.com/Tencent/WeKnora/pull/4718) |
-| 数据源 | 新增 Nextcloud 的 WebDAV 同步，Confluence 处理附件与表格，Notion 改善嵌套内容读取 | [#4601](https://github.com/Tencent/WeKnora/pull/4601) · [#4953](https://github.com/Tencent/WeKnora/pull/4953) · [#4795](https://github.com/Tencent/WeKnora/pull/4795) · [#5042](https://github.com/Tencent/WeKnora/pull/5042) |
-| 文件选择与访客 | 提及文件可按目录浏览。嵌入访客能在当前浏览器续聊，签名访客可删除自己的会话 | [#4700](https://github.com/Tencent/WeKnora/pull/4700) · [#4631](https://github.com/Tencent/WeKnora/pull/4631) · [#5715](https://github.com/Tencent/WeKnora/pull/5715) |
-| 运维、部署与官网 | 开启自动迁移时按实际向量维度在后台建 HNSW 索引，另有连接池、Helm Pod 注解、子路径部署、构建版本展示、社区案例 | [#3364](https://github.com/Tencent/WeKnora/pull/3364) · [#4349](https://github.com/Tencent/WeKnora/pull/4349) · [#5159](https://github.com/Tencent/WeKnora/pull/5159) · [#4977](https://github.com/Tencent/WeKnora/pull/4977) · [#4769](https://github.com/Tencent/WeKnora/pull/4769) · [#4902](https://github.com/Tencent/WeKnora/pull/4902) |
+| 语音输入 | 普通聊天复用智能体的「语音上传」和 ASR 模型配置。按住录音，松开转写，编辑后由用户发送 | [#4804](https://github.com/hermon/knowledge-one/pull/4804) |
+| 图像与搜索 | 编辑已有 OCR 和说明，按 PDF 原页排列，通过 API 以图查询，搜索命中定位到原文，引用显示知识库 | [#4942](https://github.com/hermon/knowledge-one/pull/4942) · [#4649](https://github.com/hermon/knowledge-one/pull/4649) · [#4823](https://github.com/hermon/knowledge-one/pull/4823) · [#5177](https://github.com/hermon/knowledge-one/pull/5177) · [#5343](https://github.com/hermon/knowledge-one/pull/5343) |
+| 桌面与登录 | 支持会话隔离桌面的沙箱中，同一会话的桌面和智能体共用浏览器。Lite 可以按会话启用模型审查，工作区外的写入授权绑定文件与内容 | [#4785](https://github.com/hermon/knowledge-one/pull/4785) · [#5035](https://github.com/hermon/knowledge-one/pull/5035) · [#5050](https://github.com/hermon/knowledge-one/pull/5050) |
+| 个人凭据保险库 | 每人每个空间单独保存网站登录信息。默认仅用一次，用户也可保存并在同站点再次请求登录时主动选用。密码加密保存，填写范围受这条凭据和本次请求共同限制 | [#5047](https://github.com/hermon/knowledge-one/pull/5047) |
+| 资料与 Wiki 进度 | 系统管理员可分别查看入库和 Wiki 状态，查阅当前阶段及失败历史，按资料或当前搜索范围安排已有 Wiki 待办。新版页签改进了筛选和自动刷新 | [#4732](https://github.com/hermon/knowledge-one/pull/4732) · [#5895](https://github.com/hermon/knowledge-one/pull/5895) |
+| 知识库与 Wiki | 批量重解析保留旧索引到读取结束、开始替换分块时。重处理会保留 Wiki 来源，支持关闭自动生成，问题生成模型可单独配置 | [#5024](https://github.com/hermon/knowledge-one/pull/5024) · [#5186](https://github.com/hermon/knowledge-one/pull/5186) · [#4707](https://github.com/hermon/knowledge-one/pull/4707) · [#4718](https://github.com/hermon/knowledge-one/pull/4718) |
+| 数据源 | 新增 Nextcloud 的 WebDAV 同步，Confluence 处理附件与表格，Notion 改善嵌套内容读取 | [#4601](https://github.com/hermon/knowledge-one/pull/4601) · [#4953](https://github.com/hermon/knowledge-one/pull/4953) · [#4795](https://github.com/hermon/knowledge-one/pull/4795) · [#5042](https://github.com/hermon/knowledge-one/pull/5042) |
+| 文件选择与访客 | 提及文件可按目录浏览。嵌入访客能在当前浏览器续聊，签名访客可删除自己的会话 | [#4700](https://github.com/hermon/knowledge-one/pull/4700) · [#4631](https://github.com/hermon/knowledge-one/pull/4631) · [#5715](https://github.com/hermon/knowledge-one/pull/5715) |
+| 运维、部署与官网 | 开启自动迁移时按实际向量维度在后台建 HNSW 索引，另有连接池、Helm Pod 注解、子路径部署、构建版本展示、社区案例 | [#3364](https://github.com/hermon/knowledge-one/pull/3364) · [#4349](https://github.com/hermon/knowledge-one/pull/4349) · [#5159](https://github.com/hermon/knowledge-one/pull/5159) · [#4977](https://github.com/hermon/knowledge-one/pull/4977) · [#4769](https://github.com/hermon/knowledge-one/pull/4769) · [#4902](https://github.com/hermon/knowledge-one/pull/4902) |
 
 官网首页、版本图文、四种语言 README 和群公告突出语音输入、会话浏览器、个人凭据保险库和知识检索。以图检索属于 API，全局搜索展示命中原文。首页「部署与维护」同时链接到[资料与 Wiki 进度](../website-docs/07-releases/v0.9.1.md#document-progress)。画廊校对、Nextcloud 同步、手动维护 Wiki 等改动列在[其他更新](../website-docs/07-releases/v0.9.1.md#other-changes)，也收录在 GitHub Release 正文和英文变更记录中。
 
 ## 首页常设能力
 
-对照 v0.9.0 标签，原首页在当版更新区展示工作助手、多智能体协作、自动化、执行权限与审批。替换这个区域后，视频和 Agent 概览里的文档入口仍在，四项图文失去了展示位置。[v0.9.0 首页原稿](https://github.com/Tencent/WeKnora/blob/v0.9.0/website-docs/homepage/app/page.tsx)
+对照 v0.9.0 标签，原首页在当版更新区展示工作助手、多智能体协作、自动化、执行权限与审批。替换这个区域后，视频和 Agent 概览里的文档入口仍在，四项图文失去了展示位置。[v0.9.0 首页原稿](https://github.com/hermon/knowledge-one/blob/v0.9.0/website-docs/homepage/app/page.tsx)
 
 首页现有两个常设入口，可以从「产品能力」的 Agent 卡片进入。工作助手与多智能体协作（`#work-assistant`）展示当前页面上的任务和子任务结果。自动化任务与执行审批（`#automations`）展示对话排程、手工设定和审批。六张截图沿用 v0.9.0 原图。沙箱按用户复用与后台命令、文档解析和飞书 / Lark 同步分别由对应产品章节介绍。
 
@@ -58,8 +58,8 @@
 | 事项 | 当前记录和发布动作 |
 | --- | --- |
 | 发布日期与最终 SHA | 当前版本文件和文案按 v0.9.1 准备。收尾改动合入后，在最终 SHA 核对相对以上基线的新增改动与相应 CI，将 CHANGELOG 的 `Unreleased` 换为实际发布日期。 |
-| 首个系统管理员 | 继续通过 `WEKNORA_BOOTSTRAP_SYSTEM_ADMIN_EMAIL` 指定邮箱。已有管理员的实例按正常流程升级。对外新部署须先在受控入口由负责人完成首个账号注册，再开放公众访问。公开注册下对首个管理员身份归属的处置，在打标前由维护者确认。[配置指南](../website-docs/03-features/20-platform-admin.md) · [#5712](https://github.com/Tencent/WeKnora/pull/5712) |
-| Brotli 依赖 | 当前候选服务端使用 `github.com/andybalholm/brotli v1.2.0`。拟升级至 1.2.8 的 PR 在准备时仍未合入。正式发布前需处理此项，再核对最终二进制依赖。[依赖 PR #5701](https://github.com/Tencent/WeKnora/pull/5701) · [上游公告](https://github.com/andybalholm/brotli/security/advisories/GHSA-c9gr-gmg4-2vqv) |
+| 首个系统管理员 | 继续通过 `KNOWLEDGE_ONE_BOOTSTRAP_SYSTEM_ADMIN_EMAIL` 指定邮箱。已有管理员的实例按正常流程升级。对外新部署须先在受控入口由负责人完成首个账号注册，再开放公众访问。公开注册下对首个管理员身份归属的处置，在打标前由维护者确认。[配置指南](../website-docs/03-features/20-platform-admin.md) · [#5712](https://github.com/hermon/knowledge-one/pull/5712) |
+| Brotli 依赖 | 当前候选服务端使用 `github.com/andybalholm/brotli v1.2.0`。拟升级至 1.2.8 的 PR 在准备时仍未合入。正式发布前需处理此项，再核对最终二进制依赖。[依赖 PR #5701](https://github.com/hermon/knowledge-one/pull/5701) · [上游公告](https://github.com/andybalholm/brotli/security/advisories/GHSA-c9gr-gmg4-2vqv) |
 | 数据库 | 上一轮用隔离 PostgreSQL 与 SQLite 分别从 134 升至 137、从 51 升至 53。第二次运行均为 clean，四类原有测试记录均保留。新增 IM 线程后旧约束可能阻止降级，凭据表与超长 PostgreSQL 审计标识也受向下迁移影响。用户步骤已写入[升级与回退](../website-docs/07-releases/v0.9.1.md#upgrade-notes)。 |
 | 真实集成验收 | 本次图文用虚构的数据源与账号。上文的测试覆盖本地逻辑，封版时用测试租户核对实际登录接力、Nextcloud 与 Confluence 同步和配置的 ASR 供应商。 |
 | 制品与对外发布 | 打标后核对 `v0.9.1` 的 app、ui、docreader、sandbox 镜像及所支持架构，再部署官网并打开版本页和旧视频。最后使用公告稿。Lite 桌面安装包走单独的手工工作流，公告按实际出包情况列下载项。 |
@@ -83,7 +83,7 @@
 
 | 页面 | 本轮处理 | 依据 |
 | --- | --- | --- |
-| [WeKnora 产品介绍](../website-docs/01-getting-started/01-introduction.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
+| [Hermon Knowledge One 产品介绍](../website-docs/01-getting-started/01-introduction.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [安装部署](../website-docs/01-getting-started/02-installation.md) | 本轮更新 | 校正 Compose 带 v 的镜像标签及 Helm 默认应用版本。 |
 | [快速上手](../website-docs/01-getting-started/03-quickstart.md) | 本轮更新 | 明确首个管理员由部署负责人在受控入口完成注册。 |
 | [配置详解](../website-docs/01-getting-started/04-configuration.md) | 沿用本版已合入的修订 | 保留数据库连接池、ASR 和首次管理员邮箱的配置说明。 |
@@ -120,7 +120,7 @@
 | [飞书云盘接入](../website-docs/03-features/24-feishu-drive.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [Seafile 接入](../website-docs/03-features/25-seafile.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [Nextcloud 数据源](../website-docs/03-features/26-nextcloud.md) | 本轮更新 | 将新增的独立指南整理为中文，保留英文锚点、配置边界、同步语义和测试入口。 |
-| [WeKnora 助手](../website-docs/03-features/26-weknora-assistant.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
+| [Hermon Knowledge One 助手](../website-docs/03-features/26-knowledge-one-assistant.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [自动化](../website-docs/03-features/27-automations.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [执行权限与审批](../website-docs/03-features/28-agent-permissions.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [API 总览](../website-docs/04-api/01-api-overview.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
@@ -140,10 +140,10 @@
 | [API 参考：系统与平台管理](../website-docs/04-api/02-api-system.md) | 沿用本版已合入的修订 | 保留运行时资料进度和 Wiki 批量启动条件。 |
 | [API 参考：租户（空间）与成员](../website-docs/04-api/02-api-tenant.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [Web 前端（frontend/）](../website-docs/05-clients/01-frontend.md) | 沿用本版已合入的修订 | 保留主应用与嵌入页各自的国际化说明。 |
-| [WeKnora CLI（weknora 命令行工具）](../website-docs/05-clients/02-cli.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
+| [Hermon Knowledge One CLI（knowledge-one 命令行工具）](../website-docs/05-clients/02-cli.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [Go SDK](../website-docs/05-clients/03-go-sdk.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [微信小程序客户端](../website-docs/05-clients/04-miniprogram.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
-| [桌面客户端（WeKnora Lite Desktop）](../website-docs/05-clients/05-desktop.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
+| [桌面客户端（Hermon Knowledge One Lite Desktop）](../website-docs/05-clients/05-desktop.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [Chrome 插件（知识管理助手）](../website-docs/05-clients/06-chrome-extension.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [Claw Skill](../website-docs/05-clients/07-claw-skill.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |
 | [DeepSeek Harness 插件](../website-docs/05-clients/08-deepseek-harness.md) | 保留 | 本轮沿用正文，参加整站链接、锚点与构建检查。 |

@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 func withRerankSSRFWhitelist(t *testing.T, raw string) {

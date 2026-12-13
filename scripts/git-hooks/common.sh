@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helpers for WeKnora git hooks (mirrors .github/workflows and PR checklist).
+# Shared helpers for Hermon Knowledge One git hooks (mirrors .github/workflows and PR checklist).
 
 set -euo pipefail
 
@@ -182,7 +182,7 @@ run_go_test_packages() {
   (
     cd "$ROOT"
     # Match app.yml: a developer's custom log template must not alter assertions.
-    WEKNORA_LOG_FORMAT="" go test -tags sqlite_fts5 -count=1 "${pkgs[@]}"
+    KNOWLEDGE_ONE_LOG_FORMAT="" go test -tags sqlite_fts5 -count=1 "${pkgs[@]}"
   )
   log_ok "go test"
 }
@@ -202,7 +202,7 @@ run_client_checks() {
     if [[ "${HOOK_SKIP_TEST:-}" == "1" ]]; then
       log_step "HOOK_SKIP_TEST=1; skip client go test"
     else
-      WEKNORA_LOG_FORMAT="" go test -race -count=1 ./...
+      KNOWLEDGE_ONE_LOG_FORMAT="" go test -race -count=1 ./...
     fi
   )
   log_ok "client checks"
@@ -217,7 +217,7 @@ run_cli_checks() {
     if [[ "${HOOK_SKIP_TEST:-}" == "1" ]]; then
       log_step "HOOK_SKIP_TEST=1; skip cli go test"
     else
-      WEKNORA_LOG_FORMAT="" go test -count=1 ./...
+      KNOWLEDGE_ONE_LOG_FORMAT="" go test -count=1 ./...
     fi
   )
   log_ok "cli checks"

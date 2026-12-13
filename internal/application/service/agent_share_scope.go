@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // ErrAgentKBScopeNotShareable is returned when an agent share would expose

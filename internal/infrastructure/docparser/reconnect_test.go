@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	pb "github.com/hermonai/knowledge-one/docreader/proto"
-	"github.com/hermonai/knowledge-one/internal/types"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	pb "github.com/hermon/knowledge-one/docreader/proto"
+	"github.com/hermon/knowledge-one/internal/types"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/connectivity"
@@ -207,7 +207,7 @@ func TestGRPCDocumentReaderReconnectLiveServersAndRollback(t *testing.T) {
 	}
 
 	t.Setenv("GRPC_TLS_ENABLED", "true")
-	t.Setenv("GRPC_TLS_CA", "/nonexistent/weknora-ca.pem")
+	t.Setenv("GRPC_TLS_CA", "/nonexistent/knowledge-one-ca.pem")
 	if err := reader.Reconnect(addr2); err == nil {
 		t.Fatal("Reconnect with invalid TLS CA succeeded, want error")
 	}

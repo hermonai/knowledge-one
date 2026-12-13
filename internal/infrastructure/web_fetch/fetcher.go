@@ -18,8 +18,8 @@ import (
 	"unicode/utf8"
 
 	"github.com/PuerkitoBio/goquery"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/utils"
 	"github.com/chromedp/chromedp"
 	"golang.org/x/net/html/charset"
 	"golang.org/x/text/encoding"
@@ -37,11 +37,11 @@ const (
 // The HTTP client, the fetch context, and chromedp all use this value.
 // Chromedp's deadline is a child of the fetch context, so the budgets do not add.
 //
-// WEKNORA_WEB_FETCH_TIMEOUT accepts a Go duration (150s, 3m) or a bare positive
-// number of seconds (180), the same pattern as WEKNORA_AGENT_LLM_TIMEOUT.
+// KNOWLEDGE_ONE_WEB_FETCH_TIMEOUT accepts a Go duration (150s, 3m) or a bare positive
+// number of seconds (180), the same pattern as KNOWLEDGE_ONE_AGENT_LLM_TIMEOUT.
 // Empty, invalid, and non-positive values use defaultPageFetchTimeout.
 func PageFetchTimeout() time.Duration {
-	value := strings.TrimSpace(os.Getenv("WEKNORA_WEB_FETCH_TIMEOUT"))
+	value := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_WEB_FETCH_TIMEOUT"))
 	if value == "" {
 		return defaultPageFetchTimeout
 	}
@@ -78,7 +78,7 @@ const (
 	ErrorBodyTooLarge       ErrorCode = "body_too_large"
 	ErrorUnsupportedContent ErrorCode = "unsupported_content"
 	ErrorSnapshotExpired    ErrorCode = "snapshot_expired"
-	// ErrorProviderAuth means the fetch provider rejected WeKnora's credentials, not the page.
+	// ErrorProviderAuth means the fetch provider rejected Hermon Knowledge One's credentials, not the page.
 	ErrorProviderAuth ErrorCode = "provider_auth_failed"
 )
 

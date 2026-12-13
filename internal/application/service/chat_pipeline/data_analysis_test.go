@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 	"github.com/xuri/excelize/v2"
 )

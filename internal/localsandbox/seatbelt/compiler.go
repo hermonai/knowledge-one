@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/localsandbox/core"
+	"github.com/hermon/knowledge-one/internal/localsandbox/core"
 )
 
 //go:embed base.sbpl

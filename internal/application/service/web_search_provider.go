@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"strings"
 
-	infra_web_search "github.com/hermonai/knowledge-one/internal/infrastructure/web_search"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	infra_web_search "github.com/hermon/knowledge-one/internal/infrastructure/web_search"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // webSearchProviderService implements interfaces.WebSearchProviderService

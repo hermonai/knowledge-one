@@ -1071,7 +1071,7 @@ const entries = ref<FAQEntry[]>([])
 
 // 问答视图偏好独立保存，首次访问沿用卡片视图。
 type FAQViewMode = 'grid' | 'list'
-const FAQ_VIEW_MODE_KEY = 'weknora.kb.faq.viewMode'
+const FAQ_VIEW_MODE_KEY = 'knowledge-one.kb.faq.viewMode'
 const initViewMode = (): FAQViewMode => {
   try {
     return localStorage.getItem(FAQ_VIEW_MODE_KEY) === 'list' ? 'list' : 'grid'
@@ -2483,10 +2483,10 @@ const downloadExampleOptions = computed(() => [
 // 示例数据
 const exampleData: FAQEntryPayload[] = [
   {
-    standard_question: '什么是 Knowledge One？',
-    answers: ['Knowledge One 是一个智能知识库管理系统', '它支持多种知识库类型和导入方式'],
-    similar_questions: ['Knowledge One 是什么？', '介绍一下 Knowledge One'],
-    negative_questions: ['这不是 Knowledge One', '与 Knowledge One 无关'],
+    standard_question: '什么是 Hermon Knowledge One？',
+    answers: ['Hermon Knowledge One 是一个智能知识库管理系统', '它支持多种知识库类型和导入方式'],
+    similar_questions: ['Hermon Knowledge One 是什么？', '介绍一下 Hermon Knowledge One'],
+    negative_questions: ['这不是 Hermon Knowledge One', '与 Hermon Knowledge One 无关'],
     tag_name: '产品介绍',
   },
   {

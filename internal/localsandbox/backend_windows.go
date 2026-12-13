@@ -3,8 +3,8 @@
 package localsandbox
 
 import (
-	"github.com/hermonai/knowledge-one/internal/localsandbox/core"
-	"github.com/hermonai/knowledge-one/internal/localsandbox/winhost"
+	"github.com/hermon/knowledge-one/internal/localsandbox/core"
+	"github.com/hermon/knowledge-one/internal/localsandbox/winhost"
 )
 
 func NewBackend() (core.Backend, error) { return winhost.New() }

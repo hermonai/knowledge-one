@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -343,7 +343,7 @@ func TestResolveEffectiveConfigRejectsIncompleteCube(t *testing.T) {
 }
 
 func TestResolveEffectiveConfigCopiesCubeDNSServers(t *testing.T) {
-	t.Setenv("WEKNORA_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "true")
+	t.Setenv("KNOWLEDGE_ONE_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "true")
 	got, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{
 		SandboxType:           "cube",
 		AllowPrivateEndpoints: true,
@@ -360,7 +360,7 @@ func TestResolveEffectiveConfigCopiesCubeDNSServers(t *testing.T) {
 }
 
 func TestResolveEffectiveConfigRejectsInvalidCubeDNS(t *testing.T) {
-	t.Setenv("WEKNORA_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "true")
+	t.Setenv("KNOWLEDGE_ONE_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "true")
 	_, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{
 		SandboxType:           "cube",
 		AllowPrivateEndpoints: true,
@@ -494,7 +494,7 @@ func TestResolveEffectiveConfigRejectsDockerHostNetwork(t *testing.T) {
 	_, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{
 		SandboxType: "docker",
 		Docker: &types.DockerSandboxConfig{
-			Image:       "weknora:test",
+			Image:       "knowledge-one:test",
 			NetworkMode: "host",
 		},
 	}, DefaultConfig())
@@ -510,7 +510,7 @@ func TestResolveEffectiveConfigDetectsLocalDockerHostWhenBlank(t *testing.T) {
 
 	effective, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{
 		SandboxType: "docker",
-		Docker:      &types.DockerSandboxConfig{Image: "weknora:test"},
+		Docker:      &types.DockerSandboxConfig{Image: "knowledge-one:test"},
 	}, DefaultConfig())
 
 	require.NoError(t, err)
@@ -521,7 +521,7 @@ func TestResolveEffectiveConfigMapsDockerNoneToDeniedEgress(t *testing.T) {
 	effective, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{
 		SandboxType: "docker",
 		Docker: &types.DockerSandboxConfig{
-			Image:       "weknora:test",
+			Image:       "knowledge-one:test",
 			NetworkMode: "none",
 		},
 	}, DefaultConfig())
@@ -535,7 +535,7 @@ func TestResolveEffectiveConfigKeepsDockerBridgeEgressOpen(t *testing.T) {
 	effective, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{
 		SandboxType: "docker",
 		Docker: &types.DockerSandboxConfig{
-			Image:       "weknora:test",
+			Image:       "knowledge-one:test",
 			NetworkMode: "bridge",
 		},
 	}, DefaultConfig())
@@ -544,12 +544,12 @@ func TestResolveEffectiveConfigKeepsDockerBridgeEgressOpen(t *testing.T) {
 }
 
 func TestResolveEffectiveConfigRejectsPlaintextDockerTCP(t *testing.T) {
-	t.Setenv("WEKNORA_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "true")
+	t.Setenv("KNOWLEDGE_ONE_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "true")
 	_, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{
 		SandboxType:           "docker",
 		AllowPrivateEndpoints: true,
 		Docker: &types.DockerSandboxConfig{
-			Image: "weknora:test",
+			Image: "knowledge-one:test",
 			Host:  "tcp://10.0.0.5:2376",
 		},
 	}, DefaultConfig())
@@ -561,13 +561,13 @@ func TestResolveEffectiveConfigRejectsPlaintextDockerTCP(t *testing.T) {
 // resolved value is what gets dialled — so validating only the stored string
 // would accept a config that cannot work and say so only at the first sandbox.
 func TestResolveEffectiveConfigRejectsResolvedPlaintextDockerTCP(t *testing.T) {
-	t.Setenv("WEKNORA_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "true")
+	t.Setenv("KNOWLEDGE_ONE_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "true")
 	t.Setenv("DOCKER_HOST", "tcp://10.0.0.5:2375")
 
 	_, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{
 		SandboxType:           "docker",
 		AllowPrivateEndpoints: true,
-		Docker:                &types.DockerSandboxConfig{Image: "weknora:test"},
+		Docker:                &types.DockerSandboxConfig{Image: "knowledge-one:test"},
 	}, DefaultConfig())
 	require.Error(t, err)
 }
@@ -580,8 +580,8 @@ func TestResolveEffectiveConfigRejectsResolvedPrivateDockerHostWithoutOptIn(t *t
 	_, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{
 		SandboxType: "docker",
 		Docker: &types.DockerSandboxConfig{
-			Image:       "weknora:test",
-			TLSCertPath: "/etc/weknora/docker-certs",
+			Image:       "knowledge-one:test",
+			TLSCertPath: "/etc/knowledge-one/docker-certs",
 		},
 	}, DefaultConfig())
 	require.ErrorIs(t, err, ErrUnsafeOutboundURL)
@@ -709,7 +709,7 @@ func TestResolveEffectiveConfigUsesSkillSnapshotAsDockerImage(t *testing.T) {
 	base := &types.TenantSandboxConfig{
 		SandboxType: "docker",
 		Docker: &types.DockerSandboxConfig{
-			Image: "weknora/sandbox:base",
+			Image: "knowledge-one/sandbox:base",
 			Host:  "unix:///var/run/docker.sock",
 		},
 	}
@@ -718,31 +718,31 @@ func TestResolveEffectiveConfigUsesSkillSnapshotAsDockerImage(t *testing.T) {
 	t.Run("usable snapshot overrides the base image", func(t *testing.T) {
 		cfg := *base
 		cfg.Docker = &types.DockerSandboxConfig{
-			Image: "weknora/sandbox:base", Host: "unix:///var/run/docker.sock",
+			Image: "knowledge-one/sandbox:base", Host: "unix:///var/run/docker.sock",
 		}
 		cfg.SkillImage = &types.SkillImageConfig{
-			SnapshotID: "weknora-skill/weknora-sk-cfg1-g1", OwnerFingerprint: fp,
+			SnapshotID: "knowledge-one-skill/knowledge-one-sk-cfg1-g1", OwnerFingerprint: fp,
 		}
 
 		eff, err := ResolveEffectiveConfig(&cfg, global)
 
 		require.NoError(t, err)
-		require.Equal(t, "weknora-skill/weknora-sk-cfg1-g1", eff.DockerImage)
+		require.Equal(t, "knowledge-one-skill/knowledge-one-sk-cfg1-g1", eff.DockerImage)
 	})
 
 	t.Run("fingerprint mismatch falls back to the base image", func(t *testing.T) {
 		cfg := *base
 		cfg.Docker = &types.DockerSandboxConfig{
-			Image: "weknora/sandbox:base", Host: "unix:///var/run/docker.sock",
+			Image: "knowledge-one/sandbox:base", Host: "unix:///var/run/docker.sock",
 		}
 		cfg.SkillImage = &types.SkillImageConfig{
-			SnapshotID: "weknora-skill/weknora-sk-cfg1-g1", OwnerFingerprint: "another-daemon",
+			SnapshotID: "knowledge-one-skill/knowledge-one-sk-cfg1-g1", OwnerFingerprint: "another-daemon",
 		}
 
 		eff, err := ResolveEffectiveConfig(&cfg, global)
 
 		require.NoError(t, err)
-		require.Equal(t, "weknora/sandbox:base", eff.DockerImage,
+		require.Equal(t, "knowledge-one/sandbox:base", eff.DockerImage,
 			"a snapshot from another daemon is invisible; the session must still boot")
 	})
 
@@ -755,12 +755,12 @@ func TestResolveEffectiveConfigUsesSkillSnapshotAsDockerImage(t *testing.T) {
 		newConfig := func() *types.TenantSandboxConfig {
 			return &types.TenantSandboxConfig{
 				SandboxType: "docker",
-				Docker:      &types.DockerSandboxConfig{Image: "weknora/sandbox:base"},
+				Docker:      &types.DockerSandboxConfig{Image: "knowledge-one/sandbox:base"},
 				SkillImage: &types.SkillImageConfig{
-					SnapshotID: "weknora-skill/weknora-sk-cfg1-g1",
+					SnapshotID: "knowledge-one-skill/knowledge-one-sk-cfg1-g1",
 					OwnerFingerprint: SkillOwnerFingerprint(&types.TenantSandboxConfig{
 						SandboxType: "docker",
-						Docker:      &types.DockerSandboxConfig{Image: "weknora/sandbox:base"},
+						Docker:      &types.DockerSandboxConfig{Image: "knowledge-one/sandbox:base"},
 					}),
 				},
 			}
@@ -776,7 +776,7 @@ func TestResolveEffectiveConfigUsesSkillSnapshotAsDockerImage(t *testing.T) {
 			eff, err := ResolveEffectiveConfig(cfg, global)
 
 			require.NoError(t, err)
-			require.Equal(t, "weknora-skill/weknora-sk-cfg1-g1", eff.DockerImage,
+			require.Equal(t, "knowledge-one-skill/knowledge-one-sk-cfg1-g1", eff.DockerImage,
 				"DOCKER_HOST=%s must not retire the config's skill image", host)
 			require.True(t, SkillImageActive(cfg))
 		}
@@ -787,17 +787,17 @@ func TestResolveEffectiveConfigUsesSkillSnapshotAsDockerImage(t *testing.T) {
 	t.Run("an explicit host change retires the image", func(t *testing.T) {
 		cfg := *base
 		cfg.Docker = &types.DockerSandboxConfig{
-			Image: "weknora/sandbox:base", Host: "tcp://198.51.100.10:2376",
+			Image: "knowledge-one/sandbox:base", Host: "tcp://198.51.100.10:2376",
 			TLSCertPath: "/certs",
 		}
 		cfg.SkillImage = &types.SkillImageConfig{
-			SnapshotID: "weknora-skill/weknora-sk-cfg1-g1", OwnerFingerprint: fp,
+			SnapshotID: "knowledge-one-skill/knowledge-one-sk-cfg1-g1", OwnerFingerprint: fp,
 		}
 
 		eff, err := ResolveEffectiveConfig(&cfg, global)
 
 		require.NoError(t, err)
-		require.Equal(t, "weknora/sandbox:base", eff.DockerImage)
+		require.Equal(t, "knowledge-one/sandbox:base", eff.DockerImage)
 	})
 }
 
@@ -879,11 +879,11 @@ func TestSkillImageActiveAgreesWithTheResolvedTemplate(t *testing.T) {
 			config: &types.TenantSandboxConfig{
 				SandboxType: "docker",
 				Docker: &types.DockerSandboxConfig{
-					Image: "weknora/sandbox:base",
+					Image: "knowledge-one/sandbox:base",
 					Host:  "unix:///var/run/docker.sock",
 				},
 				SkillImage: &types.SkillImageConfig{
-					SnapshotID: "weknora-skill/weknora-sk-cfg1-g1",
+					SnapshotID: "knowledge-one-skill/knowledge-one-sk-cfg1-g1",
 					OwnerFingerprint: SkillImageFingerprint(
 						"docker", "", "unix:///var/run/docker.sock",
 					),
@@ -934,7 +934,7 @@ func TestHostConfigNeedsNoProviderFields(t *testing.T) {
 }
 
 func TestResolveEffectiveConfigRequiresDeploymentOptInForStoredPrivateConfig(t *testing.T) {
-	t.Setenv("WEKNORA_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "")
+	t.Setenv("KNOWLEDGE_ONE_SANDBOX_ALLOW_PRIVATE_ENDPOINTS", "")
 	_, err := ResolveEffectiveConfig(&types.TenantSandboxConfig{AllowPrivateEndpoints: true}, globalTestConfig())
 	require.ErrorIs(t, err, ErrUnsafeOutboundURL)
 }

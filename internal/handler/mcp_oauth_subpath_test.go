@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/config"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )
@@ -17,8 +17,8 @@ func TestMCPFrontendRedirectDefault(t *testing.T) {
 
 	require.Equal(t, "/", mcpFrontendRedirectDefault(nil))
 	require.Equal(t, "/", mcpFrontendRedirectDefault(&config.Config{}))
-	require.Equal(t, "/weknora/",
-		mcpFrontendRedirectDefault(&config.Config{FrontendBaseURL: "https://example.com/weknora"}))
+	require.Equal(t, "/knowledge-one/",
+		mcpFrontendRedirectDefault(&config.Config{FrontendBaseURL: "https://example.com/knowledge-one"}))
 	require.Equal(t, "/",
 		mcpFrontendRedirectDefault(&config.Config{FrontendBaseURL: "https://example.com"}))
 	require.Equal(t, "/a/b/",
@@ -42,7 +42,7 @@ func TestMCPCallbackFallbackRedirect(t *testing.T) {
 		baseURL string
 		want    string
 	}{
-		{"subpath default", "https://example.com/weknora", "/weknora/#mcp_oauth_error=access_denied"},
+		{"subpath default", "https://example.com/knowledge-one", "/knowledge-one/#mcp_oauth_error=access_denied"},
 		{"root default", "", "/#mcp_oauth_error=access_denied"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

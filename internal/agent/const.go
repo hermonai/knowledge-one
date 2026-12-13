@@ -11,12 +11,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/compaction"
-	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/browserskill"
-	webfetch "github.com/hermonai/knowledge-one/internal/infrastructure/web_fetch"
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/compaction"
+	agenttools "github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/browserskill"
+	webfetch "github.com/hermon/knowledge-one/internal/infrastructure/web_fetch"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/google/uuid"
 )
 
@@ -33,7 +33,7 @@ const (
 	// a round that streams a whole file body inside a write_sandbox_file call
 	// runs for minutes while emitting continuously, and killing it on elapsed
 	// time throws away the half-assembled call. The overall ceiling belongs to
-	// the provider transport (WEKNORA_LLM_STREAM_TIMEOUT_SECONDS).
+	// the provider transport (KNOWLEDGE_ONE_LLM_STREAM_TIMEOUT_SECONDS).
 	// Can be overridden via AgentConfig.LLMCallTimeout.
 	defaultLLMStallTimeout = 120 * time.Second
 

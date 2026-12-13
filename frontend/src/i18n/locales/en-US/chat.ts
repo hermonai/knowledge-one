@@ -338,7 +338,7 @@ export default {
     }
   },
   createChat: {
-    title: 'Hi, I am Knowledge One — your knowledge, within reach',
+    title: 'Hi, I am Hermon Knowledge One — your knowledge, within reach',
     newSessionTitle: 'New Session',
     openProject: 'Select project',
     clearProject: 'Clear',

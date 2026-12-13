@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/im"
 )
 
 func useTestHTTPClient(t *testing.T) {

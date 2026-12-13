@@ -25,15 +25,15 @@ function setup(t: TestContext, framed = false) {
   })
   const provideToken = (token: string, channel_id = 'channel', origin = 'https://host.example', source = parent) => {
     f.window.dispatchEvent(Object.assign(new Event('message'), { source, origin,
-      data: { source: 'weknora-host', type: 'provide_token', token, channel_id } }))
+      data: { source: 'knowledge-one-host', type: 'provide_token', token, channel_id } }))
   }
   const resetIdentity = (channel_id = 'channel', origin = 'https://host.example', source = parent) => {
     f.window.dispatchEvent(Object.assign(new Event('message'), { source, origin,
-      data: { source: 'weknora-host', type: 'reset_identity', channel_id } }))
+      data: { source: 'knowledge-one-host', type: 'reset_identity', channel_id } }))
   }
   const setContext = (payload: Record<string, unknown>, origin = 'https://host.example', source = parent) => {
     f.window.dispatchEvent(Object.assign(new Event('message'), { source, origin,
-      data: { source: 'weknora-host', type: 'set_context', payload } }))
+      data: { source: 'knowledge-one-host', type: 'set_context', payload } }))
   }
   const readyCalls: string[] = []
   const history = f.evaluate(readFileSync(new URL('../utils/embedSessionHistory.ts', import.meta.url), 'utf8'), {})

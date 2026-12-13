@@ -5,8 +5,8 @@ package container
 import (
 	"github.com/redis/go-redis/v9"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // newShellJobService is the web constructor dig provides. Host wiring and the

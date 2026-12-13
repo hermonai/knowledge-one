@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 
@@ -30,7 +30,7 @@ func TestIMResourceAccessFailsClosed(t *testing.T) {
 		"organization deleted", "catalog failure", "sharing failure", "missing identity",
 		"other selected KB", "no KBs", "explicit KB restriction",
 	}
-	for _, externalURL := range []string{"", "https://weknora.example"} {
+	for _, externalURL := range []string{"", "https://knowledge-one.example"} {
 		for _, scenario := range cases {
 			t.Run(scenario+externalURL, func(t *testing.T) {
 				f := newIMResourceStorageFixture(t)

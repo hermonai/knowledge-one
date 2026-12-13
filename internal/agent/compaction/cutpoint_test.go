@@ -3,8 +3,8 @@ package compaction
 import (
 	"testing"
 
-	agenttoken "github.com/hermonai/knowledge-one/internal/agent/token"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
+	agenttoken "github.com/hermon/knowledge-one/internal/agent/token"
+	"github.com/hermon/knowledge-one/internal/models/chat"
 	"github.com/stretchr/testify/require"
 )
 

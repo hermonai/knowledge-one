@@ -26,16 +26,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // CheckPrivateEndpointPolicy is also applied to previously saved configs.
 // A workspace admin alone cannot opt the deployment into private networking.
 func CheckPrivateEndpointPolicy(cfg *types.TenantSandboxConfig) error {
 	if cfg != nil && cfg.AllowPrivateEndpoints &&
-		!strings.EqualFold(os.Getenv("WEKNORA_SANDBOX_ALLOW_PRIVATE_ENDPOINTS"), "true") {
+		!strings.EqualFold(os.Getenv("KNOWLEDGE_ONE_SANDBOX_ALLOW_PRIVATE_ENDPOINTS"), "true") {
 		return fmt.Errorf(
-			"%w: private sandbox endpoints require deployment opt-in (WEKNORA_SANDBOX_ALLOW_PRIVATE_ENDPOINTS)",
+			"%w: private sandbox endpoints require deployment opt-in (KNOWLEDGE_ONE_SANDBOX_ALLOW_PRIVATE_ENDPOINTS)",
 			ErrUnsafeOutboundURL,
 		)
 	}
@@ -327,7 +327,7 @@ func overrideSeconds(dst *time.Duration, seconds int) {
 // that reaches this function without going through that merge cannot open
 // the sandbox URL.
 //
-// A nil stored policy is not "unset": it resolves to WeKnora's default of
+// A nil stored policy is not "unset": it resolves to Hermon Knowledge One's default of
 // egress allowed and inbound closed, so every downstream consumer sees one
 // fully specified policy and nobody re-derives the default.
 func resolveNetworkPolicy(stored *types.SandboxNetworkPolicy) RemoteNetworkPolicy {

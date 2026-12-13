@@ -15,10 +15,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 func TestMain(m *testing.M) {
@@ -452,7 +452,7 @@ func TestConnectorListResources(t *testing.T) {
 
 // TestConnectorListResources_LazyLoadsOneLevel verifies that ListResources loads
 // the wiki tree lazily — only the requested level — instead of recursing the whole
-// tree up front (Tencent/WeKnora#1672).
+// tree up front (hermon/knowledge-one#1672).
 func TestConnectorListResources_LazyLoadsOneLevel(t *testing.T) {
 	topNodes := []core.WikiNode{
 		{NodeToken: "nt-root", ObjToken: "obj-root", ObjType: "docx", Title: "Root", HasChild: true, ObjEditTime: "100"},
@@ -1768,7 +1768,7 @@ func TestFetchDocxWithBlocks_EmbeddedImage(t *testing.T) {
 	if !strings.Contains(string(main.Content), wantURI) {
 		t.Errorf("image not inlined as base64 data URI:\n%s", main.Content[:min(len(main.Content), 400)])
 	}
-	if strings.Contains(string(main.Content), "weknora-img://") {
+	if strings.Contains(string(main.Content), "knowledge-one-img://") {
 		t.Errorf("internal marker leaked into stored markdown:\n%s", main.Content[:400])
 	}
 	if main.Metadata["image_map"] != "" {
@@ -1830,7 +1830,7 @@ func TestFetchDocxWithBlocks_ImageDownloadFailure(t *testing.T) {
 	if !strings.Contains(string(main.Content), "![图片]()") {
 		t.Errorf("broken image must degrade to a placeholder:\n%s", main.Content)
 	}
-	if strings.Contains(string(main.Content), "weknora-img://") {
+	if strings.Contains(string(main.Content), "knowledge-one-img://") {
 		t.Errorf("internal marker leaked into stored markdown:\n%s", main.Content)
 	}
 }
@@ -1958,7 +1958,7 @@ func TestFeishuCursorRoundTrip(t *testing.T) {
 }
 
 // TestSupportedImageExt covers every arm of the sniff table: the png/jpg/gif
-// formats WeKnora accepts (aligned with isValidFileType's image set), and the
+// formats Hermon Knowledge One accepts (aligned with isValidFileType's image set), and the
 // unsupported case which must return ok=false while still surfacing the detected
 // content type so the caller can log it without re-sniffing.
 func TestSupportedImageExt(t *testing.T) {

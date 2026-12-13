@@ -11,7 +11,7 @@ from unittest import mock
 
 import requests
 
-import weknora_mcp_server as srv
+import knowledge_one_mcp_server as srv
 
 KB_ID = "11111111-1111-1111-1111-111111111111"
 SHARED_KB_ID = "22222222-2222-2222-2222-222222222222"
@@ -93,7 +93,7 @@ class ChatAsyncPreflightTest(unittest.IsolatedAsyncioTestCase):
         )
         self.server_thread.start()
         self.addCleanup(self.cleanup_backend)
-        self.client = srv.WeKnoraClient(
+        self.client = srv.KnowledgeOneClient(
             f"http://127.0.0.1:{self.server.server_port}/api/v1", "test-key"
         )
         new_session = self.client._new_session

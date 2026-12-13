@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/compaction"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/compaction"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // SetContextCheckpointSink enables persisting compaction checkpoints. Nil (the

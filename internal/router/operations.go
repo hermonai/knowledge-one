@@ -3,7 +3,7 @@ package router
 import (
 	"fmt"
 
-	"github.com/hermonai/knowledge-one/internal/agent/operations"
+	"github.com/hermon/knowledge-one/internal/agent/operations"
 	"github.com/gin-gonic/gin"
 )
 

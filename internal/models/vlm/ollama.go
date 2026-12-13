@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/utils/ollama"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/utils/ollama"
 	ollamaapi "github.com/ollama/ollama/api"
 )
 

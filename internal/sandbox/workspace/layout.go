@@ -18,20 +18,20 @@ const (
 	Root            = "/workspace"
 	InputDir        = "/workspace/input"
 	OutputDir       = "/workspace/output"
-	GitDir          = "/var/lib/weknora/workspace.git"
-	SkillsImageRoot = "/opt/weknora/tenant/skills"
+	GitDir          = "/var/lib/knowledge-one/workspace.git"
+	SkillsImageRoot = "/opt/knowledge-one/tenant/skills"
 	TmpRoot         = "/tmp"
 
 	// UserSessionsRoot holds one directory per session on a machine that
 	// several sessions of one owner share; UserGitRoot holds their checkpoint
 	// repositories, outside the work trees for the same reason GitDir is.
 	UserSessionsRoot = Root + "/sessions"
-	UserGitRoot      = "/var/lib/weknora/sessions"
+	UserGitRoot      = "/var/lib/knowledge-one/sessions"
 
 	// RemoteBrowserRoot is the agent-browser state root on a machine one
 	// session owns. Outside Root for the same reason GitDir is: Root is a
 	// git work tree committed with add -A.
-	RemoteBrowserRoot = "/var/lib/weknora/browser/session"
+	RemoteBrowserRoot = "/var/lib/knowledge-one/browser/session"
 )
 
 // Origin says what kind of workspace a layout describes. Isolation policy
@@ -80,7 +80,7 @@ type Layout struct {
 	// does not version the workspace (host).
 	GitDir string
 	// BrowserRoot holds the session's agent-browser home and profile. Never
-	// under Root. Exported to the sandbox as WEKNORA_BROWSER_ROOT.
+	// under Root. Exported to the sandbox as KNOWLEDGE_ONE_BROWSER_ROOT.
 	BrowserRoot string
 	// WorkDirRoots limits shell work_dir on a shared machine. Empty means
 	// unrestricted for remote layouts; host layouts clamp to WriteRoots.

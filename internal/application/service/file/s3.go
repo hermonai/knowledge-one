@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/utils"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/credentials"
@@ -57,7 +57,7 @@ func newS3Client(endpoint, accessKey, secretKey, bucketName, region, pathPrefix 
 
 	// With no explicit AK/SK, keep the AWS default credential chain intact. This
 	// supports IAM roles for EC2/ECS/EKS (IRSA), web identity, shared config, and
-	// environment credentials without persisting long-lived keys in WeKnora.
+	// environment credentials without persisting long-lived keys in Hermon Knowledge One.
 	loadOptions := []func(*config.LoadOptions) error{config.WithRegion(region)}
 	if accessKey != "" || secretKey != "" {
 		if accessKey == "" || secretKey == "" {

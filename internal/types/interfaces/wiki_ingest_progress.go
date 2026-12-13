@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // WikiIngestProgressRepository 是持久队列的可选扩展；旧队列接口与其他任务类型无需改变。

@@ -3,18 +3,18 @@ requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tencent-weknora-mcp"
+name = "hermon-knowledge-one-mcp"
 version = "1.1.1"
-description = "WeKnora MCP Server - Model Context Protocol server for WeKnora API"
+description = "Hermon Knowledge One MCP Server - Model Context Protocol server for Hermon Knowledge One API"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
-    {name = "WeKnora Team", email = "support@weknora.com"}
+    {name = "Hermon Knowledge One Team"}
 ]
 maintainers = [
-    {name = "WeKnora Team", email = "support@weknora.com"}
+    {name = "Hermon Knowledge One Team"}
 ]
-keywords = ["mcp", "model-context-protocol", "weknora", "knowledge-management", "api-server"]
+keywords = ["mcp", "model-context-protocol", "knowledge-one", "knowledge-management", "api-server"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -51,18 +51,18 @@ test = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Tencent/WeKnora"
-Documentation = "https://docs.weknora.com"
-Repository = "https://github.com/Tencent/WeKnora/tree/main/mcp-server"
-"Bug Reports" = "https://github.com/Tencent/WeKnora/issues"
-Changelog = "https://github.com/Tencent/WeKnora/blob/main/mcp-server/CHANGELOG.md"
+Homepage = "https://github.com/hermon/knowledge-one"
+Documentation = "https://github.com/hermon/knowledge-one/tree/main/mcp-server"
+Repository = "https://github.com/hermon/knowledge-one/tree/main/mcp-server"
+"Bug Reports" = "https://github.com/hermon/knowledge-one/issues"
+Changelog = "https://github.com/hermon/knowledge-one/blob/main/mcp-server/CHANGELOG.md"
 
 [project.scripts]
-weknora-mcp-server = "main:sync_main"
-weknora-server = "run_server:main"
+knowledge-one-mcp-server = "main:sync_main"
+knowledge-one-server = "run_server:main"
 
 [tool.setuptools]
-py-modules = ["weknora_mcp_server", "upload_paths", "main", "run_server", "run", "test_module"]
+py-modules = ["knowledge_one_mcp_server", "upload_paths", "main", "run_server", "run", "test_module"]
 include-package-data = true
 
 [tool.setuptools.package-data]

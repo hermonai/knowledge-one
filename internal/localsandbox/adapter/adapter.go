@@ -8,16 +8,16 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/localsandbox"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/localsandbox"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // Adapter presents the local sandbox through the session-scoped capability
 // interfaces the agent already consumes. It *is* the session shell, file
 // store, and layout provider — not a wrapper around a second remote path.
 //
-// File operations do NOT go through the OS sandbox: WeKnora itself is trusted
+// File operations do NOT go through the OS sandbox: Hermon Knowledge One itself is trusted
 // and already holds the user's privileges, so putting it inside Seatbelt would
 // only stop it reading its own database. They are bounded by PathGuard, which
 // is derived from the same Policy the backend compiles.

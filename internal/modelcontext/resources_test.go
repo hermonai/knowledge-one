@@ -3,8 +3,8 @@ package modelcontext
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -39,7 +39,7 @@ func TestRegistryAliasesWikiSummarySlug(t *testing.T) {
 func TestRegistryLeavesEntitySlugUntouched(t *testing.T) {
 	r := newResourceRegistry()
 	// Entity slugs are low-entropy and semantically meaningful; not aliased.
-	entity := "[[entity/weknora-error-log|WeKnora 试错记录]]"
+	entity := "[[entity/knowledge-one-error-log|Hermon Knowledge One 试错记录]]"
 	require.Equal(t, entity, r.EncodeText(entity))
 }
 

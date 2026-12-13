@@ -3,7 +3,7 @@ package openairesponses
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api"
 )
 
 // Same contract as the completions path (#3451): no detail unless the caller

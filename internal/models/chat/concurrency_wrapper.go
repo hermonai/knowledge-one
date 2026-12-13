@@ -3,8 +3,8 @@ package chat
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/models/limiter"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/limiter"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Model provider budgets are the real bottleneck shared by every LLM-backed

@@ -5,7 +5,7 @@ package auth
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
 )
 
 // Credential-mode tokens used in the JSON output of auth list / login /

@@ -4,7 +4,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // VectorEmbedding defines the Elasticsearch document structure for vector embeddings

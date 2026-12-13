@@ -3,7 +3,7 @@
 // named `agent/` to match the cobra subcommand; the Go package is `agentcmd`
 // to avoid colliding with cobra's *cobra.Command identifier.
 //
-// "agent" in this subtree refers to Knowledge One's user-defined Custom
+// "agent" in this subtree refers to Hermon Knowledge One's user-defined Custom
 // Agents (server resource: GET/POST /agents/...) and handles CRUD
 // operations only. Agent invocation has moved to `kni session ask
 // --agent <id>` (see cli/cmd/session/ask.go).
@@ -12,7 +12,7 @@ package agentcmd
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
 )
 
 // NewCmd builds the `kni agent` parent and registers leaves. Called

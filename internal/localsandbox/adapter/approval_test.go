@@ -6,8 +6,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/localsandbox"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/localsandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 type recordingCommandApprover struct {

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -284,10 +284,10 @@ func isolatedGitEnv(t *testing.T) []string {
 	return append(env,
 		"GIT_CONFIG_GLOBAL="+filepath.Join(t.TempDir(), "gitconfig"),
 		"GIT_CONFIG_NOSYSTEM=1",
-		"GIT_AUTHOR_NAME=WeKnora Agent",
-		"GIT_AUTHOR_EMAIL=agent@weknora.local",
-		"GIT_COMMITTER_NAME=WeKnora Agent",
-		"GIT_COMMITTER_EMAIL=agent@weknora.local",
+		"GIT_AUTHOR_NAME=Hermon Knowledge One Agent",
+		"GIT_AUTHOR_EMAIL=agent@knowledge-one.local",
+		"GIT_COMMITTER_NAME=Hermon Knowledge One Agent",
+		"GIT_COMMITTER_EMAIL=agent@knowledge-one.local",
 	)
 }
 

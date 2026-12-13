@@ -1,18 +1,18 @@
-# kni — WeKnora CLI
+# kni — Hermon Knowledge One CLI
 
-A command-line interface for the WeKnora RAG knowledge-base server. Lets you
+A command-line interface for the Hermon Knowledge One RAG knowledge-base server. Lets you
 authenticate, manage knowledge bases and documents, run hybrid search, and
 ask streaming RAG questions from your terminal or from an AI agent.
 
 ```bash
 $ kni --help
-Command-line client for the WeKnora RAG server. Manage knowledge bases
+Command-line client for the Hermon Knowledge One RAG server. Manage knowledge bases
 and documents, run hybrid search, chat with grounded answers, or expose
 a curated read-only MCP tool surface for AI agents.
 
 Available Commands:
   agent       Manage custom agents (CRUD + status/check)
-  api         Make a raw API request to the WeKnora server
+  api         Make a raw API request to the Hermon Knowledge One server
   auth        Manage authentication credentials and profiles
   chat        Ask a streaming RAG question against a knowledge base
   chunk       Manage document chunks (RAG retrieval debug)
@@ -48,8 +48,8 @@ For contributing to the CLI source, see [AGENTS.md](AGENTS.md).
 Requires Go 1.26+.
 
 ```bash
-git clone https://github.com/Tencent/WeKnora.git
-cd WeKnora/cli
+git clone https://github.com/hermon/knowledge-one.git
+cd knowledge-one/cli
 go build -o kni .
 sudo mv kni /usr/local/bin/   # or anywhere on $PATH
 ```
@@ -65,7 +65,7 @@ until then, use the from-source build above.
 ## 5-minute quickstart
 
 ```bash
-# 1. Register your WeKnora server as a profile and make it active
+# 1. Register your Hermon Knowledge One server as a profile and make it active
 kni profile add prod --host https://kb.example.com --use
 
 # 2. Authenticate the active profile (interactive password prompt)
@@ -118,14 +118,14 @@ kni agent check ag_abc     # deep: probes every KB in the agent's scope
 
 ### Agent quick start
 
-For AI agents (any MCP-capable host) integrating WeKnora:
+For AI agents (any MCP-capable host) integrating Hermon Knowledge One:
 
 1. Install: build from source (see [Install](#install))
 2. Authenticate. In a sandbox / CI, the **stateless** path needs no `auth login`
    and writes nothing to disk — just set two env vars:
    ```bash
-   export WEKNORA_API_KEY="sk-…"   # or WEKNORA_TOKEN for a bearer JWT
-   export WEKNORA_HOST="https://kb.example.com"
+   export KNOWLEDGE_ONE_API_KEY="sk-…"   # or KNOWLEDGE_ONE_TOKEN for a bearer JWT
+   export KNOWLEDGE_ONE_HOST="https://kb.example.com"
    kni kb list                 # already authenticated
    ```
    Or, for a persisted local profile:
@@ -143,7 +143,7 @@ For AI agents (any MCP-capable host) integrating WeKnora:
    any destructive call.
 
 **Bundled Agent Skills.** This CLI ships [Agent Skills](https://agentskills.io/specification)
-under [`skills/`](skills/) that teach an agent to drive WeKnora without trial and error:
+under [`skills/`](skills/) that teach an agent to drive Hermon Knowledge One without trial and error:
 
 - [`kni-shared`](skills/kni-shared/SKILL.md) — **read first**: auth/profile
   sequence, `--kb` resolution, the JSON-envelope + exit-code contract, the exit-10
@@ -302,7 +302,7 @@ is the guard against unintended writes.
 
 ## Advanced operations not exposed as flags
 
-WeKnora CLI exposes top use cases as polished commands; deep
+Hermon Knowledge One CLI exposes top use cases as polished commands; deep
 configuration goes through the raw HTTP passthrough. CLI flag coverage
 targets common workflows, not 1:1 API parity. Examples of deep
 operations that intentionally go through `kni api`:
@@ -435,7 +435,7 @@ flight; pipe through `xargs -P` for more).
 # Run unit + contract tests
 go test ./...
 
-# Run the real-server e2e suite (requires WEKNORA_E2E_HOST + token env vars)
+# Run the real-server e2e suite (requires KNOWLEDGE_ONE_E2E_HOST + token env vars)
 go test -tags acceptance_e2e ./acceptance/e2e/...
 
 # Static analysis
@@ -450,7 +450,7 @@ macOS / Windows × Go 1.26, path-filtered to changes under `cli/`.
 ## Contributing / Reporting issues
 
 - **Bugs and feature requests**: file an issue at
-  [github.com/Tencent/WeKnora/issues](https://github.com/Tencent/WeKnora/issues).
+  [github.com/hermon/knowledge-one/issues](https://github.com/hermon/knowledge-one/issues).
 - **Security disclosures**: see the repository-level
   [SECURITY.md](../SECURITY.md). Do not file public issues for
   security findings.

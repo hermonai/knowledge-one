@@ -10,26 +10,26 @@ import (
 
 	"github.com/spf13/cobra"
 
-	agentcmd "github.com/hermonai/knowledge-one/cli/cmd/agent"
-	apicmd "github.com/hermonai/knowledge-one/cli/cmd/api"
-	"github.com/hermonai/knowledge-one/cli/cmd/auth"
-	chatcmd "github.com/hermonai/knowledge-one/cli/cmd/chat"
-	chunkcmd "github.com/hermonai/knowledge-one/cli/cmd/chunk"
-	configcmd "github.com/hermonai/knowledge-one/cli/cmd/config"
-	"github.com/hermonai/knowledge-one/cli/cmd/doc"
-	"github.com/hermonai/knowledge-one/cli/cmd/doctor"
-	"github.com/hermonai/knowledge-one/cli/cmd/kb"
-	linkcmd "github.com/hermonai/knowledge-one/cli/cmd/link"
-	mcpcmd "github.com/hermonai/knowledge-one/cli/cmd/mcp"
-	messagecmd "github.com/hermonai/knowledge-one/cli/cmd/message"
-	modelcmd "github.com/hermonai/knowledge-one/cli/cmd/model"
-	profilecmd "github.com/hermonai/knowledge-one/cli/cmd/profile"
-	"github.com/hermonai/knowledge-one/cli/cmd/search"
-	sessioncmd "github.com/hermonai/knowledge-one/cli/cmd/session"
-	skillscmd "github.com/hermonai/knowledge-one/cli/cmd/skills"
-	"github.com/hermonai/knowledge-one/cli/internal/build"
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	agentcmd "github.com/hermon/knowledge-one/cli/cmd/agent"
+	apicmd "github.com/hermon/knowledge-one/cli/cmd/api"
+	"github.com/hermon/knowledge-one/cli/cmd/auth"
+	chatcmd "github.com/hermon/knowledge-one/cli/cmd/chat"
+	chunkcmd "github.com/hermon/knowledge-one/cli/cmd/chunk"
+	configcmd "github.com/hermon/knowledge-one/cli/cmd/config"
+	"github.com/hermon/knowledge-one/cli/cmd/doc"
+	"github.com/hermon/knowledge-one/cli/cmd/doctor"
+	"github.com/hermon/knowledge-one/cli/cmd/kb"
+	linkcmd "github.com/hermon/knowledge-one/cli/cmd/link"
+	mcpcmd "github.com/hermon/knowledge-one/cli/cmd/mcp"
+	messagecmd "github.com/hermon/knowledge-one/cli/cmd/message"
+	modelcmd "github.com/hermon/knowledge-one/cli/cmd/model"
+	profilecmd "github.com/hermon/knowledge-one/cli/cmd/profile"
+	"github.com/hermon/knowledge-one/cli/cmd/search"
+	sessioncmd "github.com/hermon/knowledge-one/cli/cmd/session"
+	skillscmd "github.com/hermon/knowledge-one/cli/cmd/skills"
+	"github.com/hermon/knowledge-one/cli/internal/build"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
 )
 
 // resolveFormatEarly scans raw argv for --format before cobra's command
@@ -52,7 +52,7 @@ func resolveFormatEarly(args []string) {
 		}
 	}
 	if mode == "" {
-		if v := os.Getenv("WEKNORA_FORMAT"); v != "" {
+		if v := os.Getenv("KNOWLEDGE_ONE_FORMAT"); v != "" {
 			mode = strings.ToLower(v)
 		}
 	}
@@ -135,8 +135,8 @@ func NewRootCmd(f *cmdutil.Factory) *cobra.Command {
 	v, commit, date := build.Info()
 	cmd := &cobra.Command{
 		Use:   "kni",
-		Short: "Knowledge One CLI",
-		Long: `Command-line client for the Knowledge One RAG server. Manage knowledge bases
+		Short: "Hermon Knowledge One CLI",
+		Long: `Command-line client for the Hermon Knowledge One RAG server. Manage knowledge bases
 and documents, run hybrid search, chat with grounded answers, or expose
 a curated read-only MCP tool surface for AI agents.`,
 		Example: `  kni profile add prod --host=https://kb.example.com --use
@@ -160,12 +160,12 @@ a curated read-only MCP tool surface for AI agents.`,
 			if err := cmdutil.CheckSafeArgs(args, c.Flags()); err != nil {
 				return err
 			}
-			// Propagate the global --profile flag (or WEKNORA_PROFILE env) into
+			// Propagate the global --profile flag (or KNOWLEDGE_ONE_PROFILE env) into
 			// the Factory for this invocation only - single-shot override, no disk write.
 			// Flag takes precedence over env; env takes precedence over config file.
 			if v, _ := c.Flags().GetString("profile"); v != "" {
 				f.ProfileOverride = v
-			} else if v := os.Getenv("WEKNORA_PROFILE"); v != "" {
+			} else if v := os.Getenv("KNOWLEDGE_ONE_PROFILE"); v != "" {
 				f.ProfileOverride = v
 			}
 			// Pin --format mode for cmdutil.PrintError envelope vs prose decision.
@@ -178,7 +178,7 @@ a curated read-only MCP tool surface for AI agents.`,
 			}
 			// Record the resolved profile for envelope.profile and NDJSON init.profile.
 			cmdutil.SetProfile(f.ActiveProfile())
-			// Resolve --log-level / WEKNORA_LOG_LEVEL and apply to the SDK
+			// Resolve --log-level / KNOWLEDGE_ONE_LOG_LEVEL and apply to the SDK
 			// debug logger before any SDK call is made. Returns a typed error
 			// when --log-level was passed explicitly with an invalid value
 			// (matches --format validation strictness).
@@ -238,7 +238,7 @@ func addGlobalFlags(cmd *cobra.Command) {
 	// instead of being rejected as "unknown flag" exit 2 by cobra. Commands
 	// that don't produce JSON output (e.g. `completion bash`) ignore the flag
 	// rather than error — the unified agent contract is worth the trade.
-	pf.String("format", "", "Output format: text | json | ndjson (default: json; env: WEKNORA_FORMAT)")
+	pf.String("format", "", "Output format: text | json | ndjson (default: json; env: KNOWLEDGE_ONE_FORMAT)")
 	pf.StringP("jq", "q", "", "Filter JSON output using a jq `expression` (requires --format json|ndjson)")
 }
 

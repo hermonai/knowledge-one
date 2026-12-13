@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
-const mineruMaxImageBytesEnv = "WEKNORA_MINERU_MAX_IMAGE_BYTES"
+const mineruMaxImageBytesEnv = "KNOWLEDGE_ONE_MINERU_MAX_IMAGE_BYTES"
 
 // minerUMaxImageBytes returns the per-result-package image budget. A deployment
 // can raise it for large scanned documents while the bounded default remains in

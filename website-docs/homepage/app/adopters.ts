@@ -11,7 +11,7 @@ export type Adopter = {
   link?: { href: string; label: string };
 };
 
-export const adopterIssue = "https://github.com/Tencent/WeKnora/issues/4801";
+export const adopterIssue = "https://github.com/hermon/knowledge-one/issues/4801";
 
 // Only brands from the supplied packs are displayed. See BRAND-ASSETS.md for sources.
 export const adopters: Adopter[] = [
@@ -96,8 +96,8 @@ export const adopters: Adopter[] = [
   {
     name: "腾讯云轻量应用服务器",
     industry: "云计算",
-    useCases: ["Knowledge One 一键部署"],
-    description: "提供 Knowledge One 应用模板，方便在自己的云服务器上部署和使用。",
+    useCases: ["Hermon Knowledge One 一键部署"],
+    description: "提供 Hermon Knowledge One 应用模板，方便在自己的云服务器上部署和使用。",
     variant: "B",
     stage: "ecosystem",
     logo: "lighthouse.svg",
@@ -148,7 +148,7 @@ export const adopters: Adopter[] = [
     name: "诺瓦星云科技股份有限公司",
     industry: "电子信息科技",
     useCases: ["员工知识助手", "专业文档分析", "知识资产沉淀"],
-    description: "基于 Knowledge One 私有化部署 nora 企业 AI 助手，结合 Wiki、RAG 与知识图谱，支持多智能体协同和多源知识同步。",
+    description: "基于 Hermon Knowledge One 私有化部署 nora 企业 AI 助手，结合 Wiki、RAG 与知识图谱，支持多智能体协同和多源知识同步。",
     variant: "A",
     stage: "production",
     logo: "novastar.png",

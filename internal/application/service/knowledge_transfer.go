@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/hermonai/knowledge-one/internal/application/access"
-	"github.com/hermonai/knowledge-one/internal/application/service/retriever"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/access"
+	"github.com/hermon/knowledge-one/internal/application/service/retriever"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/hibiken/asynq"
 )
 

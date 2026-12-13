@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -56,7 +56,7 @@ func TestAssistantPageContextDoesNotSelectKnowledgeScope(t *testing.T) {
 				kb.IndexingStrategy.KeywordEnabled = true
 			}
 			svc.knowledgeBaseService = &assistantScopeKBService{base}
-			agent := types.GetBuiltinAgent(types.BuiltinWeKnoraAssistantID, 100)
+			agent := types.GetBuiltinAgent(types.BuiltinKnowledgeOneAssistantID, 100)
 			agent.Config.WebSearchProviderID = "provider"
 			ctx := tagTargetContext()
 			if tc.apiScope {

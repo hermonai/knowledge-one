@@ -378,8 +378,8 @@ M	frontend/src/utils/tableSource.ts
 M	frontend/src/utils/tool-capabilities.ts
 A	frontend/src/utils/unsavedChanges.test.ts
 A	frontend/src/utils/unsavedChanges.ts
-A	frontend/src/utils/weknoraEntityLinks.test.ts
-A	frontend/src/utils/weknoraEntityLinks.ts
+A	frontend/src/utils/knowledgeOneEntityLinks.test.ts
+A	frontend/src/utils/knowledgeOneEntityLinks.ts
 M	frontend/src/views/agent/AgentEditorModal.test.mjs
 M	frontend/src/views/agent/AgentEditorModal.vue
 A	frontend/src/views/agent/AgentList.pageContext.test.ts
@@ -429,7 +429,7 @@ A	frontend/src/views/chat/components/tool-results/CatalogValue.vue
 A	frontend/src/views/chat/components/tool-results/DocMarkdown.vue
 A	frontend/src/views/chat/components/tool-results/OperationsResult.vue
 M	frontend/src/views/chat/components/tool-results/ShellExecResult.vue
-A	frontend/src/views/chat/components/tool-results/WeKnoraDocResult.vue
+A	frontend/src/views/chat/components/tool-results/KnowledgeOneDocResult.vue
 M	frontend/src/views/chat/components/usermsg.vue
 M	frontend/src/views/chat/index.vue
 A	frontend/src/views/chat/retrievalSelection.test.ts
@@ -1732,7 +1732,7 @@ A	licenses/rapidocr-Apache-2.0.txt
 A	licenses/rapidocr-MODEL_LICENSES.md
 A	mcp-server/test_chat_async_preflight.py
 M	mcp-server/test_chat_sse.py
-M	mcp-server/weknora_mcp_server.py
+M	mcp-server/knowledge_one_mcp_server.py
 A	migrations/sqlite/000037_agent_prompts.down.sql
 A	migrations/sqlite/000037_agent_prompts.up.sql
 A	migrations/sqlite/000038_tenant_assistant_config.down.sql
@@ -1870,7 +1870,7 @@ M	website-docs/03-features/20-platform-admin.md
 M	website-docs/03-features/21-file-access.md
 M	website-docs/03-features/22-skills-sandbox.md
 M	website-docs/03-features/24-feishu-drive.md
-A	website-docs/03-features/26-weknora-assistant.md
+A	website-docs/03-features/26-knowledge-one-assistant.md
 A	website-docs/03-features/27-automations.md
 A	website-docs/03-features/28-agent-permissions.md
 M	website-docs/04-api/01-api-overview.md
@@ -1918,9 +1918,9 @@ A	website-docs/public/screenshots/datasource-confluence-pat.png
 A	website-docs/public/screenshots/kb-document-toolbar-wrapping.png
 A	website-docs/public/screenshots/sandbox-session-skill-rollout.png
 A	website-docs/public/screenshots/sandbox-user-skill-rollout.png
-A	website-docs/public/videos/weknora-v0.9.0-en.mp4
-A	website-docs/public/videos/weknora-v0.9.0-en.srt
-A	website-docs/public/videos/weknora-v0.9.0-poster.png
+A	website-docs/public/videos/knowledge-one-v0.9.0-en.mp4
+A	website-docs/public/videos/knowledge-one-v0.9.0-en.srt
+A	website-docs/public/videos/knowledge-one-v0.9.0-poster.png
 M	website-docs/scripts/build-site.mjs
 M	website-docs/scripts/check-site.mjs
 A	website-docs/scripts/screenshot-sizes.test.mjs

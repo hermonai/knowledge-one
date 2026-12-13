@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -30,7 +30,7 @@ func TestEndpointRequestIdentity(t *testing.T) {
 				req, _, err := ep.NewRequest(ctx, "http://127.0.0.1/v1/chat/completions", map[string]any{}, stream)
 				require.NoError(t, err)
 				require.Equal(t, sessionID, req.Header.Get("X-Conversation-ID"))
-				require.Equal(t, "WeKnora", req.UserAgent())
+				require.Equal(t, "Hermon Knowledge One", req.UserAgent())
 				require.Equal(t, "preserved", req.Header.Get("X-Custom"))
 				require.Equal(t, "Bearer test-key", req.Header.Get("Authorization"))
 				if sessionID == "" {

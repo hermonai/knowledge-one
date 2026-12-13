@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/hermonai/knowledge-one/internal/models/internal/configcopy"
+	"github.com/hermon/knowledge-one/internal/models/internal/configcopy"
 )
 
 // ApplyCompat writes the set fields of an overlay struct onto a settings struct

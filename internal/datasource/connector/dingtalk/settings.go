@@ -3,7 +3,7 @@ package dingtalk
 import (
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // settingBool interprets a data source settings value as a boolean, returning
@@ -35,7 +35,7 @@ func settingBool(v interface{}, def bool) bool {
 // nobody asked for.
 type documentSettings struct {
 	// IncludeUploadedFiles admits uploaded Office/PDF files (FILE/DOCUMENT
-	// nodes) that are downloaded from 钉盘 and parsed by WeKnora itself.
+	// nodes) that are downloaded from 钉盘 and parsed by Hermon Knowledge One itself.
 	IncludeUploadedFiles bool
 	// PreserveFolderStructure encodes each document's DingTalk folder hierarchy
 	// into its FileName, so the document lands in the knowledge base folder

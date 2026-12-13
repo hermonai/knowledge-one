@@ -3,7 +3,7 @@ package service
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // fieldGroupRank orders the three runs a pipeline declares its fields in. The

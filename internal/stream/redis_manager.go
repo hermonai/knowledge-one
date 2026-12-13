@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/common"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/common"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/redis/go-redis/v9"
 )
 

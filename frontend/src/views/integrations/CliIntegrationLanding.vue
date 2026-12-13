@@ -82,21 +82,21 @@ const { apiBaseUrlDisplay } = useApiBaseUrlDisplay()
 const steps = computed(() => [
   {
     key: 'install',
-    command: 'git clone https://github.com/Tencent/WeKnora.git\ncd WeKnora/cli\ngo build -o weknora .\nexport PATH="$PWD:$PATH"',
+    command: 'git clone https://github.com/hermon/knowledge-one.git\ncd knowledge-one/cli\ngo build -o kni .\nexport PATH="$PWD:$PATH"',
   },
   { key: 'connect', command: buildCLIConnectCommand(apiBaseUrlDisplay.value, window.location.origin) },
-  { key: 'verify', command: 'weknora doctor\nweknora kb list' },
+  { key: 'verify', command: 'kni doctor\nkni kb list' },
 ])
 const examples = [
   {
     key: 'commands',
-    command: 'weknora doc upload ./document.pdf --kb "KB_ID"\nweknora search chunks "query" --kb "KB_ID"\nweknora chat "question" --kb "KB_ID" --format text\nweknora agent list',
+    command: 'kni doc upload ./document.pdf --kb "KB_ID"\nkni search chunks "query" --kb "KB_ID"\nkni chat "question" --kb "KB_ID" --format text\nkni agent list',
   },
   {
     key: 'mcp',
     command: JSON.stringify({
       mcpServers: {
-        weknora: { command: 'weknora', args: ['--profile', 'weknora', 'mcp', 'serve'] },
+        'knowledge-one': { command: 'kni', args: ['--profile', 'knowledge-one', 'mcp', 'serve'] },
       },
     }, null, 2),
   },
@@ -104,6 +104,6 @@ const examples = [
 
 const copy = (command: string) => copyWithToast(command, 'integrations.cli.copied')
 const openDocs = () => {
-  window.open('https://github.com/Tencent/WeKnora/blob/main/cli/README.md', '_blank', 'noopener,noreferrer')
+  window.open('https://github.com/hermon/knowledge-one/blob/main/cli/README.md', '_blank', 'noopener,noreferrer')
 }
 </script>

@@ -3,7 +3,7 @@ export const captions = [
   [
     0.495,
     2.77,
-    "Meet WeKnora, v0.9.0."
+    "Meet Hermon Knowledge One, v0.9.0."
   ],
   [
     2.77,
@@ -168,6 +168,6 @@ export const captions = [
   [
     161.495,
     164.43,
-    "WeKnora. Ask. Create. Work together."
+    "Hermon Knowledge One. Ask. Create. Work together."
   ]
 ];

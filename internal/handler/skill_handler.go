@@ -4,12 +4,12 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/hermonai/knowledge-one/internal/application/access"
-	"github.com/hermonai/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/application/access"
+	"github.com/hermon/knowledge-one/internal/application/service"
 	// Referenced only by the @Failure annotations (errors.AppError); swag
 	// resolves annotation types through the file's imports.
-	_ "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/types"
+	_ "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 )
 
@@ -76,7 +76,7 @@ type SkillInfoResponse struct {
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @x-agent      {"id":"skill.list","risk":"read"}
-// @x-agent-hint "Lists usable skills, chosen by name. Pass sandbox_config_id from agent.get; when the agent has none, pass host (WeKnora Lite runs skills locally). An empty list means there are no usable skills there; if the agent has no sandbox, tell the user to choose one in the agent editor."
+// @x-agent-hint "Lists usable skills, chosen by name. Pass sandbox_config_id from agent.get; when the agent has none, pass host (Hermon Knowledge One Lite runs skills locally). An empty list means there are no usable skills there; if the agent has no sandbox, tell the user to choose one in the agent editor."
 // @Router       /skills [get]
 func (h *SkillHandler) ListSkills(c *gin.Context) {
 	// A shared agent runs its skills in its OWNER's workspace, on the sandbox

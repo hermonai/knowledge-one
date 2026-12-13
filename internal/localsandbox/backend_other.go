@@ -6,8 +6,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermonai/knowledge-one/internal/localsandbox/core"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/localsandbox/core"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // NewBackend has no implementation outside macOS and Windows.

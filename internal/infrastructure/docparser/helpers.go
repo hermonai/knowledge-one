@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // stringOr returns val (trimmed) if non-empty, otherwise fallback.

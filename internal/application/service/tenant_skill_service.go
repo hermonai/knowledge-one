@@ -11,10 +11,10 @@ import (
 	"github.com/robfig/cron/v3"
 	"golang.org/x/sync/singleflight"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/common/redislock"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/common/redislock"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // skillImageLockLease bounds how long one install/remove may hold the config
@@ -206,7 +206,7 @@ func (s *TenantSkillService) withSkillLock(ctx context.Context, key string, fn f
 }
 
 func skillImageLockKey(tenantID uint64, configID string) string {
-	return fmt.Sprintf("weknora-skill-image-lock:%d:%s", tenantID, configID)
+	return fmt.Sprintf("knowledge-one-skill-image-lock:%d:%s", tenantID, configID)
 }
 
 // clock is this service's time source. Tests inject one; a service built

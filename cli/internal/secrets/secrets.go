@@ -14,7 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/cli/internal/xdg"
+	"github.com/hermon/knowledge-one/cli/internal/xdg"
 )
 
 // ErrNotFound is returned when the requested secret does not exist.

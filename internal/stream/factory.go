@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // 流管理器类型

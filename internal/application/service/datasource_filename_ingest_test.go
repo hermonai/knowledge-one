@@ -6,8 +6,8 @@ import (
 	"io"
 	"testing"
 
-	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
-	"github.com/hermonai/knowledge-one/internal/types"
+	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func TestIngestItem_QuotedFilename(t *testing.T) {

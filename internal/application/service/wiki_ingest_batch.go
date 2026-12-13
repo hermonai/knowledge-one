@@ -13,13 +13,13 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	apprepo "github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent"
+	apprepo "github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 	"golang.org/x/sync/errgroup"
@@ -2764,7 +2764,7 @@ func (s *wikiIngestService) reduceSlugUpdatesOnce(
 // missing. When a concurrent batch created the same slug after the
 // snapshot, GetOrCreatePage reports created=false and the content is
 // applied through the normal versioned UpdatePage instead of failing
-// the batch on the unique-key conflict (Tencent/WeKnora#5656).
+// the batch on the unique-key conflict (hermon/knowledge-one#5656).
 func (s *wikiIngestService) createWikiPageOrUpdate(
 	ctx, writeCtx context.Context, page *types.WikiPage,
 ) (updateDeferred bool, err error) {

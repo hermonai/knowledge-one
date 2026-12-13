@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/dig"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/localsandbox"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/localsandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 	"gorm.io/gorm"
 )
 
@@ -47,7 +47,7 @@ func TestFinishHostSandboxKeepsChatWhenSkillTreeCannotOpen(t *testing.T) {
 	parts := buildHostSandbox(hostSandboxDeps{
 		newBackend: func() (localsandbox.Backend, error) { return stubBackend{}, nil },
 		homeDir:    "/Users/dev",
-		appDataDir: "/Users/dev/App Support/WeKnora",
+		appDataDir: "/Users/dev/App Support/knowledge-one",
 	})
 	require.NotNil(t, parts)
 	require.NotNil(t, parts.manager)
@@ -72,19 +72,19 @@ func TestHostSandboxManagerNilWhenAvailableFails(t *testing.T) {
 	}))
 }
 
-func TestDefaultHostSessionRootUsesDotWeknora(t *testing.T) {
-	require.Equal(t, "/Users/dev/.weknora/sessions", defaultHostSessionRoot("/Users/dev"))
+func TestDefaultHostSessionRootUsesDotKnowledgeOne(t *testing.T) {
+	require.Equal(t, "/Users/dev/.knowledge-one/sessions", defaultHostSessionRoot("/Users/dev"))
 }
 
-func TestDefaultHostSkillsRootIsDotWeknora(t *testing.T) {
-	require.Equal(t, "/Users/dev/.weknora/skills", defaultHostSkillsRoot("/Users/dev"))
+func TestDefaultHostSkillsRootIsDotKnowledgeOne(t *testing.T) {
+	require.Equal(t, "/Users/dev/.knowledge-one/skills", defaultHostSkillsRoot("/Users/dev"))
 }
 
 func TestHostSandboxManagerEnabledWhenBackendAvailable(t *testing.T) {
 	mgr := buildHostSandboxManager(hostSandboxDeps{
 		newBackend: func() (localsandbox.Backend, error) { return stubBackend{}, nil },
 		homeDir:    "/Users/dev",
-		appDataDir: "/Users/dev/App Support/WeKnora",
+		appDataDir: "/Users/dev/App Support/knowledge-one",
 	})
 	require.NotNil(t, mgr)
 	require.Equal(t, sandbox.SandboxTypeHost, mgr.GetType())

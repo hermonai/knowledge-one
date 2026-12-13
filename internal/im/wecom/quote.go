@@ -3,7 +3,7 @@ package wecom
 import (
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/im"
 )
 
 // extractQuoteContent extracts text content from a quoted botMessage.

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // Listeners is the ordered set of session lifecycle listeners. Feature

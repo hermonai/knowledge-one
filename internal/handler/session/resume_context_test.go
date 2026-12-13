@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/stream"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/stream"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 
@@ -43,7 +43,7 @@ func (s *resumeKBShareService) CheckTenantKBPermission(
 
 func TestBuildResumeRequestRevalidatesSharedKBBuiltin(t *testing.T) {
 	require.NoError(t, types.LoadBuiltinAgentsConfig(filepath.Join("..", "..", "..", "config")))
-	for _, agentID := range []string{types.BuiltinWeKnoraAssistantID, types.BuiltinWikiFixerID} {
+	for _, agentID := range []string{types.BuiltinKnowledgeOneAssistantID, types.BuiltinWikiFixerID} {
 		for _, allowed := range []bool{true, false} {
 			name := agentID + "/editor"
 			if !allowed {

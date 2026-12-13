@@ -8,16 +8,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	"github.com/hermonai/knowledge-one/internal/agent/approval"
-	"github.com/hermonai/knowledge-one/internal/agent/operations"
-	"github.com/hermonai/knowledge-one/internal/agent/skills"
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/agent/approval"
+	"github.com/hermon/knowledge-one/internal/agent/operations"
+	"github.com/hermon/knowledge-one/internal/agent/skills"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -527,15 +527,15 @@ func TestSkillInstallerIsHiddenFromThePicker(t *testing.T) {
 		"it must not clutter the tenant's agent picker")
 }
 
-func TestWeKnoraAssistantIsAHiddenBuiltinWithOperations(t *testing.T) {
+func TestKnowledgeOneAssistantIsAHiddenBuiltinWithOperations(t *testing.T) {
 	require.NoError(t, types.LoadBuiltinAgentsConfig(filepath.Join("..", "..", "..", "config")))
 
-	agent := types.GetBuiltinAgent(types.BuiltinWeKnoraAssistantID, 1)
+	agent := types.GetBuiltinAgent(types.BuiltinKnowledgeOneAssistantID, 1)
 	require.NotNil(t, agent)
-	require.NotContains(t, types.GetBuiltinAgentIDs(), types.BuiltinWeKnoraAssistantID)
+	require.NotContains(t, types.GetBuiltinAgentIDs(), types.BuiltinKnowledgeOneAssistantID)
 	require.True(t, types.GrantsOperationCatalog(agent))
 	require.True(t, types.UsesWorkspaceModelFallback(agent))
-	require.Equal(t, "weknora_assistant", agent.Config.SystemPromptID)
+	require.Equal(t, "knowledge_one_assistant", agent.Config.SystemPromptID)
 	require.Equal(t, "all", agent.Config.KBSelectionMode)
 	require.Equal(t, 24576, agent.Config.MaxCompletionTokens)
 	require.Equal(t, types.UnlimitedMaxIterations, agent.Config.MaxIterations)
@@ -547,10 +547,10 @@ func TestWeKnoraAssistantIsAHiddenBuiltinWithOperations(t *testing.T) {
 	}
 
 	require.True(t, types.GrantsProductDocs(agent))
-	require.NotContains(t, agent.Config.AllowedTools, tools.ToolSearchWeKnoraDocs)
+	require.NotContains(t, agent.Config.AllowedTools, tools.ToolSearchKnowledgeOneDocs)
 	for _, def := range tools.AvailableToolDefinitions() {
-		require.NotEqual(t, tools.ToolSearchWeKnoraDocs, def.Name)
-		require.NotEqual(t, tools.ToolReadWeKnoraDoc, def.Name)
+		require.NotEqual(t, tools.ToolSearchKnowledgeOneDocs, def.Name)
+		require.NotEqual(t, tools.ToolReadKnowledgeOneDoc, def.Name)
 	}
 
 	stored := *agent
@@ -567,7 +567,7 @@ func TestRegisterProductDocToolsFollowsTheGrant(t *testing.T) {
 		registerProductDocTools(context.Background(), registry, cfg)
 		return registry.ListTools()
 	}
-	require.ElementsMatch(t, []string{tools.ToolSearchWeKnoraDocs, tools.ToolReadWeKnoraDoc},
+	require.ElementsMatch(t, []string{tools.ToolSearchKnowledgeOneDocs, tools.ToolReadKnowledgeOneDoc},
 		registered(&types.AgentConfig{ProductDocs: true, SharedAgentReadOnly: true}))
 	require.Empty(t, registered(&types.AgentConfig{}))
 	require.Empty(t, registered(nil))
@@ -584,12 +584,12 @@ func TestRegisterOperationToolsRequiresGrantAndWebUser(t *testing.T) {
 		return registry.ListTools()
 	}
 
-	granted := &types.AgentConfig{OperationsAgentID: types.BuiltinWeKnoraAssistantID}
+	granted := &types.AgentConfig{OperationsAgentID: types.BuiltinKnowledgeOneAssistantID}
 	require.ElementsMatch(t, []string{tools.ToolFindOperations, tools.ToolRunOperation, tools.ToolOpenPage},
 		registered(webUser, granted))
 	require.Empty(t, registered(webUser, &types.AgentConfig{}))
 	require.Empty(t, registered(webUser, &types.AgentConfig{
-		OperationsAgentID: types.BuiltinWeKnoraAssistantID, SharedAgentReadOnly: true,
+		OperationsAgentID: types.BuiltinKnowledgeOneAssistantID, SharedAgentReadOnly: true,
 	}))
 	apiKey := types.WithTenantAPIKeyScope(webUser, types.TenantAPIKeyScope{KeyID: 1})
 	require.Empty(t, registered(apiKey, granted))
@@ -610,7 +610,7 @@ func TestRegisterOperationToolsOffersPageToolsByAccessLevel(t *testing.T) {
 	} {
 		registry := tools.NewToolRegistry()
 		svc.registerOperationTools(webUser, registry, &types.AgentConfig{
-			OperationsAgentID: types.BuiltinWeKnoraAssistantID, AssistantAccess: level,
+			OperationsAgentID: types.BuiltinKnowledgeOneAssistantID, AssistantAccess: level,
 		})
 		_, err := registry.GetTool(tools.ToolReadPage)
 		assert.NoError(t, err, "reading the page is offered at every level")
@@ -652,7 +652,7 @@ func TestRegisterOperationToolsHonorsSuperuserBypass(t *testing.T) {
 			}
 			registry := tools.NewToolRegistry()
 			svc.registerOperationTools(ctx, registry, &types.AgentConfig{
-				OperationsAgentID: types.BuiltinWeKnoraAssistantID, AssistantAccess: tc.level,
+				OperationsAgentID: types.BuiltinKnowledgeOneAssistantID, AssistantAccess: tc.level,
 			})
 			find, err := registry.GetTool(tools.ToolFindOperations)
 			require.NoError(t, err)
@@ -1083,7 +1083,7 @@ func TestValidateConfigMaxIterationsUnlimited(t *testing.T) {
 }
 
 func TestValidInstallDirUsesTheHostVersionsRoot(t *testing.T) {
-	versions := "/Users/dev/.weknora/skills/.versions"
+	versions := "/Users/dev/.knowledge-one/skills/.versions"
 	s := &agentService{hostSkillVersionsRoot: versions}
 
 	host := &types.AgentConfig{SandboxConfigID: sandbox.HostSkillTargetID}
@@ -1161,7 +1161,7 @@ func TestRegisterOperationToolsKeepsSystemAdminIndependentOfWorkspaceRole(t *tes
 				ctx,
 				registry,
 				&types.AgentConfig{
-					OperationsAgentID: types.BuiltinWeKnoraAssistantID,
+					OperationsAgentID: types.BuiltinKnowledgeOneAssistantID,
 					AssistantAccess:   types.AssistantAccessReadOnly,
 				},
 			)

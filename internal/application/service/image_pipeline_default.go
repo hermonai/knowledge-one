@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func init() { registerImagePipeline(defaultPipeline{}) }

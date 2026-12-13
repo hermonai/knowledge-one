@@ -9,12 +9,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/application/attachment"
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/application/attachment"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 const defaultAgentAttachmentParseWait = 60 * time.Second
@@ -65,12 +65,12 @@ func (a *agentSessionAttachments) ReadImage(ctx context.Context, ref string) ([]
 }
 
 // agentAttachmentParseWait honours the agent's own timeout, then
-// WEKNORA_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC, then the default.
+// KNOWLEDGE_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC, then the default.
 func agentAttachmentParseWait(config *types.AgentConfig) time.Duration {
 	if config != nil && config.AttachmentParseWaitTimeoutSec > 0 {
 		return time.Duration(config.AttachmentParseWaitTimeoutSec) * time.Second
 	}
-	if raw := strings.TrimSpace(os.Getenv("WEKNORA_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC")); raw != "" {
+	if raw := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC")); raw != "" {
 		if sec, err := strconv.Atoi(raw); err == nil && sec > 0 {
 			return time.Duration(sec) * time.Second
 		}

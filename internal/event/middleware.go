@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // Middleware is a function that wraps an EventHandler

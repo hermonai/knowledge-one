@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func newSessionManagerTerminalTestHarness(t *testing.T) (*SessionBoundManager, *terminalFakeClient) {
@@ -27,7 +27,7 @@ func newSessionManagerTerminalTestHarnessFor(
 	client.omitsInboundTokenCarrier = provider == SandboxTypeDocker
 	cfg := DefaultConfig()
 	cfg.CubeTemplate = "tpl-test"
-	cfg.DockerImage = "weknora/sandbox:test"
+	cfg.DockerImage = "knowledge-one/sandbox:test"
 	mgr, err := NewSessionBoundManager(SessionBoundManagerConfig{
 		Config:          cfg,
 		Client:          client,

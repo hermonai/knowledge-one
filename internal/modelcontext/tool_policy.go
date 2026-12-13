@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 const (
@@ -163,8 +163,8 @@ var toolHandlePolicies = map[string]toolHandlePolicy{
 	},
 	// The bundled documentation is static text with public URLs; it carries no
 	// workspace identifiers.
-	"search_weknora_docs": {},
-	"read_weknora_doc":    {},
+	"search_knowledge_one_docs": {},
+	"read_knowledge_one_doc":    {},
 	// The operation catalog names parameters and result fields with the
 	// canonical keys below, so handles decode inside params and returned IDs
 	// come back as handles. Catalog metadata itself carries no identifiers.
@@ -261,7 +261,7 @@ func sourceArgumentAllowed(toolName, key string) bool {
 }
 
 // sourceBareTextAllowed reports structured-text arguments (SQL) whose handles
-// must decode to bare durable IDs rather than weknora:// URIs.
+// must decode to bare durable IDs rather than knowledge-one:// URIs.
 func sourceBareTextAllowed(toolName, key string) bool {
 	policy, ok := toolHandlePolicies[toolName]
 	if !ok {

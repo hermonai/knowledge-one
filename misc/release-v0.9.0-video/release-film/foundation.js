@@ -1,4 +1,4 @@
-// Original WeKnora intro-film HTML utilities and icon paths.
+// Original Hermon Knowledge One intro-film HTML utilities and icon paths.
 
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));

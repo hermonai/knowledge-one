@@ -3,7 +3,7 @@
 // stack in internal/sandbox: the two share no domain model.
 package localsandbox
 
-import "github.com/hermonai/knowledge-one/internal/localsandbox/core"
+import "github.com/hermon/knowledge-one/internal/localsandbox/core"
 
 // The facade re-exports the core contract as aliases (not new types), so a
 // core.Policy and a localsandbox.Policy are the same type to the compiler and
@@ -33,7 +33,7 @@ type (
 	Prepared = core.Prepared
 	// Process is a running sandboxed command.
 	Process = core.Process
-	// PathGuard validates filesystem access performed by WeKnora itself.
+	// PathGuard validates filesystem access performed by Hermon Knowledge One itself.
 	PathGuard = core.PathGuard
 	// Workspace is where one session's work happens.
 	Workspace = core.Workspace

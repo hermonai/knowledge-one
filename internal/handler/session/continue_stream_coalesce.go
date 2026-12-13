@@ -3,7 +3,7 @@ package session
 import (
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // coalesceReplayEvents merges each run of consecutive, unfinished delta

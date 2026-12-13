@@ -12,10 +12,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/google/uuid"
 	"github.com/mark3labs/mcp-go/client"
 	"github.com/mark3labs/mcp-go/client/transport"
@@ -402,7 +402,7 @@ func (c *mcpGoClient) checkErrorAndDisconnectIfNeeded(err error) {
 	}
 }
 
-// oauthCall runs one MCP operation with WeKnora-owned token lifecycle checks.
+// oauthCall runs one MCP operation with knowledge-one-owned token lifecycle checks.
 // A resource-server 401 forces exactly one refresh and one retry. Other errors
 // are never retried, which avoids duplicating tool side effects after ambiguous
 // network failures.
@@ -477,7 +477,7 @@ func (c *mcpGoClient) Initialize(ctx context.Context) (*InitializeResult, error)
 			ProtocolVersion: mcp.LATEST_PROTOCOL_VERSION,
 			Capabilities:    mcp.ClientCapabilities{},
 			ClientInfo: mcp.Implementation{
-				Name:    "WeKnora",
+				Name:    "Hermon Knowledge One",
 				Version: "1.0.0",
 			},
 		},
@@ -698,7 +698,7 @@ func (c *mcpGoClient) listRawTools(ctx context.Context) ([]*types.MCPTool, error
 			// metadata/header helpers without losing unknown JSON Schema fields.
 			params.Meta = &mcp.Meta{}
 			params.Meta.SetProtocolVersion(version)
-			params.Meta.SetClientInfo(mcp.Implementation{Name: "WeKnora", Version: "1.0.0"})
+			params.Meta.SetClientInfo(mcp.Implementation{Name: "Hermon Knowledge One", Version: "1.0.0"})
 			params.Meta.SetClientCapabilities(mcp.ClientCapabilities{})
 			headers = make(http.Header)
 			for name, value := range mcp.StandardHeaders(version, mcp.MethodToolsList, nil) {
@@ -707,7 +707,7 @@ func (c *mcpGoClient) listRawTools(ctx context.Context) ([]*types.MCPTool, error
 		}
 		response, err := c.client.GetTransport().SendRequest(ctx, transport.JSONRPCRequest{
 			JSONRPC: mcp.JSONRPC_VERSION,
-			ID:      mcp.NewRequestId("weknora-tools-" + uuid.NewString()),
+			ID:      mcp.NewRequestId("knowledge-one-tools-" + uuid.NewString()),
 			Method:  "tools/list",
 			Params:  params,
 			Header:  headers,

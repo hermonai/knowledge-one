@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	"github.com/hermonai/knowledge-one/internal/agent/policy"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	"github.com/hermon/knowledge-one/internal/agent/policy"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -92,7 +92,7 @@ func grantGate(t *testing.T, answer Decision) (*Gate, *event.EventBus, *[]event.
 func grantRequest(bus *event.EventBus, session, grant string) PendingRequest {
 	return PendingRequest{
 		TenantID: 7, UserID: "u1", SessionID: session, EventBus: bus,
-		ServiceName: "WeKnora", MCPToolName: "knowledge.update", RegisteredToolName: "run_operation",
+		ServiceName: "Hermon Knowledge One", MCPToolName: "knowledge.update", RegisteredToolName: "run_operation",
 		Args: json.RawMessage(`{}`), Grant: grant, GrantScope: "Update a document",
 	}
 }

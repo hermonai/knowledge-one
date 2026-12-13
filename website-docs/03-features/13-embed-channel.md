@@ -1,6 +1,6 @@
 # 网页嵌入（Embed Channel）
 
-嵌入渠道用于在官网或帮助中心提供知识库问答挂件。创建渠道并绑定智能体后，将生成的脚本加入网页，访客无需 Knowledge One 账号即可对话。访客的检索范围和模型完全由渠道绑定的智能体决定：服务端会丢弃请求里的知识库、文档、标签、@提及、技能和模型覆盖。
+嵌入渠道用于在官网或帮助中心提供知识库问答挂件。创建渠道并绑定智能体后，将生成的脚本加入网页，访客无需 Hermon Knowledge One 账号即可对话。访客的检索范围和模型完全由渠道绑定的智能体决定：服务端会丢弃请求里的知识库、文档、标签、@提及、技能和模型覆盖。
 
 在「设置 → 网页嵌入」新建渠道，绑定智能体并设置允许嵌入的域名，然后复制接入代码。公开使用前应配置域名白名单和限流，限制访问来源与请求量。
 
@@ -15,13 +15,13 @@
 
 ## 前端挂件接入
 
-挂件 SDK 是一个无依赖的 loader 脚本 `frontend/public/weknora-widget.js`（部署后从 Knowledge One 服务根路径提供），负责渲染悬浮按钮 + iframe 面板，iframe 指向嵌入页 SPA `/embed/{channel_id}`（入口 `frontend/src/embed-main.ts`）。
+挂件 SDK 是一个无依赖的 loader 脚本 `frontend/public/knowledge-one-widget.js`（部署后从 Hermon Knowledge One 服务根路径提供），负责渲染悬浮按钮 + iframe 面板，iframe 指向嵌入页 SPA `/embed/{channel_id}`（入口 `frontend/src/embed-main.ts`）。
 
 ### 方式一：静态 Token 模式（token 对访客可见） {#方式一-静态-token-模式-最简单-token-暴露在页面}
 
 ```html
 <script
-  src="https://your-weknora.example.com/weknora-widget.js"
+  src="https://your-knowledge-one.example.com/knowledge-one-widget.js"
   data-channel="你的渠道UUID"
   data-token="em_你的publish_token"
   data-position="bottom-right"
@@ -38,37 +38,37 @@ publish token 只保存在业务后端，页面通过 `data-token-endpoint` 指�
 
 ```html
 <script
-  src="https://your-weknora.example.com/weknora-widget.js"
+  src="https://your-knowledge-one.example.com/knowledge-one-widget.js"
   data-channel="你的渠道UUID"
-  data-token-endpoint="https://your-backend.example.com/weknora/embed-token"
+  data-token-endpoint="https://your-backend.example.com/knowledge-one/embed-token"
   data-position="bottom-right"
 ></script>
 ```
 
-业务后端实现该 endpoint：服务端持有 `em_` token，调用 `POST /api/v1/embed/{channel_id}/exchange` 换取 `ems_` 短效 token 并返回 `{ "token": "ems_...", "expiresIn": 1800 }`。挂件会在约 80% TTL 时（不早于 30 秒）自动刷新 token（见 `weknora-widget.js` 中的 `scheduleRefresh`）。**publish token 永不到达浏览器。**
+业务后端实现该 endpoint：服务端持有 `em_` token，调用 `POST /api/v1/embed/{channel_id}/exchange` 换取 `ems_` 短效 token 并返回 `{ "token": "ems_...", "expiresIn": 1800 }`。挂件会在约 80% TTL 时（不早于 30 秒）自动刷新 token（见 `knowledge-one-widget.js` 中的 `scheduleRefresh`）。**publish token 永不到达浏览器。**
 
-换取接口必须先验证业务侧 Session/JWT 的有效性和访客访问权；仅判断 Cookie 或 Authorization 头是否存在不构成身份验证。服务端调用 exchange 时须手动发送与渠道白名单一致的业务宿主 `Origin`，例如 `Origin: https://shop.example.com`；不要把 Knowledge One 的管理 Token 暴露给访客。
+换取接口必须先验证业务侧 Session/JWT 的有效性和访客访问权；仅判断 Cookie 或 Authorization 头是否存在不构成身份验证。服务端调用 exchange 时须手动发送与渠道白名单一致的业务宿主 `Origin`，例如 `Origin: https://shop.example.com`；不要把 Hermon Knowledge One 的管理 Token 暴露给访客。
 
 其余可选属性：`data-base-url`（默认从 script src 推导）、`data-width` / `data-height`（面板尺寸，默认 400×600）、`data-sandbox`（iframe sandbox 策略；跨域嵌入时自动加 `allow-scripts allow-forms allow-popups allow-modals allow-same-origin`）。
 
 ### 方式三：编程式 API
 
 ```html
-<script src="https://your-weknora.example.com/weknora-widget.js"></script>
+<script src="https://your-knowledge-one.example.com/knowledge-one-widget.js"></script>
 <script>
-  Knowledge One.init({
+  KnowledgeOne.init({
     channel: '渠道UUID',
-    tokenEndpoint: 'https://your-backend.example.com/weknora/embed-token', // 或 token: 'em_...'
+    tokenEndpoint: 'https://your-backend.example.com/knowledge-one/embed-token', // 或 token: 'em_...'
     position: 'bottom-right',
     primaryColor: '#07C05F',
     title: 'AI Assistant',
-    baseUrl: 'https://your-weknora.example.com',
+    baseUrl: 'https://your-knowledge-one.example.com',
   });
-  Knowledge One.setContext({ userId: 'u_123', page: location.pathname }); // 上下文随每次提问注入
-  Knowledge One.setLocale('en-US');
-  Knowledge One.openWithQuery('如何重置密码？');   // 打开面板并自动发送提问
-  Knowledge One.on('ready', () => console.log('widget ready'));
-  // 其他：Knowledge One.open() / close() / toggle() / destroy() / off(event, fn)
+  KnowledgeOne.setContext({ userId: 'u_123', page: location.pathname }); // 上下文随每次提问注入
+  KnowledgeOne.setLocale('en-US');
+  KnowledgeOne.openWithQuery('如何重置密码？');   // 打开面板并自动发送提问
+  KnowledgeOne.on('ready', () => console.log('widget ready'));
+  // 其他：KnowledgeOne.open() / close() / toggle() / destroy() / off(event, fn)
 </script>
 ```
 
@@ -77,7 +77,7 @@ publish token 只保存在业务后端，页面通过 `data-token-endpoint` 指�
 也可以不用 loader，直接内嵌 iframe（此时需要通过 URL/postMessage 提供 token，通常建议使用 loader）：
 
 ```html
-<iframe src="https://your-weknora.example.com/embed/渠道UUID"
+<iframe src="https://your-knowledge-one.example.com/embed/渠道UUID"
         width="400" height="600" style="border:none"></iframe>
 ```
 
@@ -85,8 +85,8 @@ publish token 只保存在业务后端，页面通过 `data-token-endpoint` 指�
 
 宿主页（loader）与 iframe 内嵌入页之间通过 `postMessage` 通信，双方都做严格的 Origin 校验（loader 只向推导出的 `embedOrigin` 发消息，绝不使用 `*`；嵌入页对首个可信消息做 origin 固定 —— 见 `frontend/src/composables/useEmbedBridge.ts`）：
 
-- 宿主 → iframe（`source: "weknora-host"`）：`provide_token`（下发 token）、`reset_identity`（注销/切换账号时立即清空当前访客视图与上下文）、`set_context`、`set_locale`、`open_with_query`；
-- iframe → 宿主（`source: "weknora-embed"`）：`ready`、`bootstrap_request`（请求 token）、`message_sent`、`message_received`。
+- 宿主 → iframe（`source: "knowledge-one-host"`）：`provide_token`（下发 token）、`reset_identity`（注销/切换账号时立即清空当前访客视图与上下文）、`set_context`、`set_locale`、`open_with_query`；
+- iframe → 宿主（`source: "knowledge-one-embed"`）：`ready`、`bootstrap_request`（请求 token）、`message_sent`、`message_received`。
 
 ## 本浏览器的对话历史
 
@@ -117,7 +117,7 @@ publish token 只保存在业务后端，页面通过 `data-token-endpoint` 指�
 
 ### 宿主来源与部署
 
-A 网站嵌入 B 的 Knowledge One 时，白名单填 A。标准 Nginx 使用 `/api/v1/embed-frame-policy` 获取渠道策略（无需 token，仅返回 CSP，不返回渠道配置），并在 `/embed/:channelId` 的 HTML 响应中设置 `frame-ancestors`；Lite 使用同一策略。该页面不缓存，策略获取失败时不返回嵌入 HTML。
+A 网站嵌入 B 的 Hermon Knowledge One 时，白名单填 A。标准 Nginx 使用 `/api/v1/embed-frame-policy` 获取渠道策略（无需 token，仅返回 CSP，不返回渠道配置），并在 `/embed/:channelId` 的 HTML 响应中设置 `frame-ancestors`；Lite 使用同一策略。该页面不缓存，策略获取失败时不返回嵌入 HTML。
 
 升级时，过去仅填 B 的渠道需改填实际宿主 A，并同时更新前后端。自定义反向代理需保留 CSP、原始 Host（含端口）、协议及 `Sec-Fetch-Site`。白名单限制浏览器嵌入，不能代替访客认证或阻止持有 token 的非浏览器客户端；此类访问控制使用安全模式和限流。
 
@@ -127,7 +127,7 @@ A 网站嵌入 B 的 Knowledge One 时，白名单填 A。标准 Nginx 使用 `/
 
 管理端通过 `frontend/public/config.js` 的 `window.__RUNTIME_CONFIG__.EMBED_BASE_URL` 指定 embed 源站，或使用构建期 `VITE_EMBED_BASE_URL`；留空则跟随当前页面 origin。修改后确认生成的 Widget/iframe 代码指向新地址。
 
-独立 Nginx server 只提供 `/embed/*`、`/weknora-widget.js`、`/assets/*` 和必要的后端代理，不挂管理端 `index.html`。保留标准 `frontend/nginx.conf` 中 `/embed/` 的 `auth_request`、内部 `/_embed-frame-policy` 和 CSP 响应头：获取策略失败时必须拒绝返回页面，网关/CDN 不应缓存或丢弃该策略。
+独立 Nginx server 只提供 `/embed/*`、`/knowledge-one-widget.js`、`/assets/*` 和必要的后端代理，不挂管理端 `index.html`。保留标准 `frontend/nginx.conf` 中 `/embed/` 的 `auth_request`、内部 `/_embed-frame-policy` 和 CSP 响应头：获取策略失败时必须拒绝返回页面，网关/CDN 不应缓存或丢弃该策略。
 
 白名单仍填写实际业务宿主 `https://shop.example.com`，安全模式 exchange 声明相同 Origin；不需要为正常同源聊天请求额外加入 embed 源站。Widget 在宿主与 embed 不同源时自动添加 iframe sandbox。验证时从实际宿主打开页面，检查 iframe、API、CSP 和生成代码，不能只在管理端预览。
 
@@ -161,7 +161,7 @@ Content-Type: application/json
 - **强身份绑定与独立命名空间**：`ems_` 在 Redis 中绑定 `(channel_id, visitor_id)`；服务端以 `EmbedUserPrincipal(tenantID, channelID, visitorID)`（`embed_user:<tenant>:<channel>:<visitor>`）作为会话属主与 MCP OAuth Principal，与匿名浏览器头 `embed_visitor:*` 完全隔离，并忽略浏览器侧任意伪造的 `X-Embed-Visitor` 请求头；
 - **严格隔离**：会话签名（v3 绑定访客签名）与数据库属主双校验，不同 `visitor_id` 之间、以及匿名令牌与绑定访客之间均不可互相读写或删除会话，也不会串用 `mcp_oauth_tokens`；
 - **历史恢复**：`GET /api/v1/embed/:channel_id/config` 会回传当前绑定令牌的 `visitor_id`，前端通过 `GET /api/v1/embed/:channel_id/sessions`（仅接受绑定访客的 `ems_` 令牌）拉取该访客在此渠道的历史会话与签名句柄，不再依赖浏览器 `localStorage`；
-- **SPA 注销 / 切换账号**：单页应用在注销或切换账号后调用 `await Knowledge One.refreshToken()`（或重新 `Knowledge One.init(...)`），挂件会先向 iframe 发送 `reset_identity` 立即清空上一用户的聊天视图与 `hostContext`，再拉取新 token 并等待新用户会话就绪。
+- **SPA 注销 / 切换账号**：单页应用在注销或切换账号后调用 `await KnowledgeOne.refreshToken()`（或重新 `KnowledgeOne.init(...)`），挂件会先向 iframe 发送 `reset_identity` 立即清空上一用户的聊天视图与 `hostContext`，再拉取新 token 并等待新用户会话就绪。
 
 ### 匿名会话建立
 
@@ -187,8 +187,8 @@ Content-Type: application/json
 
 安全与投递语义：
 
-- 配置了 `webhook_secret` 时附带签名头 `X-Knowledge One-Signature: sha256=<hex(HMAC-SHA256(secret, raw_body))>`；
-- URL 必须 HTTPS，出站请求走 SSRF 安全客户端（每次重定向重新校验，最多 5 跳），超时 5 秒，User-Agent 为 `Knowledge One-Embed-Webhook/1.0`；
+- 配置了 `webhook_secret` 时附带签名头 `X-KnowledgeOne-Signature: sha256=<hex(HMAC-SHA256(secret, raw_body))>`；
+- URL 必须 HTTPS，出站请求走 SSRF 安全客户端（每次重定向重新校验，最多 5 跳），超时 5 秒，User-Agent 为 `knowledge-one-Embed-Webhook/1.0`；
 - 异步 best-effort 投递，失败仅记录日志、**不重试**；
 - 前端也可通过 `POST /api/v1/embed/:channel_id/sessions/:session_id/events` 显式转发事件。
 
@@ -233,7 +233,7 @@ type EmbedChannel struct {
 | `name` | string | — | 渠道显示名称 |
 | `enabled` | bool | `true` | 渠道开关，关闭后所有公开接口拒绝访问 |
 | `agent_id` | string | `builtin-quick-answer` | 绑定的 Agent，决定知识库范围与对话能力 |
-| `allowed_origins` | string[] | — | **必填至少一项，填写嵌入宿主 A，不是 Knowledge One 地址 B**。支持三种形式：完整 `http(s)://` Origin（不含路径、查询参数）、子域名通配 `*.example.com`（只匹配子域，不含 `example.com` 本身；未写端口时匹配任意端口）、全通配 `*`（`GIN_MODE=release` 时拒绝保存，仅供开发） |
+| `allowed_origins` | string[] | — | **必填至少一项，填写嵌入宿主 A，不是 Hermon Knowledge One 地址 B**。支持三种形式：完整 `http(s)://` Origin（不含路径、查询参数）、子域名通配 `*.example.com`（只匹配子域，不含 `example.com` 本身；未写端口时匹配任意端口）、全通配 `*`（`GIN_MODE=release` 时拒绝保存，仅供开发） |
 | `welcome_message` | string | 空 | 打开挂件时的欢迎语 |
 | `rate_limit_per_minute` | int | `30` | 单 IP 每分钟请求上限 |
 | `rate_limit_per_day` | int | `10000` | 渠道级每日请求总量上限 |
@@ -301,17 +301,17 @@ embed := r.Group("/api/v1/embed/:channel_id", middleware.EmbedAuth(embedService,
 sequenceDiagram
     autonumber
     participant Visitor as "访客浏览器"
-    participant Host as "宿主页面 (weknora-widget.js)"
+    participant Host as "宿主页面 (knowledge-one-widget.js)"
     participant Backend as "业务后端 (安全模式可选)"
     participant Iframe as "嵌入页 SPA (/embed/:channel_id)"
-    participant API as "Knowledge One API (/api/v1/embed/:channel_id)"
+    participant API as "Hermon Knowledge One API (/api/v1/embed/:channel_id)"
     participant Webhook as "站长 Webhook"
 
     Visitor->>Host: 加载页面, script 标签自动初始化
     Host->>Iframe: 创建 iframe (悬浮面板)
     Iframe-->>Host: postMessage "bootstrap_request"
     alt 安全模式 (data-token-endpoint)
-        Host->>Backend: GET /weknora/embed-token
+        Host->>Backend: GET /knowledge-one/embed-token
         Backend->>API: POST /exchange (Authorization: Embed em_...)
         API-->>Backend: "{ session_token: ems_..., expires_in: 1800 }"
         Backend-->>Host: "{ token: ems_... }"
@@ -326,7 +326,7 @@ sequenceDiagram
     Note over Iframe: session id + sig 存入 localStorage
     Visitor->>Iframe: 输入问题
     Iframe->>API: POST /agent-chat/:session_id (X-Embed-Session: sig)
-    API-->>Webhook: 异步 POST message_sent (X-Knowledge One-Signature)
+    API-->>Webhook: 异步 POST message_sent (X-KnowledgeOne-Signature)
     API-->>Iframe: SSE 流式回复
     API-->>Webhook: 异步 POST message_received
     Iframe-->>Host: postMessage "message_received"
@@ -354,6 +354,6 @@ sequenceDiagram
 | 鉴权中间件 | `internal/middleware/embed_auth.go` |
 | 路由注册 | `internal/router/routes_agent.go`（`RegisterEmbedPublicRoutes` / `RegisterEmbedChannelRoutes` / 嵌入页 CSP 策略） |
 | 宿主来源规则 | `internal/embedpolicy/origin.go` |
-| 挂件加载器（SDK） | `frontend/public/weknora-widget.js` |
+| 挂件加载器（SDK） | `frontend/public/knowledge-one-widget.js` |
 | 嵌入页 SPA 入口 | `frontend/src/embed-main.ts`、`frontend/src/composables/useEmbedBridge.ts`、`useEmbedChatSession.ts` |
 | 数据库迁移 | `migrations/versioned/000060_embed_channels.up.sql` |

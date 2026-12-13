@@ -11,7 +11,7 @@ import (
 	"github.com/JohannesKaufmann/html-to-markdown/v2/plugin/base"
 	"github.com/JohannesKaufmann/html-to-markdown/v2/plugin/commonmark"
 	"github.com/JohannesKaufmann/html-to-markdown/v2/plugin/strikethrough"
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
 	"golang.org/x/net/html"
 )
 
@@ -78,7 +78,7 @@ func convertPageHTML(content string) (string, error) {
 			continue
 		}
 
-		marker := fmt.Sprintf("WEKNORACONFLUENCETABLE%dEND", len(tables))
+		marker := fmt.Sprintf("KNOWLEDGE_ONECONFLUENCETABLE%dEND", len(tables))
 		for strings.Contains(content, marker) {
 			marker += "X"
 		}

@@ -12,7 +12,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/hermonai/knowledge-one/internal/common/redislock"
+	"github.com/hermon/knowledge-one/internal/common/redislock"
 )
 
 const (
@@ -280,7 +280,7 @@ func (s *RedisSessionSandboxBindingStore) ReplaceTrafficTokenIfMatch(
 }
 
 // WithLifecycleLock serializes create, recover, replace, and delete transitions
-// across all WeKnora processes sharing Redis.
+// across all Hermon Knowledge One processes sharing Redis.
 func (s *RedisSessionSandboxBindingStore) WithLifecycleLock(
 	ctx context.Context,
 	key SessionSandboxKey,
@@ -331,7 +331,7 @@ func (s *RedisSessionSandboxBindingStore) listTenantBindingKeys(
 	tenantID uint64,
 ) ([]SessionSandboxKey, error) {
 	prefix := fmt.Sprintf(
-		"weknora:sandbox:session:{%s:%d:", s.namespace, tenantID,
+		"knowledge-one:sandbox:session:{%s:%d:", s.namespace, tenantID,
 	)
 	const suffix = "}:binding"
 	pattern := escapeRedisGlob(prefix) + "*" + suffix
@@ -646,9 +646,9 @@ func (s *RedisSessionSandboxBindingStore) renewRewindLock(
 // carry the allocation digest, which already includes the namespace.
 func (s *RedisSessionSandboxBindingStore) keyBase(key SessionSandboxKey) string {
 	if key.IsUserScoped() {
-		return "weknora:sandbox:user:{" + key.User.Digest(s.namespace) + "}"
+		return "knowledge-one:sandbox:user:{" + key.User.Digest(s.namespace) + "}"
 	}
-	return "weknora:sandbox:session:{" + s.hashTag(key) + "}"
+	return "knowledge-one:sandbox:session:{" + s.hashTag(key) + "}"
 }
 
 func (s *RedisSessionSandboxBindingStore) bindingKey(key SessionSandboxKey) string {
@@ -672,11 +672,11 @@ var (
 
 func validateRedisNamespace(namespace string) error {
 	if strings.ContainsAny(namespace, "{}") {
-		return errors.New("WEKNORA_REDIS_NAMESPACE must not contain braces")
+		return errors.New("KNOWLEDGE_ONE_REDIS_NAMESPACE must not contain braces")
 	}
 	for _, r := range namespace {
 		if unicode.IsControl(r) {
-			return errors.New("WEKNORA_REDIS_NAMESPACE must not contain control characters")
+			return errors.New("KNOWLEDGE_ONE_REDIS_NAMESPACE must not contain control characters")
 		}
 	}
 	return nil

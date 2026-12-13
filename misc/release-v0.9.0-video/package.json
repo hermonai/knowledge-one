@@ -1,9 +1,9 @@
 {
-  "name": "weknora-v090-motion",
+  "name": "knowledge-one-v090-motion",
   "version": "0.9.0",
   "private": true,
   "type": "module",
-  "description": "Hand-authored HTML product animation for WeKnora v0.9.0. No screen captures or music.",
+  "description": "Hand-authored HTML product animation for Hermon Knowledge One v0.9.0. No screen captures or music.",
   "scripts": {
     "stills": "node release-film/render.mjs stills",
     "draft": "node release-film/render.mjs draft",

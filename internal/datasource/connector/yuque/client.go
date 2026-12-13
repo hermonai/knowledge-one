@@ -12,14 +12,14 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 const (
 	defaultTimeout  = 30 * time.Second
 	defaultPageSize = 100
-	userAgent       = "WeKnora-Yuque-Connector/1.0"
+	userAgent       = "knowledge-one-Yuque-Connector/1.0"
 
 	// maxJSONResponseBytes bounds every API response body. Listings and document
 	// payloads are small; a larger body means a broken or hostile server.

@@ -14,13 +14,13 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/application/service/sandboxalloc"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/application/service/sandboxalloc"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox/admission"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // userDeleteSessionID is a canonical UUID. Place refuses user mode for any
@@ -145,7 +145,7 @@ func newUserDeleteFixture(t *testing.T, mode string, retireErr error) *userDelet
 	if retireErr != nil {
 		repo = retireErrorRepo{SandboxAllocationRepository: repo, err: retireErr}
 	}
-	alloc := sandboxalloc.New(repo, allocationModeConfig(mode), repository.NewSessionRepository(db), "weknora")
+	alloc := sandboxalloc.New(repo, allocationModeConfig(mode), repository.NewSessionRepository(db), "knowledge-one")
 	ops := &recordingUserMachine{t: t, rejectDestroy: mode == "user" && retireErr == nil}
 	resolver := stubSandboxResolver{mgr: ops}
 	svc := &sessionService{
@@ -284,7 +284,7 @@ func TestUserMachineReclaimCommitsWithRealManagerAndRepository(t *testing.T) {
 			mgr, err := sandbox.NewSessionBoundManager(sandbox.SessionBoundManagerConfig{
 				Config: cfg, Client: client, Store: sandbox.NewMemorySessionSandboxBindingStore(),
 				Checker: alwaysExistsChecker{}, SkipHealthProbe: true,
-				ConfigID: "cfg-a", ConfigTenantID: 7, Namespace: "weknora",
+				ConfigID: "cfg-a", ConfigTenantID: 7, Namespace: "knowledge-one",
 				Allocations: f.alloc, Admission: admission.NewMemory(),
 			})
 			require.NoError(t, err)
@@ -345,7 +345,7 @@ func TestBatchDeleteSessionsReleasesUserModeAndStillDestroysSessionMode(t *testi
 	// Place the per-session row through a session-mode allocator that shares
 	// the repository. The cleaner keeps the user-mode service it was built with.
 	legacy := sandboxalloc.New(f.alloc.Repo(), allocationModeConfig("session"),
-		repository.NewSessionRepository(f.db), "weknora")
+		repository.NewSessionRepository(f.db), "knowledge-one")
 	require.NoError(t, f.db.Session(&gorm.Session{SkipHooks: true}).Create(&types.Session{
 		ID: "s-1", TenantID: 7, UserID: "u-1", Title: "legacy", OwnerAuthSource: types.AuthSourceWeb,
 	}).Error)

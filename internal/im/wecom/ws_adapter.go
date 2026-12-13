@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/logger"
 	"github.com/gin-gonic/gin"
 )
 

@@ -5,7 +5,7 @@
 // treats the authoritative session→sandbox binding as external state that
 // lives in SessionSandboxBindingStore (Redis in production, memory in tests
 // and single-process deployments). This makes the manager provider-neutral
-// (Cube , E2B) and multi-instance safe: two WeKnora processes
+// (Cube , E2B) and multi-instance safe: two Hermon Knowledge One processes
 // concurrently servicing the same session never allocate duplicate sandboxes,
 // and a restart never loses the session's remote resource.
 //
@@ -37,12 +37,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/common/redislock"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermonai/knowledge-one/internal/sandbox/workspace"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/common/redislock"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/sandbox/admission"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/sandbox/workspace"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // SessionInputRoot is reserved for durable user attachments restored from
@@ -55,21 +55,21 @@ const SessionInputRoot = workspace.InputDir
 // do not depend on the template user being able to mkdir under /workspace.
 const SessionOutputRoot = workspace.OutputDir
 
-// skillOutputEnvVar matches the skills manager's WEKNORA_SKILL_OUTPUT_DIR.
-const skillOutputEnvVar = "WEKNORA_SKILL_OUTPUT_DIR"
+// skillOutputEnvVar matches the skills manager's KNOWLEDGE_ONE_SKILL_OUTPUT_DIR.
+const skillOutputEnvVar = "KNOWLEDGE_ONE_SKILL_OUTPUT_DIR"
 
-// sessionInputEnvVar matches the skills manager's WEKNORA_SESSION_INPUT_DIR.
+// sessionInputEnvVar matches the skills manager's KNOWLEDGE_ONE_SESSION_INPUT_DIR.
 // Both names are injected into the sandbox environment itself, not only into
 // the skill-script Execute call, so an agent exploring with shell_exec reads
 // the same paths the skills framework uses.
-const sessionInputEnvVar = "WEKNORA_SESSION_INPUT_DIR"
+const sessionInputEnvVar = "KNOWLEDGE_ONE_SESSION_INPUT_DIR"
 
 // Injected into every exec so the agent-browser wrapper can isolate one
 // session from the others on a shared machine. Set last: neither config nor
 // model-supplied env may redirect them.
 const (
-	sessionIDEnvVar   = "WEKNORA_SESSION_ID"
-	browserRootEnvVar = "WEKNORA_BROWSER_ROOT"
+	sessionIDEnvVar   = "KNOWLEDGE_ONE_SESSION_ID"
+	browserRootEnvVar = "KNOWLEDGE_ONE_BROWSER_ROOT"
 )
 
 // SessionWorkspaceRoot is the writable workspace root inside remote sandboxes.
@@ -486,7 +486,7 @@ func withWorkspaceEnvDefaults(env map[string]string) map[string]string {
 }
 
 // executionOutputDir resolves the artifact directory for this Execute call.
-// It prefers WEKNORA_SKILL_OUTPUT_DIR from cfg.Env when the path stays under
+// It prefers KNOWLEDGE_ONE_SKILL_OUTPUT_DIR from cfg.Env when the path stays under
 // SessionWorkspaceRoot; otherwise it falls back to SessionOutputRoot.
 func executionOutputDir(cfg *ExecuteConfig) string {
 	if cfg != nil && cfg.Env != nil {
@@ -779,7 +779,7 @@ func (m *SessionBoundManager) WriteSessionWorkspaceFiles(
 	parents := make(map[string]struct{}, len(files))
 	for _, file := range files {
 		// Session mode keeps the historical cleaner, which is pinned to
-		// /workspace and ignores a host WEKNORA_SKILL_OUTPUT_DIR overlay.
+		// /workspace and ignores a host KNOWLEDGE_ONE_SKILL_OUTPUT_DIR overlay.
 		clean, err := cleanSessionWorkspaceWritePath(file.Path)
 		if sc.user {
 			clean, err = workspace.CleanWriteFileIn(sc.layout, file.Path)
@@ -1045,7 +1045,7 @@ func (m *SessionBoundManager) ExecShellCommand(
 
 // ExecShellCommandWithOptions runs a shell command with install-only options.
 // Fallback is explicitly refused so even privileged installer calls never
-// escape onto the WeKnora host machine.
+// escape onto the Hermon Knowledge One host machine.
 func (m *SessionBoundManager) ExecShellCommandWithOptions(
 	ctx context.Context,
 	sessionID string,
@@ -1229,7 +1229,7 @@ func (m *SessionBoundManager) SessionInstallShellExecutor() SessionInstallShellE
 }
 
 // SessionWorkspaceLayout reports where sessionID's files live. A session-owned
-// machine keeps the /workspace contract (a validated WEKNORA_SKILL_OUTPUT_DIR
+// machine keeps the /workspace contract (a validated KNOWLEDGE_ONE_SKILL_OUTPUT_DIR
 // overlays OutputDir). A shared machine reports that session's directory.
 // Lookups do not admit and do not require a tenant: tool descriptions call
 // this before any provider operation.
@@ -1532,7 +1532,7 @@ var _ SessionDesktopPromptReporter = (*SessionBoundManager)(nil)
 
 // Cleanup marks the manager closed. Session sandboxes are not force-deleted
 // here: their lifecycle is authoritative in the binding store and would
-// leak to any other WeKnora replica if this replica reaped them on shutdown.
+// leak to any other Hermon Knowledge One replica if this replica reaped them on shutdown.
 // Providers reclaim idle sandboxes via their own timeout/pause policies.
 func (m *SessionBoundManager) Cleanup(_ context.Context) error {
 	if m == nil {
@@ -1714,7 +1714,7 @@ type forkSnapshotCreator interface {
 }
 
 // createForkOrProviderSnapshot uses a fork-specific commit when the client
-// has one (Docker's weknora-fork/ namespace). Cube and E2B have no extra
+// has one (Docker's knowledge-one-fork/ namespace). Cube and E2B have no extra
 // namespace, so they keep using CreateSnapshot.
 func createForkOrProviderSnapshot(
 	ctx context.Context,
@@ -2367,7 +2367,7 @@ func (m *SessionBoundManager) DeleteSessionWorkspaces(
 	// Refuse a symlinked parent instead of following it: an agent on this
 	// machine runs as root and may have replaced one.
 	script := `set -eu
-for p in /workspace /workspace/sessions /var/lib/weknora /var/lib/weknora/sessions; do
+for p in /workspace /workspace/sessions /var/lib/knowledge-one /var/lib/knowledge-one/sessions; do
   if [ -L "$p" ]; then echo "refusing to clean through symlinked $p" >&2; exit 4; fi
 done
 for t in ` + strings.Join(targets, " ") + `; do
@@ -2437,8 +2437,8 @@ func withSessionEnv(env map[string]string, layout WorkspaceLayout) map[string]st
 // already holds and refreshes that seat's idleness clock (mtime), so a
 // session that nobody watches never pays for a screen. A missing wk-display
 // (older image, local shell) leaves the command untouched.
-const sessionDisplayPrefix = `if command -v wk-display >/dev/null 2>&1 && [ -n "${WEKNORA_SESSION_ID:-}" ]; then
-  _wk_seat=$(wk-display where "$WEKNORA_SESSION_ID" 2>/dev/null) || true
+const sessionDisplayPrefix = `if command -v wk-display >/dev/null 2>&1 && [ -n "${KNOWLEDGE_ONE_SESSION_ID:-}" ]; then
+  _wk_seat=$(wk-display where "$KNOWLEDGE_ONE_SESSION_ID" 2>/dev/null) || true
   case "${_wk_seat:-}" in
     ''|*[!0-9]*) unset DISPLAY WK_SEAT ;;
     *) export DISPLAY=":$_wk_seat" WK_SEAT="$_wk_seat" ;;
@@ -2471,7 +2471,7 @@ func withBrowserEnv(env map[string]string, sessionID string, layout WorkspaceLay
 
 // userScriptDir is where an uploaded skill script lands on a shared machine.
 func userScriptDir(layout WorkspaceLayout) string {
-	return path.Join(layout.Root, ".weknora", "scripts")
+	return path.Join(layout.Root, ".knowledge-one", "scripts")
 }
 
 // sessionKey resolves the tenant-scoped binding key. Tenant ID comes from the
@@ -2770,12 +2770,12 @@ SRC_GIT=%s
 DST_TREE=%s
 DST_GIT=%s
 SHA=%s
-for p in /workspace /workspace/sessions /var/lib/weknora /var/lib/weknora/sessions; do
+for p in /workspace /workspace/sessions /var/lib/knowledge-one /var/lib/knowledge-one/sessions; do
   if [ -L "$p" ]; then echo "refusing symlinked $p" >&2; exit 4; fi
 done
 if [ -e "$DST_TREE" ] || [ -e "$DST_GIT" ]; then echo "fork target exists" >&2; exit 5; fi
-mkdir -p /var/lib/weknora/sessions /workspace/sessions
-tmp=$(mktemp -d /var/lib/weknora/sessions/.fork.XXXXXX)
+mkdir -p /var/lib/knowledge-one/sessions /workspace/sessions
+tmp=$(mktemp -d /var/lib/knowledge-one/sessions/.fork.XXXXXX)
 trap 'rm -rf -- "$tmp"' EXIT
 g() { git -c safe.directory='*' -c core.hooksPath=/dev/null "$@"; }
 g --git-dir="$SRC_GIT" cat-file -e "$SHA^{commit}"
@@ -2786,8 +2786,8 @@ g init -q --bare "$tmp/repo.git"
 g -c uploadpack.allowAnySHA1InWant=true --git-dir="$tmp/repo.git" fetch -q --no-tags "$SRC_GIT" "$SHA:refs/heads/main"
 g --git-dir="$tmp/repo.git" symbolic-ref HEAD refs/heads/main
 g --git-dir="$tmp/repo.git" config core.bare false
-g --git-dir="$tmp/repo.git" config user.email agent@weknora.local
-g --git-dir="$tmp/repo.git" config user.name 'WeKnora Agent'
+g --git-dir="$tmp/repo.git" config user.email agent@knowledge-one.local
+g --git-dir="$tmp/repo.git" config user.name 'Hermon Knowledge One Agent'
 mkdir -p "$tmp/tree"
 g --git-dir="$tmp/repo.git" --work-tree="$tmp/tree" checkout -q -f main
 mkdir -p "$tmp/tree/input" "$tmp/tree/output"
@@ -2817,7 +2817,7 @@ func (f *workspaceFork) Remove(targetSessionID string) error {
 		return err
 	}
 	_, err = f.run(fmt.Sprintf(`set -eu
-for p in /workspace /workspace/sessions /var/lib/weknora /var/lib/weknora/sessions; do
+for p in /workspace /workspace/sessions /var/lib/knowledge-one /var/lib/knowledge-one/sessions; do
   if [ -L "$p" ]; then echo "refusing symlinked $p" >&2; exit 4; fi
 done
 rm -rf -- %s %s`, ShellQuote(target.Root), ShellQuote(target.GitDir)))
@@ -2836,7 +2836,7 @@ var (
 )
 
 // PermissiveSessionExistenceChecker accepts every session. It is safe in
-// deployments where WeKnora's own DestroySession is the only session-delete
+// deployments where Hermon Knowledge One's own DestroySession is the only session-delete
 // path (single-process memory binding store); the Redis-authoritative
 // deployment must inject a real checker consulting the session repository.
 type PermissiveSessionExistenceChecker struct{}

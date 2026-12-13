@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Compile-time proof that *Connector satisfies the datasource.Connector interface.
@@ -275,7 +275,7 @@ func (c *Connector) walk(
 				// (existing docs) or drop it (new docs), so the next incremental
 				// sync re-fetches the doc once the endpoint recovers. Acking before
 				// the fetch succeeded made the doc silently skipped by every later
-				// incremental sync (Tencent/WeKnora#3690). The doc stays in
+				// incremental sync (hermon/knowledge-one#3690). The doc stays in
 				// currentDocs, so deletion detection is unaffected.
 				if prev != nil && prev.BookDocTimes != nil {
 					newCursor.BookDocTimes[bookIDStr][docIDStr] = prev.BookDocTimes[bookIDStr][docIDStr]

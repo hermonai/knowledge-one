@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	docs "github.com/hermonai/knowledge-one/docs"
+	docs "github.com/hermon/knowledge-one/docs"
 	"github.com/swaggo/swag"
 	"github.com/swaggo/swag/gen"
 )

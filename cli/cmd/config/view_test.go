@@ -7,10 +7,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/config"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/config"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 type viewEnvelope struct {
@@ -101,7 +101,7 @@ func networkFreeFactory(t *testing.T) *cmdutil.Factory {
 	return f
 }
 
-// TestConfigView_EnvCredentialSurfaced: when WEKNORA_API_KEY + WEKNORA_HOST are
+// TestConfigView_EnvCredentialSurfaced: when KNOWLEDGE_ONE_API_KEY + KNOWLEDGE_ONE_HOST are
 // set, config view reports the env override (auth_source + the env host), not
 // the bypassed config profile's host.
 func TestConfigView_EnvCredentialSurfaced(t *testing.T) {
@@ -111,10 +111,10 @@ func TestConfigView_EnvCredentialSurfaced(t *testing.T) {
 		Profiles:       map[string]config.Profile{"prod": {Host: "https://configured.example.com"}},
 	}
 	require.NoError(t, config.Save(cfg))
-	t.Setenv("WEKNORA_API_KEY", "sk-test")
-	t.Setenv("WEKNORA_HOST", "https://env-override.example.com")
+	t.Setenv("KNOWLEDGE_ONE_API_KEY", "sk-test")
+	t.Setenv("KNOWLEDGE_ONE_HOST", "https://env-override.example.com")
 
 	env := runViewJSON(t, networkFreeFactory(t))
-	assert.Contains(t, env.Data.AuthSource, "WEKNORA_API_KEY env")
+	assert.Contains(t, env.Data.AuthSource, "KNOWLEDGE_ONE_API_KEY env")
 	assert.Equal(t, "https://env-override.example.com", env.Data.Host, "host must be the env override, not the profile host")
 }

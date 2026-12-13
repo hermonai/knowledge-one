@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hermonai/knowledge-one/cli/internal/secrets"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/secrets"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // Refresher is the narrow SDK surface RefreshAndPersist depends on.

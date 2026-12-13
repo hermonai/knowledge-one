@@ -6,8 +6,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // imageQuerySearchKBService serves both text and image query embeddings and

@@ -22,7 +22,7 @@ import (
 
 	"golang.org/x/net/http/httpproxy"
 
-	"github.com/hermonai/knowledge-one/internal/ipclass"
+	"github.com/hermon/knowledge-one/internal/ipclass"
 )
 
 // XSS 防护相关正则表达式
@@ -846,7 +846,7 @@ func SSRFSafeGRPCDialer(ctx context.Context, addr string) (net.Conn, error) {
 // if a dial takes longer than this, the remote service is effectively
 // unavailable and the caller (e.g. the VLM/LLM client) can surface the error
 // immediately instead of letting the UI show a misleading "thinking" state.
-// Defaults to 5s and is tuned via WEKNORA_OUTBOUND_DIAL_TIMEOUT in
+// Defaults to 5s and is tuned via KNOWLEDGE_ONE_OUTBOUND_DIAL_TIMEOUT in
 // config.LoadConfig. Stored as nanoseconds so it can be swapped atomically.
 var outboundDialTimeoutNanos atomic.Int64
 

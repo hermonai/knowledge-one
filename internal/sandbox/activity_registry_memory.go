@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // MemoryActivityRegistry shares the binding store's background leases and lock,

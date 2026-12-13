@@ -1,8 +1,8 @@
 package sandboxalloc
 
 import (
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // ToEntity converts an assignment into its row, and for a user-mode one the

@@ -5,7 +5,7 @@
 // Its boundaries are deliberate:
 //   - UUIDs, wiki slugs, URLs, and resource:// handles are durable identities.
 //   - kb://N, doc://N, chunk://N, url://N, iN, res://NNNN and ref-N values are
-//     temporary model handles; weknora:// URIs are their durable text form.
+//     temporary model handles; knowledge-one:// URIs are their durable text form.
 //   - temporary handles are never persisted or accepted outside their registry.
 //   - every model response is decoded before tools, storage, or UI consume it.
 package modelcontext
@@ -16,9 +16,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 const (

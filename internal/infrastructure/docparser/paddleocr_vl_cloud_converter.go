@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 const (
@@ -22,7 +22,7 @@ const (
 	paddleOCRVLCloudDefaultModel   = "PaddleOCR-VL-1.6"
 	paddleOCRVLCloudPollInterval   = 5 * time.Second
 	// paddleOCRVLCloudTimeout bounds the multipart submit upload and how long
-	// one job is polled; WEKNORA_PADDLEOCR_VL_CLOUD_TIMEOUT overrides both,
+	// one job is polled; KNOWLEDGE_ONE_PADDLEOCR_VL_CLOUD_TIMEOUT overrides both,
 	// mirroring the self-hosted readers whose configured timeout also bounds
 	// the upload request that carries the file bytes.
 	paddleOCRVLCloudTimeout = 600 * time.Second
@@ -51,7 +51,7 @@ func NewPaddleOCRVLCloudReader(overrides map[string]string) *PaddleOCRVLCloudRea
 		model:        stringOr(overrides["paddleocr_vl_cloud_model"], paddleOCRVLCloudDefaultModel),
 		useSeal:      parseBoolOr(overrides["paddleocr_vl_cloud_use_seal_recognition"], true),
 		useChart:     parseBoolOr(overrides["paddleocr_vl_cloud_use_chart_recognition"], false),
-		timeout:      requestTimeoutFromEnv("WEKNORA_PADDLEOCR_VL_CLOUD_TIMEOUT", paddleOCRVLCloudTimeout),
+		timeout:      requestTimeoutFromEnv("KNOWLEDGE_ONE_PADDLEOCR_VL_CLOUD_TIMEOUT", paddleOCRVLCloudTimeout),
 		pollInterval: paddleOCRVLCloudPollInterval,
 	}
 }

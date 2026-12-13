@@ -7,7 +7,7 @@ LANGUAGE plpgsql AS $$
 BEGIN
     PERFORM pg_advisory_xact_lock_shared(
         hashtextextended(
-            'weknora:wiki-source-attempt:' || TG_RELID::text || ':' || NEW.knowledge_id,
+            'knowledge-one:wiki-source-attempt:' || TG_RELID::text || ':' || NEW.knowledge_id,
             0
         )
     );

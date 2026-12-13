@@ -8,9 +8,9 @@ import (
 
 	"github.com/panjf2000/ants/v2"
 
-	"github.com/hermonai/knowledge-one/internal/models/embedding"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/models/embedding"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // recordingEmbedder is a provider that records the size of every request it

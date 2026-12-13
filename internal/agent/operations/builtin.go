@@ -3,7 +3,7 @@ package operations
 import (
 	"sync"
 
-	docs "github.com/hermonai/knowledge-one/docs"
+	docs "github.com/hermon/knowledge-one/docs"
 )
 
 var (

@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/postgres"
@@ -22,9 +22,9 @@ import (
 // zone. A naive TIMESTAMP column drops that offset on write and returns a
 // value shifted by it.
 func TestPostgresMCPOAuthTimesKeepTheInstant(t *testing.T) {
-	dsn := os.Getenv("WEKNORA_MIGRATION_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("set WEKNORA_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
+		t.Skip("set KNOWLEDGE_ONE_MIGRATION_TEST_POSTGRES_DSN to run PostgreSQL migration tests")
 	}
 	chdirAndRestore(t, sqliteRepoRoot(t))
 	require.NoError(t, RunMigrationsWithOptions(dsn, MigrationOptions{}))

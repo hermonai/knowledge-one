@@ -3,7 +3,7 @@ package service
 import (
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/searchutil"
+	"github.com/hermon/knowledge-one/internal/searchutil"
 )
 
 // Fuzzy slug resolution: rescue LLM-generated `[[slug|display]]` links

@@ -5,9 +5,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/config"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/config"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
 )
 
 // profileUseFields enumerates fields surfaced for `--format json` discovery on

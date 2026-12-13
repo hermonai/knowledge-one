@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // skillPythonVerifier is the source of the in-sandbox Python checker. It is
@@ -247,8 +247,8 @@ func (s *TenantSkillService) execVerify(
 			WorkDir: sandbox.SessionWorkspaceRoot,
 			Timeout: installCommandTimeout,
 			Env: map[string]string{
-				"WEKNORA_SKILL_DIR":        skillDir,
-				"WEKNORA_SKILL_OUTPUT_DIR": sandbox.SessionOutputRoot,
+				"KNOWLEDGE_ONE_SKILL_DIR":        skillDir,
+				"KNOWLEDGE_ONE_SKILL_OUTPUT_DIR": sandbox.SessionOutputRoot,
 			},
 		})
 	if err != nil {

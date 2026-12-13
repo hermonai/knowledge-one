@@ -116,8 +116,8 @@ function installBrowserEnv(onFetch: (url: string, init?: RequestInit) => Promise
     configurable: true,
     value: {
       getItem(key: string) {
-        if (key === 'weknora_token') return 'jwt-token'
-        if (key === 'weknora_selected_tenant_id') return '10006'
+        if (key === 'knowledge_one_token') return 'jwt-token'
+        if (key === 'knowledge_one_selected_tenant_id') return '10006'
         return null
       },
     },

@@ -20,8 +20,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/im"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // QRCodeResult holds the result of requesting a login QR code.

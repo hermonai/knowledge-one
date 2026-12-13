@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"time"
 
-	sdk "github.com/hermonai/knowledge-one/client"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // Info is the cached server version snapshot.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
 )
 
 func TestParseModeChangeRefetchesExistingDocument(t *testing.T) {

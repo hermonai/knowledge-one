@@ -12,12 +12,12 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/config"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/projectlink"
-	"github.com/hermonai/knowledge-one/cli/internal/prompt"
-	"github.com/hermonai/knowledge-one/cli/internal/secrets"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/config"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/projectlink"
+	"github.com/hermon/knowledge-one/cli/internal/prompt"
+	"github.com/hermon/knowledge-one/cli/internal/secrets"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // Factory is the dependency container injected at command construction. Each
@@ -39,7 +39,7 @@ import (
 // iostreams.IO. The bar to add a new closure is at least 2 commands sharing the
 // same dependency; resist factory bloat.
 //
-// Client returns a *sdk.Client (the WeKnora SDK). Commands that want narrow
+// Client returns a *sdk.Client (the Hermon Knowledge One SDK). Commands that want narrow
 // service interfaces declare them in their own files and let the real SDK
 // satisfy them implicitly via duck typing.
 type Factory struct {
@@ -114,8 +114,8 @@ func New() *Factory {
 // credentials are available so the user gets the right hint to run
 // `kni auth login`.
 func buildClient(f *Factory) (*sdk.Client, error) {
-	// Env-credential injection: WEKNORA_TOKEN (bearer) or WEKNORA_API_KEY, with
-	// WEKNORA_HOST (or the active profile's host), builds an ephemeral client
+	// Env-credential injection: KNOWLEDGE_ONE_TOKEN (bearer) or KNOWLEDGE_ONE_API_KEY, with
+	// KNOWLEDGE_ONE_HOST (or the active profile's host), builds an ephemeral client
 	// that bypasses config.yaml + the keyring — the stateless headless / CI /
 	// agent path (no disk writes, no `auth login`).
 	if c, handled, err := buildClientFromEnv(f); handled {
@@ -132,13 +132,13 @@ func buildClient(f *Factory) (*sdk.Client, error) {
 		// an active profile) — an agent that execs retry_argv would loop. Point
 		// hint + retry_argv at the real first step: create a profile.
 		return nil, NewError(CodeAuthUnauthenticated, "no profile configured").
-			WithHint("add one first: `kni profile add <name> --host <url> --use`, then `kni auth login` (or set WEKNORA_API_KEY + WEKNORA_HOST for headless use)").
+			WithHint("add one first: `kni profile add <name> --host <url> --use`, then `kni auth login` (or set KNOWLEDGE_ONE_API_KEY + KNOWLEDGE_ONE_HOST for headless use)").
 			WithRetryArgv([]string{"kni", "profile", "add", "--help"})
 	}
 	prof, ok := cfg.Profiles[profileName]
 	if !ok {
 		// If the user explicitly overrode the profile (via --profile flag or
-		// WEKNORA_PROFILE env), it's a bad argument - not a corrupt config file.
+		// KNOWLEDGE_ONE_PROFILE env), it's a bad argument - not a corrupt config file.
 		// The destructive "remove config.yaml" hint would be catastrophic for a typo.
 		if f.ProfileOverride != "" {
 			return nil, NewError(CodeInputInvalidArgument,
@@ -203,39 +203,39 @@ func buildClient(f *Factory) (*sdk.Client, error) {
 
 // EnvCredential reports whether stateless env credentials are in effect and
 // which kind. Used by `auth status` / `config view` so their host / profile
-// output reflects that the env credential (and WEKNORA_HOST) — not the config
+// output reflects that the env credential (and KNOWLEDGE_ONE_HOST) — not the config
 // profile — is what actually authenticated the client. Mirrors buildClientFromEnv's
-// precedence (WEKNORA_TOKEN wins over WEKNORA_API_KEY).
+// precedence (KNOWLEDGE_ONE_TOKEN wins over KNOWLEDGE_ONE_API_KEY).
 func EnvCredential() (active bool, kind string) {
-	if strings.TrimSpace(os.Getenv("WEKNORA_TOKEN")) != "" {
-		return true, "WEKNORA_TOKEN"
+	if strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_TOKEN")) != "" {
+		return true, "KNOWLEDGE_ONE_TOKEN"
 	}
-	if strings.TrimSpace(os.Getenv("WEKNORA_API_KEY")) != "" {
-		return true, "WEKNORA_API_KEY"
+	if strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_API_KEY")) != "" {
+		return true, "KNOWLEDGE_ONE_API_KEY"
 	}
 	return false, ""
 }
 
-// buildClientFromEnv builds an ephemeral SDK client from WEKNORA_TOKEN (bearer
-// JWT) or WEKNORA_API_KEY when either is set, bypassing config.yaml + the
+// buildClientFromEnv builds an ephemeral SDK client from KNOWLEDGE_ONE_TOKEN (bearer
+// JWT) or KNOWLEDGE_ONE_API_KEY when either is set, bypassing config.yaml + the
 // keyring entirely — the stateless path for headless / CI / agent use. Returns
 // handled=false (fall through to the profile path) when neither var is set.
 //
-// Host resolution: WEKNORA_HOST, else the active profile's host (so env creds
+// Host resolution: KNOWLEDGE_ONE_HOST, else the active profile's host (so env creds
 // can target an already-configured host without re-specifying it). When a token
 // is supplied, no 401→refresh transport is attached — env creds are ephemeral,
-// so a 401 propagates for the caller to supply a fresh token. WEKNORA_TOKEN
-// wins over WEKNORA_API_KEY if both are set.
+// so a 401 propagates for the caller to supply a fresh token. KNOWLEDGE_ONE_TOKEN
+// wins over KNOWLEDGE_ONE_API_KEY if both are set.
 func buildClientFromEnv(f *Factory) (client *sdk.Client, handled bool, err error) {
-	token := strings.TrimSpace(os.Getenv("WEKNORA_TOKEN"))
-	apiKey := strings.TrimSpace(os.Getenv("WEKNORA_API_KEY"))
+	token := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_TOKEN"))
+	apiKey := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_API_KEY"))
 	if token == "" && apiKey == "" {
 		return nil, false, nil
 	}
-	host := strings.TrimSpace(os.Getenv("WEKNORA_HOST"))
+	host := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_HOST"))
 	if host == "" {
 		// Best-effort fallback to the active profile's host; ignore config
-		// errors so env creds + WEKNORA_HOST stay usable with no config at all.
+		// errors so env creds + KNOWLEDGE_ONE_HOST stay usable with no config at all.
 		if cfg, cerr := f.Config(); cerr == nil && cfg != nil {
 			if prof, ok := cfg.Profiles[cfg.CurrentProfile]; ok {
 				host = prof.Host
@@ -244,8 +244,8 @@ func buildClientFromEnv(f *Factory) (client *sdk.Client, handled bool, err error
 	}
 	if host == "" {
 		return nil, true, NewError(CodeInputInvalidArgument,
-			"WEKNORA_TOKEN / WEKNORA_API_KEY is set but no host is available").
-			WithHint("set WEKNORA_HOST (e.g. https://kb.example.com) or configure a profile host")
+			"KNOWLEDGE_ONE_TOKEN / KNOWLEDGE_ONE_API_KEY is set but no host is available").
+			WithHint("set KNOWLEDGE_ONE_HOST (e.g. https://kb.example.com) or configure a profile host")
 	}
 	if token != "" {
 		return sdk.NewClient(host, sdk.WithBearerToken(token)), true, nil
@@ -273,8 +273,8 @@ func AddIgnoredKBFlag(cmd *cobra.Command) {
 // 4-level fallback chain (highest to lowest):
 //  1. --kb flag (kb_<...> id passed through; anything else resolved via
 //     ListKnowledgeBases as a name → id lookup)
-//  2. WEKNORA_KB_ID env (always an explicit id)
-//  3. .weknora/project.yaml (walk-up from cwd)
+//  2. KNOWLEDGE_ONE_KB_ID env (always an explicit id)
+//  3. .knowledge-one/project.yaml (walk-up from cwd)
 //  4. error: kb required
 func (f *Factory) ResolveKB(cmd *cobra.Command) (string, error) {
 	if v, _ := cmd.Flags().GetString("kb"); v != "" {
@@ -304,10 +304,10 @@ func (f *Factory) ResolveKBLocal(cmd *cobra.Command) (string, error) {
 
 // resolveKBFromEnvOrLink is the shared fallback tail of ResolveKB /
 // ResolveKBLocal (which differ only in how they treat the --kb flag): it reads
-// WEKNORA_KB_ID, then the walk-up .weknora/project.yaml link, and returns
+// KNOWLEDGE_ONE_KB_ID, then the walk-up .knowledge-one/project.yaml link, and returns
 // CodeKBIDRequired when neither is set. Never calls the SDK.
 func (f *Factory) resolveKBFromEnvOrLink() (string, error) {
-	if v := os.Getenv("WEKNORA_KB_ID"); v != "" {
+	if v := os.Getenv("KNOWLEDGE_ONE_KB_ID"); v != "" {
 		return v, nil
 	}
 	cwd, err := os.Getwd()
@@ -325,7 +325,7 @@ func (f *Factory) resolveKBFromEnvOrLink() (string, error) {
 	return "", NewError(CodeKBIDRequired, "kb is required")
 }
 
-// ApplyLogLevel resolves --log-level / WEKNORA_LOG_LEVEL (in priority order)
+// ApplyLogLevel resolves --log-level / KNOWLEDGE_ONE_LOG_LEVEL (in priority order)
 // and applies the result to the SDK's debug logger. Intended to be called
 // from the root command's PersistentPreRunE so the resolved level is in
 // effect before any SDK call.
@@ -374,14 +374,14 @@ func refreshAccessToken(ctx context.Context, store secrets.Store, host, profileN
 
 // ActiveProfile returns the resolved profile name for this invocation:
 //  1. ProfileOverride (set by --profile flag in root PersistentPreRunE)
-//  2. WEKNORA_PROFILE env var
+//  2. KNOWLEDGE_ONE_PROFILE env var
 //  3. Config's CurrentProfile (the persisted active profile name)
 //  4. Empty string when nothing is configured (envelope omits the field).
 func (f *Factory) ActiveProfile() string {
 	if f.ProfileOverride != "" {
 		return f.ProfileOverride
 	}
-	if v := os.Getenv("WEKNORA_PROFILE"); v != "" {
+	if v := os.Getenv("KNOWLEDGE_ONE_PROFILE"); v != "" {
 		return v
 	}
 	if f.Config == nil {

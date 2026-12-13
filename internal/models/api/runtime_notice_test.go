@@ -4,11 +4,11 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
-	"github.com/hermonai/knowledge-one/internal/models/api/anthropicmessages"
-	"github.com/hermonai/knowledge-one/internal/models/api/googlegenai"
-	"github.com/hermonai/knowledge-one/internal/models/api/openaicompletions"
-	"github.com/hermonai/knowledge-one/internal/models/api/openairesponses"
+	"github.com/hermon/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api/anthropicmessages"
+	"github.com/hermon/knowledge-one/internal/models/api/googlegenai"
+	"github.com/hermon/knowledge-one/internal/models/api/openaicompletions"
+	"github.com/hermon/knowledge-one/internal/models/api/openairesponses"
 	"github.com/stretchr/testify/require"
 )
 

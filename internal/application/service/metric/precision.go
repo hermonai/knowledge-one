@@ -1,7 +1,7 @@
 package metric
 
 import (
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // PrecisionMetric calculates precision for retrieval evaluation

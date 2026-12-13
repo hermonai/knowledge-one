@@ -3,7 +3,7 @@ package access
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Context grants contain values, not mutable KB objects. Deriving a context

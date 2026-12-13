@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
 )
 
 // formatGroundingGuidance applies to every agent template, including saved and

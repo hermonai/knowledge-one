@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // The k-NN plugin reports (1 + cos) / 2; vector hits leave the driver as

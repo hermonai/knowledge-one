@@ -12,8 +12,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/application/service/credential"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/service/credential"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 type fakeVault struct {

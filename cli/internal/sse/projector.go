@@ -6,8 +6,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/cli/internal/format"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/format"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // ProjectedEvent is the bounded event representation shared by

@@ -73,9 +73,9 @@
 
 `local` 宿主机进程后端已移除：它在本机裸跑，没有任何隔离。Lite 的 `host` 不属于上述空间命名配置，也不是 `local` 的替代项。当前配置的完整字段见[沙箱与技能 API](../04-api/02-api-sandbox-skills.md)。
 
-Docker 后端默认关闭。系统管理员在「系统设置 → 网络安全」启用，或用 `WEKNORA_SANDBOX_DOCKER_ENABLED=true` 作为未落库时的回退。本机连接还需要把实际 Docker socket 挂给 app；这授予 app 控制宿主机 Docker 的能力。远端 TCP daemon 要配置 TLS 证书目录，其中包括 `ca.pem`、`cert.pem`、`key.pem`。Docker 网络仅接受 `bridge` 或 `none`，可选 `runsc` 等已安装 OCI runtime。
+Docker 后端默认关闭。系统管理员在「系统设置 → 网络安全」启用，或用 `KNOWLEDGE_ONE_SANDBOX_DOCKER_ENABLED=true` 作为未落库时的回退。本机连接还需要把实际 Docker socket 挂给 app；这授予 app 控制宿主机 Docker 的能力。远端 TCP daemon 要配置 TLS 证书目录，其中包括 `ca.pem`、`cert.pem`、`key.pem`。Docker 网络仅接受 `bridge` 或 `none`，可选 `runsc` 等已安装 OCI runtime。
 
-自托管 E2B/Cube 的 `proxy_url` 指向数据面网关：Knowledge One 连接网关但保留沙箱 Host，用于没有泛域名 DNS 的集群。`allow_private_endpoints` 允许连接私网/回环的集群地址，仍不放行 link-local/云元数据地址；它与沙箱里脚本能否出网是不同配置。
+自托管 E2B/Cube 的 `proxy_url` 指向数据面网关：Hermon Knowledge One 连接网关但保留沙箱 Host，用于没有泛域名 DNS 的集群。`allow_private_endpoints` 允许连接私网/回环的集群地址，仍不放行 link-local/云元数据地址；它与沙箱里脚本能否出网是不同配置。
 
 脚本默认以沙箱内的 `root` 账号执行，模板中的 `user` 账号需显式选择。执行隔离由容器或远端沙箱提供，`/workspace` 只约定工作目录，不限制 root 命令的文件访问权限。
 
@@ -95,7 +95,7 @@ Cube/E2B 的 `config.network` 同时用于对话沙箱、技能安装和完整�
 
 自 v0.8.2 起，[Lite 桌面版](../05-clients/05-desktop.md)在 macOS 上用系统 Seatbelt 隔离运行智能体的命令和文件工具。智能体选了 Docker、E2B 或 Cube 配置时仍走远程沙箱；没有选沙箱配置时才使用本机沙箱。Windows 和 Linux 暂不提供该能力，此时未选配置的智能体不能执行命令。
 
-- **工作目录**：在新对话页点「选择项目」，通过系统目录选择框选定项目文件夹，对话标题栏会显示项目名。不选时显示「临时工作区」，自动在 `~/.weknora/sessions/session-*` 下创建会话目录。不能选择主目录本身、包含主目录的目录或 `~/Library` 下的目录。
+- **工作目录**：在新对话页点「选择项目」，通过系统目录选择框选定项目文件夹，对话标题栏会显示项目名。不选时显示「临时工作区」，自动在 `~/.knowledge-one/sessions/session-*` 下创建会话目录。不能选择主目录本身、包含主目录的目录或 `~/Library` 下的目录。
 - **路径**：工作区是真实的本机路径，没有 `/workspace`、`/workspace/input` 和 `/workspace/output`。智能体直接在项目中修改文件，这些文件不会进入对话的产物列表；删除对话也不会删除本机目录。
 - **限制**：命令默认不能联网，只能写入项目目录，项目内的 `.git` 为只读。主目录中除常用开发工具链（如 `.nvm`、`.pyenv`、`.cargo`）外的内容不可读，`.ssh`、`.aws`、钥匙串等凭据位置始终不可读。
 - **审批**：本机删除操作和需要扩大沙箱访问范围的命令会触发相应确认。先核对路径与影响；批准一次操作不等于无限开放本机访问。
@@ -103,7 +103,7 @@ Cube/E2B 的 `config.network` 同时用于对话沙箱、技能安装和完整�
 
 ### 在 Lite 桌面版安装本机技能
 
-macOS 桌面版可在「工具箱 → 技能管理」将技能安装到「本机」，智能体只能选择已安装且启用的本机技能。技能目录保存可复用的包，本机安装在 `~/.weknora/skills` 下维护版本目录；安装和校验成功后才切换生效版本，失败不替换正在使用的旧版本。本机安装不生成 Docker/E2B/Cube 快照。
+macOS 桌面版可在「工具箱 → 技能管理」将技能安装到「本机」，智能体只能选择已安装且启用的本机技能。技能目录保存可复用的包，本机安装在 `~/.knowledge-one/skills` 下维护版本目录；安装和校验成功后才切换生效版本，失败不替换正在使用的旧版本。本机安装不生成 Docker/E2B/Cube 快照。
 
 技能执行继续使用本机沙箱，项目文件不会自动进入远程沙箱产物列表。桌面版的本机技能与标准部署的远程沙箱安装目标不同；不要把远程安装路径直接复制成本机路径。
 
@@ -120,11 +120,11 @@ macOS 桌面版可在「工具箱 → 技能管理」将技能安装到「本机
 
 技能变量解析中，**个人技能值 > 个人沙箱值 > 空间技能值**；未设置的名称才回退。空间沙箱环境是运行环境的一部分，不应在其中放脚本不应读取的秘密。删除个人覆盖后重新使用下层值；关闭技能不会删除个人凭据。
 
-个人技能变量只能使用技能已声明的名称，其中可包含技能所需的 `WEKNORA_*` 凭据。个人沙箱变量不接受 `WEKNORA_*`、`PATH` 等保留名。系统从执行命令中识别的变量只补充未设置的个人值，不覆盖已有个人或空间配置。字段和示例见[个人变量 API](../04-api/02-api-sandbox-skills.md#个人环境变量)。
+个人技能变量只能使用技能已声明的名称，其中可包含技能所需的 `KNOWLEDGE_ONE_*` 凭据。个人沙箱变量不接受 `KNOWLEDGE_ONE_*`、`PATH` 等保留名。系统从执行命令中识别的变量只补充未设置的个人值，不覆盖已有个人或空间配置。字段和示例见[个人变量 API](../04-api/02-api-sandbox-skills.md#个人环境变量)。
 
 ## 生成和下载文件 {#文件和交付}
 
-`read_file(path="skill://<name>/SKILL.md")` 读取说明；技能附带脚本通过 `shell_exec(skill_name=..., command=...)` 执行。命令中的 `$WEKNORA_SKILL_DIR` 指向技能实际安装目录；`skill://` 是读取地址，不能直接当作 shell 路径。
+`read_file(path="skill://<name>/SKILL.md")` 读取说明；技能附带脚本通过 `shell_exec(skill_name=..., command=...)` 执行。命令中的 `$KNOWLEDGE_ONE_SKILL_DIR` 指向技能实际安装目录；`skill://` 是读取地址，不能直接当作 shell 路径。
 
 每会话一台时，附件暂存到 `/workspace/input`，工作脚本放在 `/workspace`，可下载产物放在 `/workspace/output`。按用户复用时，以该会话的工作目录为基准，使用其中的 `input` 和 `output` 目录。用 `write_sandbox_file` 新建/续写，用 `edit_sandbox_file` 局部替换，用 `read_file` 分页读取。文件工具边界、输出预算和重建行为见[Agent 引擎](07-agent.md)，交付入口见[会话与对话体验](18-chat-experience.md)。
 
@@ -179,7 +179,7 @@ macOS 桌面版可在「工具箱 → 技能管理」将技能安装到「本机
 | 方式 | 何时使用 | 会话看到什么 |
 | --- | --- | --- |
 | 每会话一台（默认） | 配置保持会话模式，或下面任一条件不满足 | 该会话独占一台沙箱，工作目录仍是 `/workspace` |
-| 同一用户共用一台 | 环境变量已开启，配置选了共用，且会话属于可共用的身份 | 同一位所有者、同一份配置上的会话共用一台沙箱。每个会话的目录是 `/workspace/sessions/<12 位短名>`（会话 ID 的 SHA-256 前 12 位，例如 `c812e1edb644`），检查点仓库在 `/var/lib/weknora/sessions/<同一段>.git`。 |
+| 同一用户共用一台 | 环境变量已开启，配置选了共用，且会话属于可共用的身份 | 同一位所有者、同一份配置上的会话共用一台沙箱。每个会话的目录是 `/workspace/sessions/<12 位短名>`（会话 ID 的 SHA-256 前 12 位，例如 `c812e1edb644`），检查点仓库在 `/var/lib/knowledge-one/sessions/<同一段>.git`。 |
 
 切换只影响还没有用过沙箱的会话。已经钉住沙箱配置、已经有检查点，或分叉后还没完成首次准备的会话，继续用自己原来的那一台。
 
@@ -206,8 +206,8 @@ macOS 桌面版可在「工具箱 → 技能管理」将技能安装到「本机
 
 滚动升级按这个顺序做：
 
-1. 把新版本部署到所有实例，先不要设置 `WEKNORA_SANDBOX_USER_ALLOCATION`。新实例会给会话写下 `machine_digest` 为空的分配记录；还没升级的实例不读这张表，行为与升级前一致。
-2. 确认每个实例都是新版本之后，在所有实例上设置 `WEKNORA_SANDBOX_USER_ALLOCATION=enabled` 并滚动重启。需要 Redis。
+1. 把新版本部署到所有实例，先不要设置 `KNOWLEDGE_ONE_SANDBOX_USER_ALLOCATION`。新实例会给会话写下 `machine_digest` 为空的分配记录；还没升级的实例不读这张表，行为与升级前一致。
+2. 确认每个实例都是新版本之后，在所有实例上设置 `KNOWLEDGE_ONE_SANDBOX_USER_ALLOCATION=enabled` 并滚动重启。需要 Redis。
 3. 再由管理员把某一份沙箱配置改成共用。
 4. 回退到旧版本之前，先确认没有仍在使用的共用机器。分配表没有 `mode` 列，共用与否看 `machine_digest` 是否为空：
 

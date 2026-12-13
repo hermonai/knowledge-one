@@ -1,9 +1,9 @@
 package service
 
 import (
-	"github.com/hermonai/knowledge-one/internal/background"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/background"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // BackgroundWork bundles the shared background-work parts the agent, the

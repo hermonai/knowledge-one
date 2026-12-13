@@ -15,10 +15,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/cli/cmd"
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/cmd"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 func TestAPI_PaginateFormats(t *testing.T) {
@@ -110,8 +110,8 @@ func TestAPI_PaginateFormats(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			t.Setenv("WEKNORA_FORMAT", tc.env)
-			t.Setenv("WEKNORA_PROFILE", "")
+			t.Setenv("KNOWLEDGE_ONE_FORMAT", tc.env)
+			t.Setenv("KNOWLEDGE_ONE_PROFILE", "")
 			out, errOut := iostreams.SetForTest(t)
 			if tc.tty {
 				out, errOut = iostreams.SetForTestWithTTY(t)
@@ -209,7 +209,7 @@ func (w *paginationFailWriter) Write(p []byte) (int, error) {
 func TestAPI_PaginateTextWriteError(t *testing.T) {
 	for _, tail := range []bool{false, true} {
 		t.Run(strconv.FormatBool(tail), func(t *testing.T) {
-			t.Setenv("WEKNORA_PROFILE", "")
+			t.Setenv("KNOWLEDGE_ONE_PROFILE", "")
 			iostreams.SetForTest(t)
 			sentinel := errors.New("synthetic output failure")
 			out := &paginationFailWriter{err: sentinel, tail: tail}

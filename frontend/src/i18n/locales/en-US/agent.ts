@@ -23,7 +23,7 @@ export default {
     }
   },
   assistant: {
-    title: 'Knowledge One Assistant',
+    title: 'Hermon Knowledge One Assistant',
     newConversation: 'New conversation',
     history: 'Conversation history',
     untitledConversation: 'Untitled conversation',
@@ -37,10 +37,10 @@ export default {
     },
     welcomeTitle: 'How can I help?',
     agentWelcomeDesc: 'Check this agent’s configuration, change its model or see which knowledge bases it can search.',
-    welcomeDesc: 'I can answer questions about Knowledge One, organize knowledge and documents, and help set up agents, tools and automations.',
+    welcomeDesc: 'I can answer questions about Hermon Knowledge One, organize knowledge and documents, and help set up agents, tools and automations.',
     help: {
       label: 'About the assistant',
-      title: 'What the Knowledge One assistant can do',
+      title: 'What the Hermon Knowledge One assistant can do',
       identity: 'The assistant works as you. It can see and change only what your role in this workspace allows.',
       page: 'It keeps the current page attached, so it can summarize what is on screen, set up agents and automations, or fill in forms. It will not click buttons or save for you.',
       access: 'Under the input you can switch access: read-only, confirm before changes, or run recoverable changes automatically. Deletes always need your confirmation, and an admin ceiling cannot be exceeded.'
@@ -130,8 +130,8 @@ export default {
         q3: 'What should I check if Ollama will not connect?'
       },
       weknoracloud: {
-        description: 'I can explain which models Knowledge One Cloud offers, and how to bind and choose them.',
-        q1: 'Which models does Knowledge One Cloud provide?',
+        description: 'I can explain which models WeKnoraCloud offers, and how to bind and choose them.',
+        q1: 'Which models does WeKnoraCloud provide?',
         q2: 'How do I enable or bind a Cloud account?',
         q3: 'When should I use Cloud models versus ones I connect myself?'
       },
@@ -256,14 +256,14 @@ export default {
         q3: 'Is there a ready-made request example?'
       },
       'integration-mcpserver': {
-        description: 'I can explain how to expose Knowledge One as an MCP server, and which tools it offers.',
-        q1: 'How do I offer Knowledge One as an MCP server?',
+        description: 'I can explain how to expose Hermon Knowledge One as an MCP server, and which tools it offers.',
+        q1: 'How do I offer Hermon Knowledge One as an MCP server?',
         q2: 'How does an external client connect?',
         q3: 'Which tools does this server expose?'
       },
       'integration-cli': {
         description: 'I can walk you through installing and signing in to the CLI, and the common commands.',
-        q1: 'How do I install and sign in to the Knowledge One CLI?',
+        q1: 'How do I install and sign in to the Hermon Knowledge One CLI?',
         q2: 'What knowledge-base and chat operations can the CLI do?',
         q3: 'What are the most useful commands?'
       },
@@ -274,8 +274,8 @@ export default {
         q3: 'Where does text I select in the extension get sent?'
       },
       'integration-claw': {
-        description: 'I can explain how to connect Knowledge One to Claw, and which skill to install.',
-        q1: 'How do I connect Knowledge One to Claw?',
+        description: 'I can explain how to connect Hermon Knowledge One to Claw, and which skill to install.',
+        q1: 'How do I connect Hermon Knowledge One to Claw?',
         q2: 'Which skill do I need to install?',
         q3: 'What can I do in Claw after it is connected?'
       }
@@ -429,7 +429,7 @@ export default {
       documentSummary: 'What are this document’s key conclusions?',
       failedDocuments: 'Which documents in this knowledge base failed to parse?',
       recentActivity: 'Which documents were uploaded or updated recently?',
-      formats: 'Which document formats does Knowledge One support?',
+      formats: 'Which document formats does Hermon Knowledge One support?',
       createWiki: 'How do I create a Wiki knowledge base?',
       agents: 'What kinds of questions is each of these agents good at?',
       messageSources: 'What is this answer based on?',
@@ -441,7 +441,7 @@ export default {
       modelSetup: 'Which models do I still need to set up?',
       mcpSetup: 'How do I connect an MCP service?',
       releaseHighlights: 'What are the main changes in the current version?',
-      gettingStarted: 'What should I set up first in Knowledge One?',
+      gettingStarted: 'What should I set up first in Hermon Knowledge One?',
       workflow: 'How do knowledge bases, agents and automations work together?',
       knowledgeOverview: 'What can I find in each of these knowledge bases?',
       knowledgeType: 'When should I use documents, FAQ or Wiki?',
@@ -488,9 +488,9 @@ export default {
   automation: {
     conversationNotice: 'This conversation is run by an automation. Manual messages are unavailable; handle pending requests above.',
     title: 'Automations',
-    description: 'Have the Knowledge One assistant run tasks on a schedule as you. You are notified of results and pending approvals.',
+    description: 'Have the Hermon Knowledge One assistant run tasks on a schedule as you. You are notified of results and pending approvals.',
     add: 'New automation',
-    addHint: 'Or ask the Knowledge One assistant to set one up',
+    addHint: 'Or ask the Hermon Knowledge One assistant to set one up',
     paused: 'Paused',
     scheduleEnded: 'Ended',
     scheduleEndedHint: 'This one-time schedule has ended. Run it now, or edit the run time before resuming.',
@@ -542,7 +542,7 @@ export default {
       sections: {
         basic: {
           title: 'Basics',
-          desc: 'The Knowledge One assistant runs each task. To delegate work, name the agents and their assignments in the task.'
+          desc: 'The Hermon Knowledge One assistant runs each task. To delegate work, name the agents and their assignments in the task.'
         },
         schedule: {
           title: 'Schedule',
@@ -1137,7 +1137,7 @@ export default {
     },
     hostApproval: {
       titleDelete: 'Confirm before deleting files',
-      titleDenied: 'Knowledge One wants to access the following directory',
+      titleDenied: 'Hermon Knowledge One wants to access the following directory',
       titleGeneric: 'Needs your confirmation',
       command: 'Command',
       cwd: 'Directory',
@@ -1237,8 +1237,8 @@ export default {
       wait_agent: 'Wait for agent',
       openPage: 'Open page',
       viewPage: 'View page',
-      searchKnowledge OneDocs: 'Search product docs',
-      readKnowledge OneDoc: 'Read product doc',
+      searchKnowledgeOneDocs: 'Search product docs',
+      readKnowledgeOneDoc: 'Read product doc',
       readPage: 'View page',
       selectTab: 'Select tab',
       fillPage: 'Fill page'
@@ -1516,7 +1516,7 @@ export default {
       failed: 'Operation failed',
       meta: 'Details'
     },
-    weknoraDocs: {
+    knowledgeOneDocs: {
       pages: '{count} pages',
       hits: '{count} matching sections',
       empty: 'No matching documentation',

@@ -24,13 +24,13 @@ import (
 	"github.com/gorilla/websocket"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/common/redislock"
-	"github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/middleware"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/common/redislock"
+	"github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/middleware"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 const (
@@ -636,11 +636,11 @@ var (
 )
 
 func desktopSlotKey(sessionID string) string {
-	return "weknora:desktop-slot:" + sessionID
+	return "knowledge-one:desktop-slot:" + sessionID
 }
 
 func desktopMachineSlotKey(machineID string) string {
-	return "weknora:desktop-slot:machine:" + machineID
+	return "knowledge-one:desktop-slot:machine:" + machineID
 }
 
 // acquireSharedDesktopSlot takes the one-desktop-per-machine lock when this

@@ -1,13 +1,13 @@
-# WeKnora Helm Chart
+# Hermon Knowledge One Helm Chart
 
-[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/weknora)](https://artifacthub.io/packages/helm/weknora/weknora)
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/knowledge-one)](https://artifacthub.io/packages/helm/knowledge-one/knowledge-one)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-Helm chart for deploying [WeKnora](https://github.com/Tencent/WeKnora) - an AI-powered Knowledge RAG Platform.
+Helm chart for deploying [Hermon Knowledge One](https://github.com/hermon/knowledge-one) - an AI-powered Knowledge RAG Platform.
 
 ## Overview
 
-WeKnora is an intelligent knowledge base platform that combines:
+Hermon Knowledge One is an intelligent knowledge base platform that combines:
 - Document parsing and understanding
 - Vector search with BM25 hybrid retrieval
 - LLM integration for conversational AI
@@ -76,9 +76,9 @@ helm install kni ./helm \
   --namespace kni \
   --create-namespace \
   --set ingress.enabled=true \
-  --set ingress.host=weknora.example.com \
+  --set ingress.host=knowledge-one.example.com \
   --set ingress.tls.enabled=true \
-  --set ingress.tls.secretName=weknora-tls \
+  --set ingress.tls.secretName=knowledge-one-tls \
   --set secrets.dbPassword=secure-password \
   --set secrets.redisPassword=secure-password \
   --set secrets.jwtSecret=$(openssl rand -base64 32)
@@ -128,13 +128,13 @@ postgresql:
 
 ingress:
   enabled: true
-  host: weknora.company.com
+  host: knowledge-one.company.com
   tls:
     enabled: true
-    secretName: weknora-tls
+    secretName: knowledge-one-tls
 
 secrets:
-  existingSecret: weknora-secrets  # Use pre-created secret
+  existingSecret: knowledge-one-secrets  # Use pre-created secret
 ```
 
 ```bash
@@ -168,7 +168,7 @@ app:
 dataFiles:
   persistence:
     enabled: true
-    existingClaim: weknora-shared-files  # Pre-provisioned, verified RWX PVC
+    existingClaim: knowledge-one-shared-files  # Pre-provisioned, verified RWX PVC
 ```
 
 ```bash
@@ -245,12 +245,12 @@ Optional Service name overrides preserve the following defaults:
 For example, save this as `service-names.yaml`:
 
 ```yaml
-app:        {service: {name: weknora-app}}
-frontend:   {service: {name: weknora-frontend}}
-postgresql: {service: {name: weknora-postgres}}
-redis:      {service: {name: weknora-redis}}
-docreader:  {service: {name: weknora-docreader}}
-neo4j:      {service: {name: weknora-neo4j}}
+app:        {service: {name: knowledge-one-app}}
+frontend:   {service: {name: knowledge-one-frontend}}
+postgresql: {service: {name: knowledge-one-postgres}}
+redis:      {service: {name: knowledge-one-redis}}
+docreader:  {service: {name: knowledge-one-docreader}}
+neo4j:      {service: {name: knowledge-one-neo4j}}
 ```
 
 Pass `-f service-names.yaml` alongside your other values. Names must be valid
@@ -293,7 +293,7 @@ pre-existing Service name does not automatically transfer its ownership to Helm.
 | `app.strategy.type` | App update strategy: `RollingUpdate` or `Recreate`; empty selects `Recreate` for persistent non-RWX data-files storage and `RollingUpdate` otherwise | `""` |
 | `app.strategy.rollingUpdate.maxSurge` | Extra Pods during rolling updates (integer or percentage); ignored with `Recreate` | `1` |
 | `app.strategy.rollingUpdate.maxUnavailable` | Unavailable Pods during rolling updates (integer or percentage); ignored with `Recreate` | `0` |
-| `app.image.repository` | Image repository | `wechatopenai/weknora-app` |
+| `app.image.repository` | Image repository | `hermon/knowledge-one-app` |
 | `app.image.tag` | Image tag | `""` (uses appVersion) |
 | `app.resources` | Resource limits | See values.yaml |
 | `app.env` | Environment variables | See values.yaml |
@@ -316,7 +316,7 @@ pre-existing Service name does not automatically transfer its ownership to Helm.
 |-----------|-------------|---------|
 | `frontend.enabled` | Enable frontend | `true` |
 | `frontend.replicaCount` | Number of replicas | `1` |
-| `frontend.image.repository` | Image repository | `wechatopenai/weknora-ui` |
+| `frontend.image.repository` | Image repository | `hermon/knowledge-one-ui` |
 | `frontend.image.tag` | Image tag | `""` (uses appVersion) |
 
 ### DocReader
@@ -325,7 +325,7 @@ pre-existing Service name does not automatically transfer its ownership to Helm.
 |-----------|-------------|---------|
 | `docreader.enabled` | Enable DocReader | `true` |
 | `docreader.replicaCount` | Number of replicas | `1` |
-| `docreader.image.repository` | Image repository | `wechatopenai/weknora-docreader` |
+| `docreader.image.repository` | Image repository | `hermon/knowledge-one-docreader` |
 | `docreader.image.tag` | Image tag | `""` (uses appVersion) |
 
 ### PostgreSQL (ParadeDB)
@@ -354,7 +354,7 @@ pre-existing Service name does not automatically transfer its ownership to Helm.
 |-----------|-------------|---------|
 | `ingress.enabled` | Enable ingress | `false` |
 | `ingress.className` | Ingress class | `nginx` |
-| `ingress.host` | Hostname | `weknora.example.com` |
+| `ingress.host` | Hostname | `knowledge-one.example.com` |
 | `ingress.tls.enabled` | Enable TLS | `false` |
 | `ingress.tls.secretName` | TLS secret name | `""` |
 
@@ -393,7 +393,7 @@ These map to docker-compose profiles:
 2. **External Secrets Operator** (recommended for production)
    ```yaml
    secrets:
-     existingSecret: weknora-external-secret
+     existingSecret: knowledge-one-external-secret
    ```
 
 3. **Sealed Secrets** (for GitOps)
@@ -458,7 +458,7 @@ kubectl logs -n kni -l app.kubernetes.io/component=frontend -f
 
 ## Contributing
 
-See the [Contributing section](https://github.com/Tencent/WeKnora/blob/main/README.md#contributing) of the main README.
+See the [Contributing section](https://github.com/hermon/knowledge-one/blob/main/README.md#contributing) of the main README.
 
 ## References
 
@@ -470,7 +470,7 @@ This Helm chart follows best practices from:
 
 ## License
 
-This chart is licensed under the MIT License - see the [LICENSE](https://github.com/Tencent/WeKnora/blob/main/LICENSE) file for details.
+This chart is licensed under the MIT License - see the [LICENSE](https://github.com/hermon/knowledge-one/blob/main/LICENSE) file for details.
 
 
 ### DocReader authentication on upgrade

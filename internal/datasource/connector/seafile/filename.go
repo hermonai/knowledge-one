@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/datasource"
 )
 
 // knowledgeFileName maps a library file to the knowledge base folder

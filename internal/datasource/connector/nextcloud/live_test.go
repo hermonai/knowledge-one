@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // TestLive is read-only and opt-in. The selected root should be a small test

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/format"
+	"github.com/hermon/knowledge-one/cli/internal/format"
 )
 
 func TestWriteNDJSON_ArraySplitsPerElement(t *testing.T) {

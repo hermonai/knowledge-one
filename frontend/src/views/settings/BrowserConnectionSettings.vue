@@ -209,7 +209,7 @@ const formatDate = (value: string) => new Date(value).toLocaleString(locale.valu
 function clearPairing() { pairing.value = ''; copied.value = false; copyFallback.value = false; clearTimeout(expiry) }
 async function desktopApiBase(): Promise<string> {
   const win = window as Window & {
-    __WEKNORA_API_BASE__?: string
+    __KNOWLEDGE_ONE_API_BASE__?: string
     go?: { main?: { App?: { GetAPIBaseURL?: () => Promise<string> | string } } }
   }
   let native = ''
@@ -221,7 +221,7 @@ async function desktopApiBase(): Promise<string> {
       native = ''
     }
   }
-  return preferredDesktopAPIBase(native, win.__WEKNORA_API_BASE__)
+  return preferredDesktopAPIBase(native, win.__KNOWLEDGE_ONE_API_BASE__)
 }
 async function refresh() {
   try {
@@ -269,7 +269,7 @@ async function download() {
     const blob = await getDown(`${endpoint}/extension?t=${Date.now()}`)
     if (!alive) return
     const url = URL.createObjectURL(blob), link = document.createElement('a')
-    link.href = url; link.download = 'browser-skill-weknora.zip'; link.click()
+    link.href = url; link.download = 'browser-skill-knowledge-one.zip'; link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   } catch (e: any) { if (alive) error.value = e?.message || t('localBrowser.failed') }
   finally { if (alive) downloading.value = false }

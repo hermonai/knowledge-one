@@ -7,16 +7,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	chatpipeline "github.com/hermonai/knowledge-one/internal/application/service/chat_pipeline"
-	"github.com/hermonai/knowledge-one/internal/common"
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/modelcontext"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	chatpipeline "github.com/hermon/knowledge-one/internal/application/service/chat_pipeline"
+	"github.com/hermon/knowledge-one/internal/common"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/modelcontext"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // KnowledgeQA performs knowledge base question answering with LLM summarization

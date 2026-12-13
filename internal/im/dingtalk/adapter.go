@@ -17,9 +17,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/open-dingtalk/dingtalk-stream-sdk-go/chatbot"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/logger"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // httpClient is a shared HTTP client with a reasonable timeout for DingTalk API calls.
@@ -225,7 +225,7 @@ func parseAudioContent(msgtype string, content json.RawMessage) (string, bool) {
 	return text, true
 }
 
-// parseFileContent maps a DingTalk msgtype + content object to WeKnora's file
+// parseFileContent maps a DingTalk msgtype + content object to Hermon Knowledge One's file
 // message fields. Returns ok=false for non-file/picture message types so the
 // caller keeps its text handling. Picture messages have no fileName; the IM
 // service appends an extension after download.

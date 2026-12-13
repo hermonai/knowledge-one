@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/projectlink"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/projectlink"
 )
 
-// mkLinkFile seeds .weknora/project.yaml in dir so the unlink path has
+// mkLinkFile seeds .knowledge-one/project.yaml in dir so the unlink path has
 // something to remove. Returns the absolute file path.
 func mkLinkFile(t *testing.T, dir string) string {
 	t.Helper()

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -254,9 +254,9 @@ func TestWikiRecoveryPreservesRetractsAndResetsOnlyWikiCounter(t *testing.T) {
 // The production restore transaction must serialize overlapping requests across
 // independent connections, including after the caller retries a timed-out API.
 func TestWikiRecoveryPostgresConcurrent(t *testing.T) {
-	dsn := os.Getenv("WEKNORA_REPOSITORY_TEST_POSTGRES_DSN")
+	dsn := os.Getenv("KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 	if dsn == "" {
-		t.Skip("set WEKNORA_REPOSITORY_TEST_POSTGRES_DSN for PostgreSQL recovery locking")
+		t.Skip("set KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN for PostgreSQL recovery locking")
 	}
 	admin, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	require.NoError(t, err)

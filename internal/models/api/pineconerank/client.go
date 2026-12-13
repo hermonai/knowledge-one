@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api"
 )
 
 // Config holds the Pinecone endpoint and rerank request settings.
@@ -52,7 +52,7 @@ type request struct {
 }
 
 // BuildRequestBody constructs the native Pinecone body. Asking for every
-// candidate and suppressing echoed documents preserves WeKnora's index mapping
+// candidate and suppressing echoed documents preserves Hermon Knowledge One's index mapping
 // while avoiding unnecessary response bytes.
 func (c *Client) BuildRequestBody(query string, documents []string) (map[string]any, error) {
 	docs := make([]document, len(documents))

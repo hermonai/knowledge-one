@@ -13,9 +13,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/middleware"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/middleware"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // stubResourceFileService resolves any storage reference to one fixed public URL.
@@ -77,7 +77,7 @@ func loadMessageContent(t *testing.T, router *gin.Engine, query string) string {
 }
 
 // Without the parameter, history must keep returning handles so existing clients
-// (including the WeKnora frontend, which proxies through /files) are unaffected.
+// (including the Hermon Knowledge One frontend, which proxies through /files) are unaffected.
 func TestLoadMessages_DefaultsToHandles(t *testing.T) {
 	router := newResourceURLTestRouter(t, []*types.Message{
 		{Content: "see ![fig](" + testResourceHandle + ")"},

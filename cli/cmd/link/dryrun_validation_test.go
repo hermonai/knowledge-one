@@ -14,11 +14,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/config"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/prompt"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/config"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/prompt"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // linkDryRunFactory builds a Factory whose Client closure panics if invoked —
@@ -85,7 +85,7 @@ func TestLink_DryRun_RejectsNoKBNoTTY(t *testing.T) {
 	assert.Equal(t, cmdutil.CodeKBIDRequired, typed.Code)
 }
 
-// TestUnlink_DryRun_RejectsMissingLink: cwd has no .weknora/project.yaml →
+// TestUnlink_DryRun_RejectsMissingLink: cwd has no .knowledge-one/project.yaml →
 // live path returns input.invalid_argument; --dry-run must do the same.
 func TestUnlink_DryRun_RejectsMissingLink(t *testing.T) {
 	iostreams.SetForTest(t)

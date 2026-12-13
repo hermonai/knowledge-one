@@ -3,8 +3,8 @@ package docparser
 import (
 	"encoding/json"
 
-	"github.com/hermonai/knowledge-one/docreader/proto"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/docreader/proto"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // wireSourceBlock is the transport shape of a source block: a markdown range

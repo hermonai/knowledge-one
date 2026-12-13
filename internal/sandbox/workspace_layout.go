@@ -1,6 +1,6 @@
 package sandbox
 
-import "github.com/hermonai/knowledge-one/internal/sandbox/workspace"
+import "github.com/hermon/knowledge-one/internal/sandbox/workspace"
 
 // WorkspaceOrigin is where a workspace path is rooted. The type lives in the
 // workspace subpackage; this alias keeps existing callers compiling.

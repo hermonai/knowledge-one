@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Context overflow is worth detecting precisely because the recovery is
@@ -43,7 +43,7 @@ var overflowPatterns = []*regexp.Regexp{
 // something else. Bedrock throttling reads "ThrottlingException: Too many
 // tokens, please wait before trying again", which matches an overflow pattern
 // and is not one. Matched anywhere in the message rather than anchored, since
-// WeKnora sees raw provider errors rather than a pre-normalized prefix.
+// Hermon Knowledge One sees raw provider errors rather than a pre-normalized prefix.
 var nonOverflowPatterns = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)throttling`),
 	regexp.MustCompile(`(?i)service unavailable`),

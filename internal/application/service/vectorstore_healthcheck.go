@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	openSearchRepo "github.com/hermonai/knowledge-one/internal/application/repository/retriever/opensearch"
-	"github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	openSearchRepo "github.com/hermon/knowledge-one/internal/application/repository/retriever/opensearch"
+	"github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/go-sql-driver/mysql"   // MySQL driver for database/sql, used by Doris connection test
 	_ "github.com/jackc/pgx/v5/stdlib" // pgx driver for database/sql
 	"github.com/milvus-io/milvus/client/v2/milvusclient"

@@ -820,7 +820,7 @@ export default {
       systemActor: 'System',
       actorWithAPIKey: '{actor} · API Key · {name}',
       actorAPIKey: 'API Key · {name}',
-      viaAssistant: 'Via Knowledge One Assistant',
+      viaAssistant: 'Via Hermon Knowledge One Assistant',
       knowledgeBase: 'Knowledge base',
       countItems: '{count} items',
       titleWithCount: '{title} and {count} more',
@@ -1721,8 +1721,8 @@ export default {
           desc: 'PaddleOCR-VL Cloud API'
         },
         weknoracloud: {
-          name: 'Knowledge One Cloud',
-          desc: 'Document parsing via Knowledge One Cloud'
+          name: 'WeKnoraCloud',
+          desc: 'Document parsing via WeKnoraCloud'
         },
         markitdown: {
           name: 'MarkItDown',

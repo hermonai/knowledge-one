@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/neo4j/neo4j-go-driver/v6/neo4j"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -51,9 +51,9 @@ func TestGraphSearchProjectionValidation(t *testing.T) {
 }
 
 func TestGraphSearchIntegration(t *testing.T) {
-	uri := os.Getenv("WEKNORA_NEO4J_TEST_URI")
+	uri := os.Getenv("KNOWLEDGE_ONE_NEO4J_TEST_URI")
 	if uri == "" {
-		t.Skip("set WEKNORA_NEO4J_TEST_URI to run the live public graph-query regression")
+		t.Skip("set KNOWLEDGE_ONE_NEO4J_TEST_URI to run the live public graph-query regression")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()

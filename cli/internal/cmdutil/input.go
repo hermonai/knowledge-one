@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
 )
 
 // rfc3339Example is the canonical hint shown when a time-flag value isn't RFC3339.

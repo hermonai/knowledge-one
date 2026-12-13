@@ -1,13 +1,13 @@
-// Package main is the main package for the WeKnora server
+// Package main is the main package for the Hermon Knowledge One server
 // It contains the main function and the entry point for the server
 //
-// @title           WeKnora API
+// @title           Hermon Knowledge One API
 // @version         1.0
-// @description     WeKnora 知识库管理系统 API 文档
+// @description     Hermon Knowledge One 知识库管理系统 API 文档
 // @termsOfService  http://swagger.io/terms/
 //
-// @contact.name   WeKnora Github
-// @contact.url    https://github.com/hermonai/knowledge-one
+// @contact.name   Hermon Knowledge One Github
+// @contact.url    https://github.com/hermon/knowledge-one
 //
 // @BasePath  /api/v1
 //
@@ -32,14 +32,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/container"
-	"github.com/hermonai/knowledge-one/internal/envfile"
-	"github.com/hermonai/knowledge-one/internal/handler"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/runtime"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/container"
+	"github.com/hermon/knowledge-one/internal/envfile"
+	"github.com/hermon/knowledge-one/internal/handler"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/runtime"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 func main() {

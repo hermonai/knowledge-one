@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
@@ -51,8 +51,8 @@ func TestResolveDefaultTenantStorageQuota(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			t.Setenv("WEKNORA_TENANT_DEFAULT_STORAGE_QUOTA_MB", tt.mb)
-			t.Setenv("WEKNORA_TENANT_DEFAULT_STORAGE_QUOTA_GB", tt.gb)
+			t.Setenv("KNOWLEDGE_ONE_TENANT_DEFAULT_STORAGE_QUOTA_MB", tt.mb)
+			t.Setenv("KNOWLEDGE_ONE_TENANT_DEFAULT_STORAGE_QUOTA_GB", tt.gb)
 			got := ResolveDefaultTenantStorageQuota(context.Background(), quotaTestSettings(tt.settings))
 			require.Equal(t, tt.want, got)
 		})

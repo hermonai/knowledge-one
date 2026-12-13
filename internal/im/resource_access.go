@@ -4,10 +4,10 @@ import (
 	"context"
 	"slices"
 
-	"github.com/hermonai/knowledge-one/internal/application/access"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/application/access"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // authorizeOutboundResource checks actual file ownership and live KB sharing.

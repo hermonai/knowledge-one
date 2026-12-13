@@ -12,7 +12,7 @@ package doc
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
 )
 
 // NewCmd builds the `kni doc` parent command.

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -23,7 +23,7 @@ func TestShellEnvironmentSelectsOnlyAllowedInstalledSkills(t *testing.T) {
 	require.NoError(t, err)
 	require.Contains(t, wrapped, sandbox.ShellQuote(command))
 	require.Contains(t, wrapped, "/pdf/.venv/bin")
-	require.Contains(t, wrapped, "/pdf/.weknora/bin")
+	require.Contains(t, wrapped, "/pdf/.knowledge-one/bin")
 	require.Contains(t, wrapped, "--noprofile --norc")
 	require.Equal(t, "caller", actual["TOKEN"])
 	require.Equal(t, "/workspace/custom", actual["PYTHONPATH"],
@@ -49,7 +49,7 @@ func (h hostLayoutManager) SessionWorkspaceLayout(context.Context, string) (sand
 }
 
 func TestPrepareShellEnvironmentOnHostUsesLocalSkillsAndWorkspace(t *testing.T) {
-	root := "/Users/dev/.weknora/skills"
+	root := "/Users/dev/.knowledge-one/skills"
 	rows := []*types.TenantSkillEntity{{Name: "pdf", Status: types.SkillStatusReady, Enabled: true}}
 	m := NewManager(&ManagerConfig{Enabled: true}, hostLayoutManager{root: "/Users/dev/My Project"}).
 		WithSkillsRoot(root).
@@ -58,10 +58,10 @@ func TestPrepareShellEnvironmentOnHostUsesLocalSkillsAndWorkspace(t *testing.T) 
 	cmd, env, err := m.PrepareShellEnvironment(context.Background(), "s1", "pdf", "python3 run.py", nil)
 	require.NoError(t, err)
 	require.Contains(t, cmd, root+"/pdf/.venv/bin")
-	require.Equal(t, root+"/pdf", env["WEKNORA_SKILL_DIR"])
-	require.Equal(t, "/Users/dev/My Project", env["WEKNORA_SKILL_OUTPUT_DIR"])
-	require.Equal(t, "/Users/dev/My Project", env["WEKNORA_SKILL_HISTORY_ROOT"])
-	_, hasInput := env["WEKNORA_SESSION_INPUT_DIR"]
+	require.Equal(t, root+"/pdf", env["KNOWLEDGE_ONE_SKILL_DIR"])
+	require.Equal(t, "/Users/dev/My Project", env["KNOWLEDGE_ONE_SKILL_OUTPUT_DIR"])
+	require.Equal(t, "/Users/dev/My Project", env["KNOWLEDGE_ONE_SKILL_HISTORY_ROOT"])
+	_, hasInput := env["KNOWLEDGE_ONE_SESSION_INPUT_DIR"]
 	require.False(t, hasInput)
 }
 

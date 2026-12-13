@@ -3,7 +3,7 @@ package text_test
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/text"
+	"github.com/hermon/knowledge-one/cli/internal/text"
 )
 
 func TestOneLine(t *testing.T) {

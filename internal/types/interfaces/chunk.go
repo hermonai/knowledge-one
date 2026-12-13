@@ -3,7 +3,7 @@ package interfaces
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // ChunkImageInfo holds (knowledge_id, image_info) pairs for image cleanup before chunk deletion.

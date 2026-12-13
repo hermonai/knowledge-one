@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	internalmcp "github.com/hermonai/knowledge-one/internal/mcp"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	internalmcp "github.com/hermon/knowledge-one/internal/mcp"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/utils"
 	sdkmcp "github.com/mark3labs/mcp-go/mcp"
 	sdkserver "github.com/mark3labs/mcp-go/server"
 	"github.com/stretchr/testify/require"
@@ -24,7 +24,7 @@ import (
 
 // redeployableMCPServer is a stateless MCP server whose build can be replaced
 // while clients stay connected, the way a redeployed server behind a stable
-// address looks to WeKnora.
+// address looks to Hermon Knowledge One.
 type redeployableMCPServer struct {
 	handler atomic.Value // http.Handler
 	// initializes counts connection handshakes; lastHandshake is when the latest

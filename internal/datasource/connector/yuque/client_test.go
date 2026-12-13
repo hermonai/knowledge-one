@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // fakeYuque sets up an httptest server emulating Yuque API endpoints.
@@ -118,7 +118,7 @@ func TestClient_Ping_403WrapsInvalidCredentials(t *testing.T) {
 
 func TestClient_TokenNeverLoggedInFull(t *testing.T) {
 	t.Cleanup(func() { logger.ConfigureFromEnv() })
-	t.Setenv("WEKNORA_LOG_FORMAT", "")
+	t.Setenv("KNOWLEDGE_ONE_LOG_FORMAT", "")
 	logger.ConfigureFromEnv()
 
 	// Redirect the project's internal logger to an in-memory buffer so we can

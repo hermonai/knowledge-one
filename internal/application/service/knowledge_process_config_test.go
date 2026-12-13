@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	werrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/infrastructure/chunker"
-	"github.com/hermonai/knowledge-one/internal/types"
+	werrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/infrastructure/chunker"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

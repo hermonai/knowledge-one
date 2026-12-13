@@ -8,9 +8,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/agent/collaboration"
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/collaboration"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // childSource is set only after AgentQA has resolved the actual model. It is
@@ -190,7 +190,7 @@ func inheritedToolOwnsPolicy(name string) bool {
 	switch name {
 	case "send_message", "ask_user", tools.ToolCallMCPTool, tools.ToolDiscoverMCPTools,
 		"find_operations", "run_operation", "open_page", "view_page", "read_page", "fill_page", "select_tab",
-		tools.ToolSearchWeKnoraDocs, tools.ToolReadWeKnoraDoc:
+		tools.ToolSearchKnowledgeOneDocs, tools.ToolReadKnowledgeOneDoc:
 		return true
 	}
 	return false

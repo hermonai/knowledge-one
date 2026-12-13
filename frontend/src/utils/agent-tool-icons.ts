@@ -81,10 +81,10 @@ export function getAgentToolIconName(
   if (toolName === 'open_page' || toolName === 'view_page') {
     return 'jump'
   }
-  if (toolName === 'search_weknora_docs') {
+  if (toolName === 'search_knowledge_one_docs') {
     return 'search'
   }
-  if (toolName === 'read_weknora_doc') {
+  if (toolName === 'read_knowledge_one_doc') {
     return 'file'
   }
   return 'file-paste'

@@ -13,12 +13,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 const (
-	userAgent       = "WeKnora-Seafile-Connector/1.0"
+	userAgent       = "knowledge-one-Seafile-Connector/1.0"
 	apiTimeout      = 30 * time.Second
 	downloadTimeout = 120 * time.Second
 

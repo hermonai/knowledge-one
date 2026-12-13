@@ -7,10 +7,10 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/imageprep"
-	"github.com/hermonai/knowledge-one/internal/models/rerank"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/imageprep"
+	"github.com/hermon/knowledge-one/internal/models/rerank"
+	"github.com/hermon/knowledge-one/internal/types"
 	"golang.org/x/sync/errgroup"
 )
 

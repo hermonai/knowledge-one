@@ -2,17 +2,17 @@
 Copyright 2025 Tencent
 SPDX-License-Identifier: MIT
 
-Ingress resource for WeKnora.
+Ingress resource for Hermon Knowledge One.
 Routes /api to backend, / to frontend.
 */}}
 {{- if .Values.ingress.enabled }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ include "weknora.fullname" . }}
+  name: {{ include "knowledge-one.fullname" . }}
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "weknora.componentLabels" (dict "component" "ingress" "context" .) | nindent 4 }}
+    {{- include "knowledge-one.componentLabels" (dict "component" "ingress" "context" .) | nindent 4 }}
   {{- with .Values.ingress.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
@@ -38,7 +38,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: {{ include "weknora.serviceName" (dict "component" "app" "context" .) | quote }}
+                name: {{ include "knowledge-one.serviceName" (dict "component" "app" "context" .) | quote }}
                 port:
                   name: http
           # Frontend routes - catch-all
@@ -46,7 +46,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: {{ include "weknora.serviceName" (dict "component" "frontend" "context" .) | quote }}
+                name: {{ include "knowledge-one.serviceName" (dict "component" "frontend" "context" .) | quote }}
                 port:
                   name: http
 {{- end }}

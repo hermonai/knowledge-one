@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
 	"gorm.io/gorm"
 )
 

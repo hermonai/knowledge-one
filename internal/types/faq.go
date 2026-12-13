@@ -10,7 +10,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/hermonai/knowledge-one/internal/textconv"
+	"github.com/hermon/knowledge-one/internal/textconv"
 )
 
 // FAQChunkMetadata 定义 FAQ 条目在 Chunk.Metadata 中的结构

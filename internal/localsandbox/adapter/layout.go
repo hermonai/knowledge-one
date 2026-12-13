@@ -5,8 +5,8 @@
 package adapter
 
 import (
-	"github.com/hermonai/knowledge-one/internal/localsandbox"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/localsandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // LayoutFor maps a resolved workspace onto the layout the agent tools consume.

@@ -4,16 +4,16 @@ import (
 	"context"
 	"errors"
 
-	webfetch "github.com/hermonai/knowledge-one/internal/infrastructure/web_fetch"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	webfetch "github.com/hermon/knowledge-one/internal/infrastructure/web_fetch"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
-// LocalFetchSource is WebPage.Source for pages read by WeKnora's own reader.
+// LocalFetchSource is WebPage.Source for pages read by Hermon Knowledge One's own reader.
 const LocalFetchSource = "local"
 
-// LocalFetcher returns WeKnora's own page reader, used by providers without a fetch API.
+// LocalFetcher returns Hermon Knowledge One's own page reader, used by providers without a fetch API.
 func LocalFetcher() interfaces.WebFetcher {
 	return localFetcher{}
 }
@@ -38,7 +38,7 @@ func WithPipelineFetch(ctx context.Context) context.Context {
 	return context.WithValue(ctx, localFetchModeKey{}, true)
 }
 
-// FetchLocal reads a page with WeKnora's own client.
+// FetchLocal reads a page with Hermon Knowledge One's own client.
 func FetchLocal(ctx context.Context, rawURL string) (string, error) {
 	if pipeline, _ := ctx.Value(localFetchModeKey{}).(bool); pipeline {
 		return webfetch.NewPipelineFetcher().Fetch(ctx, rawURL)

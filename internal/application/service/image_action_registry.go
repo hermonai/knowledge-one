@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/vlm"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/vlm"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // imagePipeline is one image pipeline: a function over actions, not a data

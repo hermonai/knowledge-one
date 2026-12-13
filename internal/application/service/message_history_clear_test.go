@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/alicebob/miniredis/v2"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
@@ -356,7 +356,7 @@ func TestChatHistoryClearCountFailureKeepsBindingForRetry(t *testing.T) {
 
 func TestChatHistoryClearCancelledWhileWaitingHasNoSideEffects(t *testing.T) {
 	ctx, s, tenants, knowledge := historyClearFixture(t, 2)
-	release, err := chatHistoryLocalLocks.lock(ctx, "weknora-chat-history-lock:1")
+	release, err := chatHistoryLocalLocks.lock(ctx, "knowledge-one-chat-history-lock:1")
 	require.NoError(t, err)
 	defer release()
 	cancelled, cancel := context.WithCancel(ctx)

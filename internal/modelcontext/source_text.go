@@ -7,7 +7,7 @@ package modelcontext
 // arguments alike — instead of only in a fixed list of ID fields.
 //
 // Durable text forms are what a decoded handle becomes outside an ID field:
-// a web page becomes its URL, and workspace objects become weknora:// URIs
+// a web page becomes its URL, and workspace objects become knowledge-one:// URIs
 // that a later request encodes back into its own handles.
 import (
 	"regexp"
@@ -20,7 +20,7 @@ const (
 	kbHandlePrefix    = "kb://"
 	webHandlePrefix   = "url://"
 
-	durableURIScheme = "weknora://"
+	durableURIScheme = "knowledge-one://"
 )
 
 const (
@@ -46,7 +46,7 @@ var legacyHandlePrefixes = map[byte]string{
 	'c': chunkHandlePrefix, 'd': docHandlePrefix, 'b': kbHandlePrefix, 'w': webHandlePrefix,
 }
 
-var durableURIRE = regexp.MustCompile(`(?i)weknora://(kb|doc|chunk)/([0-9A-Za-z][0-9A-Za-z_\-]*)`)
+var durableURIRE = regexp.MustCompile(`(?i)knowledge-one://(kb|doc|chunk)/([0-9A-Za-z][0-9A-Za-z_\-]*)`)
 
 // parseSourceHandleToken returns the canonical handle for one scheme-shaped
 // token, or "" when the token body is not a positive integer.
@@ -83,7 +83,7 @@ func durableURI(kind, id string) string {
 }
 
 // parseDurableURI returns the kind and ID when value is exactly one
-// weknora:// URI.
+// knowledge-one:// URI.
 func parseDurableURI(value string) (kind, id string, ok bool) {
 	value = strings.TrimSpace(value)
 	match := durableURIRE.FindStringSubmatch(value)
@@ -118,7 +118,7 @@ func (r *sourceRegistry) resolveSourceHandle(handle string) (prefix, durable str
 }
 
 // durableTextForHandle is the form a handle takes in stored or forwarded
-// text: a URL for web pages, a weknora:// URI for workspace objects.
+// text: a URL for web pages, a knowledge-one:// URI for workspace objects.
 func (r *sourceRegistry) durableTextForHandle(handle string) string {
 	prefix, durable, _, ok := r.resolveSourceHandle(handle)
 	if !ok {
@@ -189,7 +189,7 @@ func (r *sourceRegistry) UnresolvedTextHandles(text string) []string {
 	return unresolved
 }
 
-// EncodeDurableURIs replaces weknora:// URIs with this request's handles.
+// EncodeDurableURIs replaces knowledge-one:// URIs with this request's handles.
 // Registration only makes the object addressable; tools still authorize
 // every durable ID they receive.
 func (r *sourceRegistry) EncodeDurableURIs(text string) string {
@@ -218,7 +218,7 @@ func (r *sourceRegistry) registerDurable(kind, id string) string {
 }
 
 // ExpandHandleText renders handles in user-visible text. Workspace objects
-// become weknora:// links the client resolves, web pages become their URL,
+// become knowledge-one:// links the client resolves, web pages become their URL,
 // and a chunk becomes a citation when it is current evidence, or its
 // document otherwise. Unknown handles are dropped, like unknown <ref/> tags.
 func (r *sourceRegistry) ExpandHandleText(text string) string {

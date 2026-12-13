@@ -53,8 +53,8 @@ func TestLegacyNameAloneStillWorks(t *testing.T) {
 	if got := os.Getenv(LegacyPrefix + "LEGACY_ONLY_PROBE"); got != "legacy-only" {
 		t.Fatalf("legacy name = %q, want it left alone", got)
 	}
-	if _, present := os.LookupEnv(CanonicalPrefix + "LEGACY_ONLY_PROBE"); present {
-		t.Fatal("aliasing must not invent canonical names the deployment did not set")
+	if got := os.Getenv(CanonicalPrefix + "LEGACY_ONLY_PROBE"); got != "legacy-only" {
+		t.Fatal("legacy value must reach canonical readers")
 	}
 }
 

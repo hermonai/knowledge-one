@@ -11,13 +11,13 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/background"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/background"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
-var shellJobMarkerInScript = regexp.MustCompile(`__WEKNORA_SJ___[0-9a-f]{12}__`)
+var shellJobMarkerInScript = regexp.MustCompile(`__KNOWLEDGE_ONE_SJ___[0-9a-f]{12}__`)
 
 // fakeRemoteReader 模拟批量读取，签名与 remoteReadFunc 缝一致。它必须忠实
 // 履行契约：len(snapshots)==len(ids) 恒成立、缺席任务给 Missing 占位、
@@ -63,7 +63,7 @@ func newRemoteServiceFixture(t *testing.T) (*ShellJobService, *fakeRemoteReader,
 	mr := miniredisRunT(t)
 	client := redisNewClient(mr)
 	t.Cleanup(func() { _ = client.Close() })
-	index := NewShellJobIndex(client, "weknora")
+	index := NewShellJobIndex(client, "knowledge-one")
 	bg := NewBackgroundWork(background.NewMemoryActivityRegistry(nil), background.NewMemoryNoticeInbox(nil))
 	reader := &fakeRemoteReader{snapshots: map[string]sandbox.ShellJobSnapshot{}}
 	// keeper 经构造器注入（与生产同一条路径）；需要断言顺序的测试用
@@ -101,7 +101,7 @@ func TestSubmitKeepAlivesBeforeTheYieldWait(t *testing.T) {
 	mr := miniredisRunT(t)
 	client := redisNewClient(mr)
 	t.Cleanup(func() { _ = client.Close() })
-	index := NewShellJobIndex(client, "weknora")
+	index := NewShellJobIndex(client, "knowledge-one")
 	bg := NewBackgroundWork(background.NewMemoryActivityRegistry(nil), background.NewMemoryNoticeInbox(nil))
 	// keeper 经构造器注入——与生产 provider 的接线路径一致，不是字段直塞。
 	svc := newRemoteServiceFixtureWithKeeper(t, bg, index, keeperFunc(
@@ -132,7 +132,7 @@ func TestSubmitFailsLoudlyWithoutKeepAliver(t *testing.T) {
 	mr := miniredisRunT(t)
 	client := redisNewClient(mr)
 	t.Cleanup(func() { _ = client.Close() })
-	index := NewShellJobIndex(client, "weknora")
+	index := NewShellJobIndex(client, "knowledge-one")
 	bg := NewBackgroundWork(background.NewMemoryActivityRegistry(nil), background.NewMemoryNoticeInbox(nil))
 	svc := newRemoteServiceFixtureWithKeeper(t, bg, index, nil)
 	require.True(t, svc.lifecycle.Events == nil, "nil emitter must not become a typed-nil interface")
@@ -688,7 +688,7 @@ func TestShellJobResultNotes(t *testing.T) {
 	require.Contains(t, payload.Note, "Do not pipe the command through tail or head")
 	r = ShellJobResult(snap, true)
 	payload = r.Payload.(ShellJobPayload)
-	require.Contains(t, payload.Note, "WeKnora Lite is closed")
+	require.Contains(t, payload.Note, "Hermon Knowledge One Lite is closed")
 	snap.Status.State = interfaces.WorkStateLost
 	payload = ShellJobResult(snap, false).Payload.(ShellJobPayload)
 	require.Contains(t, payload.Note, "watcher died")
@@ -987,7 +987,7 @@ func TestSweepKillsOrphansWhenTheWatcherDies(t *testing.T) {
 	require.Contains(t, script, "kill -TERM")
 	require.Contains(t, script, "99")
 	require.Contains(t, script, "77")
-	require.Contains(t, script, "weknora-sandbox-activity")
+	require.Contains(t, script, "knowledge-one-sandbox-activity")
 	require.Equal(t, "sbx1", opts.ExpectedSandboxID)
 	require.True(t, opts.SkipWorkspacePrep)
 	notices, err := bg.Inbox.Pending(context.Background(), ref)

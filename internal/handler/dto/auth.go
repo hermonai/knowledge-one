@@ -1,6 +1,6 @@
 package dto
 
-import "github.com/hermonai/knowledge-one/internal/types"
+import "github.com/hermon/knowledge-one/internal/types"
 
 // AuthLoginResponse is the HTTP-safe login / switch-tenant response shape.
 type AuthLoginResponse struct {

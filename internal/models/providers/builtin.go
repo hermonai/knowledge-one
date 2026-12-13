@@ -1,6 +1,6 @@
 package providers
 
-import "github.com/hermonai/knowledge-one/internal/models/internal/configcopy"
+import "github.com/hermon/knowledge-one/internal/models/internal/configcopy"
 
 // Builtins returns independent provider definitions without registering global state.
 func Builtins() []*Definition {

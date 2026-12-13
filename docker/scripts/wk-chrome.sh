@@ -11,7 +11,7 @@
 # A held seat always reaches the session browser, even before the agent has
 # opened one: the wrapper creates the root and restores the login state before
 # the first page loads. The root is the one the backend exports as
-# WEKNORA_BROWSER_ROOT, which wk-display records when the session claims the
+# KNOWLEDGE_ONE_BROWSER_ROOT, which wk-display records when the session claims the
 # seat.
 #
 # Paths are WK_*-overridable for the tests, same convention as the wrapper.
@@ -20,8 +20,8 @@ set -u
 CHROME_WK="${WK_CHROME_SHIM:-/usr/local/bin/chrome-wk}"
 DISPLAY_CMD="${WK_DISPLAY:-/usr/local/bin/wk-display}"
 AB="${WK_AB_CMD:-/usr/local/bin/agent-browser}"
-SESSIONS_ROOT="${WK_SESSIONS_ROOT:-/var/lib/weknora/sessions}"
-SINGLE_ROOT="${WK_SINGLE_BROWSER_ROOT:-/var/lib/weknora/browser/session}"
+SESSIONS_ROOT="${WK_SESSIONS_ROOT:-/var/lib/knowledge-one/sessions}"
+SINGLE_ROOT="${WK_SINGLE_BROWSER_ROOT:-/var/lib/knowledge-one/browser/session}"
 
 url=about:blank
 for a in "$@"; do
@@ -51,7 +51,7 @@ if [ -z "$root" ]; then
   [ -d "$root" ] || [ -d "$SESSIONS_ROOT" ] || root="$SINGLE_ROOT"
 fi
 
-export WEKNORA_SESSION_ID="$sid" WEKNORA_BROWSER_ROOT="$root"
+export KNOWLEDGE_ONE_SESSION_ID="$sid" KNOWLEDGE_ONE_BROWSER_ROOT="$root"
 # WK_DESKTOP_CLICK keeps a click from navigating the page of a running browser.
 export WK_DESKTOP_CLICK=1
 # The wrapper finds the browser, waits for browser sync, and opens the URL on

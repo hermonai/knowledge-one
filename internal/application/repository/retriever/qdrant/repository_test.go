@@ -13,8 +13,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/qdrant/go-client/qdrant"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -29,11 +29,11 @@ func TestMatchesCollectionName(t *testing.T) {
 		want       bool
 	}{
 		{"minimum dimension", "embeddings", "embeddings_1", true},
-		{"typical dimension", "weknora_embeddings", "weknora_embeddings_768", true},
+		{"typical dimension", "knowledge_one_embeddings", "knowledge_one_embeddings_768", true},
 		{"custom base", "team_42_vectors", "team_42_vectors_1536", true},
 		{"base ending in underscore", "vectors_", "vectors__768", true},
 		{"longer base", "vectors", "vectors_extra_768", false},
-		{"backup collection", "weknora_embeddings", "weknora_embeddings_backup_768", false},
+		{"backup collection", "knowledge_one_embeddings", "knowledge_one_embeddings_backup_768", false},
 		{"backup suffix", "vectors", "vectors_768_backup", false},
 		{"missing separator", "vectors", "vectors768", false},
 		{"missing dimension", "vectors", "vectors_", false},

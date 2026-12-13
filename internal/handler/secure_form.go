@@ -9,9 +9,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/agent/approval"
-	"github.com/hermonai/knowledge-one/internal/application/service/credential"
-	apperrors "github.com/hermonai/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/agent/approval"
+	"github.com/hermon/knowledge-one/internal/application/service/credential"
+	apperrors "github.com/hermon/knowledge-one/internal/errors"
 )
 
 // maxSecureFormBody bounds a submission: 12 extra fields and two login parts

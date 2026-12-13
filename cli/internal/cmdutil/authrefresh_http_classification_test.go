@@ -6,9 +6,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/secrets"
-	"github.com/hermonai/knowledge-one/cli/internal/testutil"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/secrets"
+	"github.com/hermon/knowledge-one/cli/internal/testutil"
+	sdk "github.com/hermon/knowledge-one/client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

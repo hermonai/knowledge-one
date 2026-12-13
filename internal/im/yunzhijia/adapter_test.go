@@ -16,7 +16,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/im"
 )
 
 type roundTripFunc func(*http.Request) (*http.Response, error)
@@ -28,8 +28,8 @@ func (f roundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) {
 func TestVerifyCallbackSignature(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	msg := callbackMessage{
-		Type: 2, RobotID: "robot", RobotName: "WeKnora", OperatorOpenid: "user",
-		OperatorName: "User", Time: 123, MsgID: "message", Content: "@WeKnora hello",
+		Type: 2, RobotID: "robot", RobotName: "Hermon Knowledge One", OperatorOpenid: "user",
+		OperatorName: "User", Time: 123, MsgID: "message", Content: "@Hermon Knowledge One hello",
 	}
 	body, err := json.Marshal(msg)
 	if err != nil {
@@ -56,7 +56,7 @@ func TestVerifyCallbackSignature(t *testing.T) {
 
 func TestToIncomingMessageRequiresRobotMention(t *testing.T) {
 	msg := &callbackMessage{
-		Type: 2, RobotID: "robot", RobotName: "WeKnora", OperatorOpenid: "user",
+		Type: 2, RobotID: "robot", RobotName: "Hermon Knowledge One", OperatorOpenid: "user",
 		OperatorName: "User", Time: 123, MsgID: "message", Content: "hello",
 	}
 	if got := toIncomingMessage(t.Context(), msg); got != nil {
@@ -65,10 +65,10 @@ func TestToIncomingMessageRequiresRobotMention(t *testing.T) {
 }
 
 func TestCleanAtMentionRequiresNameBoundary(t *testing.T) {
-	if _, mentioned := cleanAtMention("@WeKnoraPlus hello", "WeKnora"); mentioned {
+	if _, mentioned := cleanAtMention("@KnowledgeOnePlus hello", "Hermon Knowledge One"); mentioned {
 		t.Fatal("longer user name must not be treated as a robot mention")
 	}
-	if got, mentioned := cleanAtMention("@WeKnora：你好", "WeKnora"); !mentioned || got != "你好" {
+	if got, mentioned := cleanAtMention("@Hermon Knowledge One：你好", "Hermon Knowledge One"); !mentioned || got != "你好" {
 		t.Fatalf("cleanAtMention() = %q, %v; want 你好, true", got, mentioned)
 	}
 }

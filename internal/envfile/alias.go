@@ -35,6 +35,17 @@ const (
 //
 // The function is idempotent: running it twice produces the same environment.
 func ApplyPrefixAliases() []string {
+	// Older installations may only supply the legacy spelling.
+	for _, entry := range os.Environ() {
+		name, value, ok := strings.Cut(entry, "=")
+		if !ok || !strings.HasPrefix(name, LegacyPrefix) || name == LegacyPrefix {
+			continue
+		}
+		key := CanonicalPrefix + strings.TrimPrefix(name, LegacyPrefix)
+		if _, exists := os.LookupEnv(key); !exists {
+			_ = os.Setenv(key, value)
+		}
+	}
 	aliased := make([]string, 0, 8)
 	for _, entry := range os.Environ() {
 		name, value, ok := strings.Cut(entry, "=")

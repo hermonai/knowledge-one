@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"strings"
 
-	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
+	agenttools "github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/models/chat"
 )
 
 const (

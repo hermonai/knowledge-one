@@ -3,9 +3,9 @@ package docparser
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser/anydoc"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser/anydoc"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 // Locally advertised parser formats must pass the shared import gate used by

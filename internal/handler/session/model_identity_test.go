@@ -3,8 +3,8 @@ package session
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/stream"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/stream"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 

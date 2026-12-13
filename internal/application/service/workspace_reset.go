@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // workspaceResetTimeout bounds the git rollback. clean -fdx may delete a large
@@ -78,8 +78,8 @@ func gitWorkspaceEnsureRepo() string {
 	return `git_ws rev-parse --git-dir >/dev/null 2>&1 || {
   mkdir -p "$(dirname "$GIT_DIR")"
   git_ws init -q
-  git_ws config user.email agent@weknora.local
-  git_ws config user.name 'WeKnora Agent'
+  git_ws config user.email agent@knowledge-one.local
+  git_ws config user.name 'Hermon Knowledge One Agent'
 }
 `
 }
@@ -161,7 +161,7 @@ func gitWorkspaceAdoptLegacyRepo() string {
 	return `if ! git_ws rev-parse --git-dir >/dev/null 2>&1; then
   legacy_git_dir="$WORK_TREE/.git"
   legacy_owner=$(git -c safe.directory='*' --git-dir="$legacy_git_dir" config user.email 2>/dev/null || true)
-  if [ "$legacy_owner" = agent@weknora.local ]; then
+  if [ "$legacy_owner" = agent@knowledge-one.local ]; then
     mkdir -p "$(dirname "$GIT_DIR")"
     mv "$legacy_git_dir" "$GIT_DIR"
   fi

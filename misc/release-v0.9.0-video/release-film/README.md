@@ -1,4 +1,4 @@
-# WeKnora v0.9.0 — release film
+# Hermon Knowledge One v0.9.0 — release film
 
 165 seconds · 1920 × 1080 · 60 fps · H.264 / AAC · English narration + embedded subtitles · no music.
 Approved by the user on 2026-10-28. The published-release step remains separate.
@@ -81,9 +81,9 @@ node release-film/check.mjs
 node release-film/render.mjs video
 python3 release-film/sfx.py
 python3 release-film/mix.py
-ffmpeg -v error -y -i out/release-film/video-silent.mp4 -i out/release-film/soundtrack.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -t 165 -movflags +faststart out/release-film/weknora-v0.9.0-narrated-en.mp4
+ffmpeg -v error -y -i out/release-film/video-silent.mp4 -i out/release-film/soundtrack.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -t 165 -movflags +faststart out/release-film/knowledge-one-v0.9.0-narrated-en.mp4
 python3 release-film/validate.py
-cp out/release-film/weknora-v0.9.0-narrated-en.mp4 out/release-film/weknora-v0.9.0-en.mp4
+cp out/release-film/knowledge-one-v0.9.0-narrated-en.mp4 out/release-film/knowledge-one-v0.9.0-en.mp4
 ```
 
 The renderer uses an empty browser context, blocks external requests and renders

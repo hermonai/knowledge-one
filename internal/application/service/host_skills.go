@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // HostSkillTree is the on-disk skill version tree used by Lite local installs.

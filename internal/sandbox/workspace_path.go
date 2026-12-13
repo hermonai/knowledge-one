@@ -1,6 +1,6 @@
 package sandbox
 
-import "github.com/hermonai/knowledge-one/internal/sandbox/workspace"
+import "github.com/hermon/knowledge-one/internal/sandbox/workspace"
 
 // ResolveWorkspacePathIn anchors a relative path at the layout root.
 func ResolveWorkspacePathIn(l WorkspaceLayout, value string) string {

@@ -3,9 +3,9 @@ package approval
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/agent/policy"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/policy"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // RiskChecker reads and records the risk policy of MCP tools. A Checker that
@@ -78,7 +78,7 @@ func (g *Gate) Action(ctx context.Context, tenantID uint64, serviceID string, to
 func (g *Gate) failedAction(ctx context.Context, err error) policy.Action {
 	// Default fail-close: a transient DB error must NOT silently allow a
 	// dangerous tool to run. Operators can opt into legacy behaviour via
-	// WEKNORA_AGENT_TOOL_APPROVAL_FAIL_OPEN=true.
+	// KNOWLEDGE_ONE_AGENT_TOOL_APPROVAL_FAIL_OPEN=true.
 	if g.failClose {
 		logger.GetLogger(ctx).Warnf("mcp tool approval check failed (fail-close: requiring approval): %v", err)
 		return policy.Action{Risk: policy.RiskWrite, Always: true}

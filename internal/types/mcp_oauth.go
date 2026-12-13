@@ -3,7 +3,7 @@ package types
 import (
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/utils"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 )

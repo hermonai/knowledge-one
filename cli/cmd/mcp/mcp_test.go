@@ -12,8 +12,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 // newTestCmd builds the mcp tree with the given factory and silences
@@ -141,9 +141,9 @@ func TestServe_AgentHelp(t *testing.T) {
 }
 
 func TestServe_AgentHelpJSON(t *testing.T) {
-	// The WEKNORA_AGENT_HELP=1 path renders the blob as JSON on stdout
+	// The KNOWLEDGE_ONE_AGENT_HELP=1 path renders the blob as JSON on stdout
 	// instead of human help text; decode it the way an agent would.
-	t.Setenv("WEKNORA_AGENT_HELP", "1")
+	t.Setenv("KNOWLEDGE_ONE_AGENT_HELP", "1")
 	serve := NewCmd(cmdutil.New()).Commands()[0]
 	var buf bytes.Buffer
 	serve.SetOut(&buf)
@@ -167,7 +167,7 @@ func TestServe_HumanHelpShowsWarnings(t *testing.T) {
 	// Without the env toggle, the same warnings render as an "AI agents:"
 	// block appended to human help; the two channels share one source
 	// list, so this pins that they cannot drift.
-	t.Setenv("WEKNORA_AGENT_HELP", "")
+	t.Setenv("KNOWLEDGE_ONE_AGENT_HELP", "")
 	serve := NewCmd(cmdutil.New()).Commands()[0]
 	var buf bytes.Buffer
 	serve.SetOut(&buf)

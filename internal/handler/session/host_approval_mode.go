@@ -7,9 +7,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/logger"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // HostApprovalModes reads and switches the Lite host approval mode of one
@@ -44,7 +44,7 @@ func (h *Handler) checkOwnedHostModeSession(c *gin.Context) (string, bool) {
 func (h *Handler) lookupHostModeSession(c *gin.Context, write bool) (string, bool) {
 	ctx := c.Request.Context()
 	if h.hostModes == nil {
-		_ = c.Error(errors.NewNotFoundError("host approval mode is only available in Knowledge One Lite"))
+		_ = c.Error(errors.NewNotFoundError("host approval mode is only available in Hermon Knowledge One Lite"))
 		return "", false
 	}
 	id := secutils.SanitizeForLog(c.Param("id"))

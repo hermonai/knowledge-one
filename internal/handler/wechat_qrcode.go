@@ -3,8 +3,8 @@ package handler
 import (
 	"net/http"
 
-	"github.com/hermonai/knowledge-one/internal/im/wechat"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/im/wechat"
+	"github.com/hermon/knowledge-one/internal/logger"
 	"github.com/gin-gonic/gin"
 )
 

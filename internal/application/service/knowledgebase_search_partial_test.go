@@ -6,8 +6,8 @@ import (
 	stderrors "errors"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/application/service/retriever"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/service/retriever"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/sirupsen/logrus"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

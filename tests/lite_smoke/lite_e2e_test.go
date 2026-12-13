@@ -44,7 +44,7 @@ func (b *syncBuffer) String() string {
 	return b.buf.String()
 }
 
-// TestLiteEditionEndToEndSmoke boots a real compiled WeKnora-lite server
+// TestLiteEditionEndToEndSmoke boots a real compiled knowledge-one-lite server
 // subprocess (SQLite + sqlite-vec + FTS5 + local storage + in-memory stream
 // manager, zero external services) and exercises the full user journey:
 // health/system info -> register & login -> model creation -> KB creation ->
@@ -58,12 +58,12 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 	require.NoError(t, os.Symlink(filepath.Join(repoRoot, "config"), filepath.Join(workDir, "config")))
 	require.NoError(t, os.Symlink(filepath.Join(repoRoot, "migrations"), filepath.Join(workDir, "migrations")))
 
-	binPath := filepath.Join(workDir, "WeKnora-lite")
+	binPath := filepath.Join(workDir, "knowledge-one-lite")
 	if runtime.GOOS == "windows" {
 		binPath += ".exe"
 	}
 	ldflags := strings.Join([]string{
-		"-X github.com/hermonai/knowledge-one/internal/handler.Edition=lite",
+		"-X github.com/hermon/knowledge-one/internal/handler.Edition=lite",
 		"-X google.golang.org/protobuf/reflect/protoregistry.conflictPolicy=warn",
 	}, " ")
 	buildCmd := exec.Command(
@@ -79,7 +79,7 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 		"CGO_CFLAGS=-Wno-deprecated-declarations",
 	)
 	buildOut, err := buildCmd.CombinedOutput()
-	require.NoErrorf(t, err, "build WeKnora-lite failed:\n%s", string(buildOut))
+	require.NoErrorf(t, err, "build knowledge-one-lite failed:\n%s", string(buildOut))
 
 	port := allocateFreePort(t)
 	baseURL := fmt.Sprintf("http://127.0.0.1:%d", port)
@@ -99,7 +99,7 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 		"SERVER_HOST=127.0.0.1",
 		"SERVER_PORT="+strconv.Itoa(port),
 		"DB_DRIVER=sqlite",
-		"DB_PATH="+filepath.Join(workDir, "data", "weknora.db"),
+		"DB_PATH="+filepath.Join(workDir, "data", "knowledge-one.db"),
 		"RETRIEVE_DRIVER=sqlite",
 		"STORAGE_TYPE=local",
 		"LOCAL_STORAGE_BASE_DIR="+filepath.Join(workDir, "data", "files"),
@@ -107,7 +107,7 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 		"JWT_SECRET=lite-smoke-jwt-secret-at-least-32-bytes!!",
 		"SYSTEM_AES_KEY=0123456789abcdef0123456789abcdef",
 		"NEO4J_ENABLE=false",
-		"WEKNORA_SANDBOX_MODE=disabled",
+		"KNOWLEDGE_ONE_SANDBOX_MODE=disabled",
 		"ENABLE_GRAPH_RAG=false",
 		"DISABLE_REGISTRATION=false",
 		"SSRF_WHITELIST=127.0.0.1,localhost",
@@ -138,7 +138,7 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 			}
 		}
 		if t.Failed() {
-			t.Logf("WeKnora-lite server logs:\n%s", serverLogs.String())
+			t.Logf("knowledge-one-lite server logs:\n%s", serverLogs.String())
 		}
 	})
 
@@ -389,9 +389,9 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 	require.NoError(t, srvCmd.Process.Signal(syscall.SIGTERM))
 	select {
 	case <-done:
-		require.NoErrorf(t, waitErr, "WeKnora-lite did not exit cleanly on SIGTERM:\n%s", serverLogs.String())
+		require.NoErrorf(t, waitErr, "knowledge-one-lite did not exit cleanly on SIGTERM:\n%s", serverLogs.String())
 	case <-time.After(15 * time.Second):
-		t.Fatalf("timed out waiting for WeKnora-lite graceful shutdown:\n%s", serverLogs.String())
+		t.Fatalf("timed out waiting for knowledge-one-lite graceful shutdown:\n%s", serverLogs.String())
 	}
 }
 
@@ -456,7 +456,7 @@ func startLoopbackOpenAIServer(t *testing.T) *httptest.Server {
 			return
 		}
 
-		reply := "Helios-7492 configures the zero-dependency WeKnora Lite retrieval engine."
+		reply := "Helios-7492 configures the zero-dependency Hermon Knowledge One Lite retrieval engine."
 		for _, m := range req.Messages {
 			text := fmt.Sprint(m.Content)
 			if strings.Contains(text, "rewrite") || strings.Contains(text, "改写") {
@@ -483,7 +483,7 @@ func startLoopbackOpenAIServer(t *testing.T) *httptest.Server {
 		w.Header().Set("Content-Type", "text/event-stream")
 		w.Header().Set("Cache-Control", "no-cache")
 		flusher, _ := w.(http.Flusher)
-		for _, part := range []string{"Helios-7492 ", "configures WeKnora Lite."} {
+		for _, part := range []string{"Helios-7492 ", "configures Hermon Knowledge One Lite."} {
 			chunk, _ := json.Marshal(map[string]any{
 				"id":      "chatcmpl-smoke",
 				"object":  "chat.completion.chunk",
@@ -564,7 +564,7 @@ func waitForHealth(
 	for time.Now().Before(deadline) {
 		select {
 		case <-done:
-			t.Fatalf("WeKnora-lite exited before becoming healthy (%v):\n%s", waitErr(), logs.String())
+			t.Fatalf("knowledge-one-lite exited before becoming healthy (%v):\n%s", waitErr(), logs.String())
 		default:
 		}
 		resp, err := client.Get(baseURL + "/health")
@@ -576,7 +576,7 @@ func waitForHealth(
 		}
 		time.Sleep(150 * time.Millisecond)
 	}
-	t.Fatalf("WeKnora-lite health check timed out:\n%s", logs.String())
+	t.Fatalf("knowledge-one-lite health check timed out:\n%s", logs.String())
 }
 
 func createModel(t *testing.T, client *http.Client, baseURL, token string, payload map[string]any) string {

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -113,9 +113,9 @@ func TestEffectiveTenantSkillsInjectsReadySkillsOnDocker(t *testing.T) {
 	fx.configs.entity.SandboxType = "docker"
 	fx.configs.entity.Config.SandboxType = "docker"
 	fx.configs.entity.Config.E2B = nil
-	fx.configs.entity.Config.Docker = &types.DockerSandboxConfig{Image: "weknora/sandbox:base", Host: host}
+	fx.configs.entity.Config.Docker = &types.DockerSandboxConfig{Image: "knowledge-one/sandbox:base", Host: host}
 	fx.configs.entity.Config.SkillImage = &types.SkillImageConfig{
-		SnapshotID:       "weknora-skill/weknora-sk-cfg1-g1",
+		SnapshotID:       "knowledge-one-skill/knowledge-one-sk-cfg1-g1",
 		Generation:       1,
 		OwnerFingerprint: sandbox.SkillImageFingerprint("docker", "", host),
 	}

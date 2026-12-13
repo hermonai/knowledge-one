@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// TestFAQImportProgressUnmarshalsServerFields reproduces Tencent/WeKnora#5691:
+// TestFAQImportProgressUnmarshalsServerFields reproduces hermon/knowledge-one#5691:
 // the server's GET /api/v1/faq/import/progress/{task_id} returns seven fields
 // that client.FAQImportProgress used to drop silently on unmarshal.
 func TestFAQImportProgressUnmarshalsServerFields(t *testing.T) {

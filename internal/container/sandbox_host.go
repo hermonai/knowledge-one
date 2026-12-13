@@ -8,12 +8,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/localsandbox"
-	"github.com/hermonai/knowledge-one/internal/localsandbox/adapter"
-	"github.com/hermonai/knowledge-one/internal/localsandbox/skilltree"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/localsandbox"
+	"github.com/hermon/knowledge-one/internal/localsandbox/adapter"
+	"github.com/hermon/knowledge-one/internal/localsandbox/skilltree"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/sandbox"
 )
 
 // Host adapters must not version the user's workspace. This compile-time check
@@ -30,7 +30,7 @@ type hostSandboxDeps struct {
 	homeDir    string
 	appDataDir string
 	// sessionRoot is where auto-allocated session workspaces go. Empty falls
-	// back to ~/.weknora/sessions.
+	// back to ~/.knowledge-one/sessions.
 	sessionRoot string
 	skillsRoot  string
 	// projects maps a session to a user-approved project directory.
@@ -163,16 +163,16 @@ func finishHostSandbox(parts *hostSandboxParts, skillsRoot string) service.HostS
 }
 
 func defaultHostSessionRoot(homeDir string) string {
-	return filepath.Join(homeDir, ".weknora", "sessions")
+	return filepath.Join(homeDir, ".knowledge-one", "sessions")
 }
 
 func defaultHostSkillsRoot(homeDir string) string {
-	return filepath.Join(homeDir, ".weknora", "skills")
+	return filepath.Join(homeDir, ".knowledge-one", "skills")
 }
 
 func hostAppDataDir(home string) string {
 	if dir, err := os.UserConfigDir(); err == nil && strings.TrimSpace(dir) != "" {
-		return filepath.Join(dir, "WeKnora Lite")
+		return filepath.Join(dir, "Hermon Knowledge One Lite")
 	}
-	return filepath.Join(home, "Library", "Application Support", "WeKnora Lite")
+	return filepath.Join(home, "Library", "Application Support", "Hermon Knowledge One Lite")
 }

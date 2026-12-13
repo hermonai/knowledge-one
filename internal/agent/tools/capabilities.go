@@ -13,7 +13,7 @@
 package tools
 
 import (
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // KBCapability names the capability flags a knowledge base can expose.

@@ -1,4 +1,4 @@
-// Package ima implements the WeKnora data source connector for Tencent IMA
+// Package ima implements the Hermon Knowledge One data source connector for Tencent IMA
 // (ima.qq.com), syncing documents and files out of IMA knowledge bases via the
 // /openapi/wiki/v1 OpenAPI.
 package ima
@@ -17,15 +17,15 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 const (
 	defaultTimeout  = 60 * time.Second
 	defaultPageSize = 50
-	userAgent       = "WeKnora-IMA-Connector/1.0"
+	userAgent       = "knowledge-one-IMA-Connector/1.0"
 
 	// IMA hard limit: get_knowledge_list max limit=50; search_knowledge_base max=20.
 	searchPageSize = 20

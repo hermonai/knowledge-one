@@ -1,6 +1,6 @@
-# WeKnora HTTP Client
+# Hermon Knowledge One HTTP Client
 
-This package provides a client library for interacting with WeKnora services, supporting all HTTP-based interface calls, making it easier for other modules to integrate with WeKnora services without having to write HTTP request code directly.
+This package provides a client library for interacting with Hermon Knowledge One services, supporting all HTTP-based interface calls, making it easier for other modules to integrate with Hermon Knowledge One services without having to write HTTP request code directly.
 
 ## Main Features
 
@@ -26,7 +26,7 @@ The client includes the following main functional modules:
 ```go
 import (
     "context"
-    "github.com/Tencent/WeKnora/client"
+    "github.com/hermon/knowledge-one/client"
     "time"
 )
 

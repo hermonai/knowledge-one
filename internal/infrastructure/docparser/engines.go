@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/infrastructure/docparser/anydoc"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/infrastructure/docparser/anydoc"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // Engine names, as stored in knowledge base parser rules and shown in the UI.

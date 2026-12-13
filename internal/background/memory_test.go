@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/background/backgroundtest"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/background/backgroundtest"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 type fakeClock struct {

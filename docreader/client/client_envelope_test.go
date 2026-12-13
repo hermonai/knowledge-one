@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	pb "github.com/hermonai/knowledge-one/docreader/proto"
+	pb "github.com/hermon/knowledge-one/docreader/proto"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"

@@ -19,7 +19,7 @@
 package sandbox
 
 import (
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // SandboxIdentity is the comparable projection of a config: two configs with

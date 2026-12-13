@@ -15,11 +15,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/hitl"
-	"github.com/hermonai/knowledge-one/internal/agent/policy"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/hitl"
+	"github.com/hermon/knowledge-one/internal/agent/policy"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Checker answers per-tool MCP policy questions used during registration and execution.
@@ -188,8 +188,8 @@ func NewGate(cfg *config.Config, checker Checker, broker *hitl.Broker) *Gate {
 	broker.RegisterKind(types.AgentPromptKindPageAction, types.ValidatePageActionResponse)
 	broker.RegisterKind(types.AgentPromptKindSecureForm, types.ValidateSecureFormResponse)
 	// Default fail-close: if the checker errors, require approval (safer for a
-	// HITL feature). Set WEKNORA_AGENT_TOOL_APPROVAL_FAIL_OPEN=true to revert.
-	failClose := !strings.EqualFold(strings.TrimSpace(os.Getenv("WEKNORA_AGENT_TOOL_APPROVAL_FAIL_OPEN")), "true")
+	// HITL feature). Set KNOWLEDGE_ONE_AGENT_TOOL_APPROVAL_FAIL_OPEN=true to revert.
+	failClose := !strings.EqualFold(strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_AGENT_TOOL_APPROVAL_FAIL_OPEN")), "true")
 	return &Gate{checker: checker, timeout: timeout, hotWait: hotWait, broker: broker, failClose: failClose}
 }
 

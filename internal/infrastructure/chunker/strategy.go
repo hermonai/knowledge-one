@@ -11,7 +11,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // Strategy values for SplitterConfig.Strategy.

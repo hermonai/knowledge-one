@@ -1,8 +1,8 @@
 # Claw Skill
 
-Claw Skill 为 OpenClaw 生态中的智能体提供 Knowledge One 接入能力，通过 REST API 上传文档、导入网页和执行跨库检索。
+Claw Skill 为 OpenClaw 生态中的智能体提供 Hermon Knowledge One 接入能力，通过 REST API 上传文档、导入网页和执行跨库检索。
 
-技能托管在 ClawHub，包名为 [`@lyingbug/weknora`](https://clawhub.ai/lyingbug/weknora)，许可证为 MIT-0。调用能力与权限由所连接的 Knowledge One API 决定。
+技能托管在 ClawHub，包名为 [`@lyingbug/weknora`](https://clawhub.ai/lyingbug/weknora)，许可证为 MIT-0。调用能力与权限由所连接的 Hermon Knowledge One API 决定。
 
 ## 主要功能 {#能做什么}
 
@@ -22,7 +22,7 @@ Claw Skill 为 OpenClaw 生态中的智能体提供 Knowledge One 接入能力�
 2. **设置环境变量**：在终端或 `~/.zshrc` / `~/.bashrc` 里设置
 
    ```bash
-   export WEKNORA_BASE_URL=https://your-weknora.example.com/api/v1
+   export WEKNORA_BASE_URL=https://your-knowledge-one.example.com/api/v1
    export WEKNORA_API_KEY=sk-xxxxx
    ```
 

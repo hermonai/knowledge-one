@@ -3,7 +3,7 @@ package chatpipeline
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Plugin defines the interface for chat pipeline plugins

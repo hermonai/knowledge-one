@@ -3,7 +3,7 @@ package feishu
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/im"
 	larkim "github.com/larksuite/oapi-sdk-go/v3/service/im/v1"
 )
 
@@ -42,7 +42,7 @@ func TestConvertEventKeepsGroupMessageThatMentionsBot(t *testing.T) {
 				Mentions: []*larkim.MentionEvent{{
 					Key:           stringPtr("@_user_1"),
 					MentionedType: stringPtr("bot"),
-					Name:          stringPtr("WeKnora"),
+					Name:          stringPtr("Hermon Knowledge One"),
 					Id:            &larkim.UserId{OpenId: stringPtr("ou_bot")},
 				}},
 			},
@@ -117,7 +117,7 @@ func TestConvertEventResolvesMentions(t *testing.T) {
 			mentions: []*larkim.MentionEvent{
 				{Key: stringPtr("@_user_1"), Name: stringPtr("王五"), Id: &larkim.UserId{OpenId: stringPtr("ou_person")}},
 				{
-					Key: stringPtr("@_user_2"), Name: stringPtr("WeKnora"), MentionedType: stringPtr("bot"),
+					Key: stringPtr("@_user_2"), Name: stringPtr("Hermon Knowledge One"), MentionedType: stringPtr("bot"),
 					Id: &larkim.UserId{OpenId: stringPtr("ou_bot")},
 				},
 			},
@@ -131,7 +131,7 @@ func TestConvertEventResolvesMentions(t *testing.T) {
 			mentions: []*larkim.MentionEvent{
 				{Key: stringPtr("@_user_1"), Name: stringPtr("王五"), Id: &larkim.UserId{OpenId: stringPtr("ou_person")}},
 				{
-					Key: stringPtr("@_user_2"), Name: stringPtr("WeKnora"), MentionedType: stringPtr("bot"),
+					Key: stringPtr("@_user_2"), Name: stringPtr("Hermon Knowledge One"), MentionedType: stringPtr("bot"),
 					Id: &larkim.UserId{OpenId: stringPtr("ou_bot")},
 				},
 			},

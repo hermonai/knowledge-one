@@ -3,7 +3,7 @@ package tools
 import (
 	"html"
 
-	"github.com/hermonai/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/models/chat"
 )
 
 // SanitizeMessages validates and fixes a message array for LLM compatibility.

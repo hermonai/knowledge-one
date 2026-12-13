@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // markSkipGeneratedQuestions sets SkipGeneratedQuestions from the live switch

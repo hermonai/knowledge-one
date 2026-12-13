@@ -3,7 +3,7 @@ package tools
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/modelcontext"
+	"github.com/hermon/knowledge-one/internal/modelcontext"
 )
 
 // Every built-in tool must declare a model-handle policy. Without an entry,
@@ -54,8 +54,8 @@ func TestEveryBuiltInToolDeclaresAModelHandlePolicy(t *testing.T) {
 		ToolReadPage,
 		ToolSelectTab,
 		ToolFillPage,
-		ToolSearchWeKnoraDocs,
-		ToolReadWeKnoraDoc,
+		ToolSearchKnowledgeOneDocs,
+		ToolReadKnowledgeOneDoc,
 	}
 	for _, name := range builtIns {
 		if !modelcontext.HasToolPolicy(name) {

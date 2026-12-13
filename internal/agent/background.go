@@ -4,10 +4,10 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/background"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/background"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // BackgroundRun is the run-scoped source of background-work context. The

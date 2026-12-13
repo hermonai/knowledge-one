@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -24,8 +24,8 @@ import (
 // checks the deterministic tiers and that the prompt still carries the rules
 // the boundary cases depend on. Given a real model it scores the model tier:
 //
-//	WEKNORA_MEMORY_EVAL_MODEL=<model id> \
-//	WEKNORA_MEMORY_EVAL_BASE_URL=... WEKNORA_MEMORY_EVAL_API_KEY=... \
+//	KNOWLEDGE_ONE_MEMORY_EVAL_MODEL=<model id> \
+//	KNOWLEDGE_ONE_MEMORY_EVAL_BASE_URL=... KNOWLEDGE_ONE_MEMORY_EVAL_API_KEY=... \
 //	go test ./internal/application/service/memory/ -run TestTopicMergeEval -v
 
 type topicEvalCase struct {
@@ -138,11 +138,11 @@ func TestExtractionPromptDoesNotDumpEveryTrackedTopic(t *testing.T) {
 }
 
 // TestTopicMergeEval scores the model tier against the golden set.
-// Skipped unless WEKNORA_MEMORY_EVAL_MODEL is set.
+// Skipped unless KNOWLEDGE_ONE_MEMORY_EVAL_MODEL is set.
 func TestTopicMergeEval(t *testing.T) {
-	modelID := strings.TrimSpace(os.Getenv("WEKNORA_MEMORY_EVAL_MODEL"))
+	modelID := strings.TrimSpace(os.Getenv("KNOWLEDGE_ONE_MEMORY_EVAL_MODEL"))
 	if modelID == "" {
-		t.Skip("set WEKNORA_MEMORY_EVAL_MODEL (plus base URL / API key) to score topic merging")
+		t.Skip("set KNOWLEDGE_ONE_MEMORY_EVAL_MODEL (plus base URL / API key) to score topic merging")
 	}
 	set := loadTopicEvalSet(t)
 	chatModel, err := newEvalChatModel(modelID)

@@ -229,7 +229,7 @@ watch(
 
 if (typeof window !== 'undefined' && !isEmbedSurface()) {
   void initI18n().catch((err) => {
-    console.warn('[Knowledge One] Initial locale bundle failed to preload; will retry on bootstrap:', err)
+    console.warn('[Hermon Knowledge One] Initial locale bundle failed to preload; will retry on bootstrap:', err)
   })
 }
 

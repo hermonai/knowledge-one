@@ -19,8 +19,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/localsandbox/core"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/localsandbox/core"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // seatbeltExecPath is hard-coded rather than resolved through PATH: a PATH

@@ -6,7 +6,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox/workspace"
+	"github.com/hermon/knowledge-one/internal/sandbox/workspace"
 )
 
 const (
@@ -30,7 +30,7 @@ func IsHostSkillTarget(configID string) bool {
 	return strings.TrimSpace(configID) == HostSkillTargetID
 }
 
-const skillShellArgv0 = "weknora-skill"
+const skillShellArgv0 = "knowledge-one-skill"
 
 // ErrInvalidSkillName is returned when a skill name would escape SkillsImageRoot
 // or is not a single path segment.
@@ -92,7 +92,7 @@ func SkillRequirementsPathIn(skillDir string) string {
 	if strings.TrimSpace(skillDir) == "" {
 		return ""
 	}
-	return path.Join(skillDir, ".weknora", "requirements.json")
+	return path.Join(skillDir, ".knowledge-one", "requirements.json")
 }
 
 // RunnableWorkspaceScript reports whether scriptPath is a session-writable
@@ -110,7 +110,7 @@ func RunnableWorkspaceScriptIn(l WorkspaceLayout, scriptPath string) (string, bo
 // ValidatedSessionOutputDir normalises a configured artifact directory and
 // reports whether it may be used.
 //
-// It is the single gate for every WEKNORA_SKILL_OUTPUT_DIR override, wherever
+// It is the single gate for every KNOWLEDGE_ONE_SKILL_OUTPUT_DIR override, wherever
 // it comes from: the host environment the app reads at startup, or a tenant's
 // sandbox config. Without it the two disagreed — execution validated the path
 // and fell back to SessionOutputRoot, while the tools and the artifact
@@ -131,7 +131,7 @@ func ValidatedOutputDirIn(l WorkspaceLayout, dir string) (string, bool) {
 }
 
 // ValidatedImageSkillDir reports whether skillDir is exactly one installed
-// skill directory under SkillsImageRoot (for example /opt/weknora/tenant/skills/pdf).
+// skill directory under SkillsImageRoot (for example /opt/knowledge-one/tenant/skills/pdf).
 func ValidatedImageSkillDir(skillDir string) (string, bool) {
 	return ValidatedSkillDirUnder(SkillsImageRoot, skillDir)
 }
@@ -246,5 +246,5 @@ func SkillInterpreterCommand(skillDir, scriptPath string) (string, []string) {
 // SkillCommandPath is shared by normal skill execution and installation verification.
 func SkillCommandPath(dir string) string {
 	return path.Join(dir, ".venv", "bin") + ":" +
-		path.Join(dir, "node_modules", ".bin") + ":" + path.Join(dir, ".weknora", "bin")
+		path.Join(dir, "node_modules", ".bin") + ":" + path.Join(dir, ".knowledge-one", "bin")
 }

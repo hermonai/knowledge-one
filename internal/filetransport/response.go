@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"time"
 
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // Options defines response metadata for an already-authorized reader.

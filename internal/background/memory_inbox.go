@@ -5,7 +5,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // MemoryNoticeInbox is the single-process NoticeInbox used by Lite.

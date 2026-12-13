@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hermonai/knowledge-one/internal/models"
-	"github.com/hermonai/knowledge-one/internal/models/internal/configcopy"
+	"github.com/hermon/knowledge-one/internal/models"
+	"github.com/hermon/knowledge-one/internal/models/internal/configcopy"
 )
 
 //go:embed data/models.generated.json

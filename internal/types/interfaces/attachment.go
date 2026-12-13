@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // ErrAttachmentNotFound indicates that a reference is absent from the authorized inventory.

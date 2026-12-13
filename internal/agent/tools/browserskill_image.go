@@ -8,7 +8,7 @@ import (
 	_ "image/jpeg" // Register JPEG decoding for screenshot validation.
 	_ "image/png"  // Register PNG decoding for screenshot validation.
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Keep binary data out of model text. Data serves the result card, Images feeds

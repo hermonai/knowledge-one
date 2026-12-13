@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 )
@@ -326,7 +326,7 @@ func isASCIIDigits(s string) bool {
 	return len(s) > 0
 }
 
-// ChannelSession maps an IM channel (user+chat combination) to a WeKnora session.
+// ChannelSession maps an IM channel (user+chat combination) to a Hermon Knowledge One session.
 // This allows the IM integration to maintain conversation continuity.
 type ChannelSession struct {
 	ID          string         `json:"id"            gorm:"type:varchar(36);primaryKey;default:uuid_generate_v4()"`

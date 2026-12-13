@@ -81,13 +81,13 @@ function tokenize(text: string): string[] {
   return tokens
 }
 
-const repo = 'https://github.com/Tencent/WeKnora'
+const repo = 'https://github.com/hermon/knowledge-one'
 
 export default withMermaid(
   defineConfig({
-    title: 'Knowledge One',
-    titleTemplate: ':title · Knowledge One 文档',
-    description: 'Knowledge One（维娜拉）官方文档：部署、配置、功能说明、API 参考与二次开发',
+    title: 'Hermon Knowledge One',
+    titleTemplate: ':title · Hermon Knowledge One 文档',
+    description: 'Hermon Knowledge One官方文档：部署、配置、功能说明、API 参考与二次开发',
     lang: 'zh-CN',
     base: '/docs/',
     cleanUrls: true,
@@ -104,7 +104,7 @@ export default withMermaid(
       ['link', { rel: 'icon', href: '/docs/favicon.ico', type: 'image/x-icon' }],
       ['meta', { name: 'theme-color', content: '#101f38' }],
       ['meta', { property: 'og:type', content: 'website' }],
-      ['meta', { property: 'og:title', content: 'Knowledge One 文档' }],
+      ['meta', { property: 'og:title', content: 'Hermon Knowledge One 文档' }],
       [
         'meta',
         {
@@ -129,12 +129,12 @@ export default withMermaid(
 
     themeConfig: {
       logoLink: { link: '/', target: '_self' },
-      siteTitle: 'Knowledge One',
+      siteTitle: 'Hermon Knowledge One',
 
       nav: [],
 
-      weknoraVersion: repoVersionLabel,
-      weknoraScreenshotSizes: readScreenshotSizes(resolve(root, 'public/screenshots')),
+      knowledgeOneVersion: repoVersionLabel,
+      knowledgeOneScreenshotSizes: readScreenshotSizes(resolve(root, 'public/screenshots')),
 
       sidebar,
 
@@ -188,8 +188,8 @@ export default withMermaid(
       },
 
       footer: {
-        message: `基于 Knowledge One ${repoVersionLabel} 源码整理 · MIT License`,
-        copyright: '© Tencent Knowledge One',
+        message: `基于 Hermon Knowledge One ${repoVersionLabel} 源码整理 · MIT License`,
+        copyright: 'Hermon Knowledge One',
       },
     },
 

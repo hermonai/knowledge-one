@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // ListImageAssets returns one page of a knowledge base's images from

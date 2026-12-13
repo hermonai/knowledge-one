@@ -62,7 +62,7 @@ prepare_patched_anydoc() {
   # fail deep inside cargo's patch resolution instead of here. Cargo.toml is
   # required too: a truncated leftover with only the marker would otherwise
   # skip the copy and fail with "failed to read .../Cargo.toml".
-  if [ -f "$dest/.weknora-patched" ] && [ "$(cat "$dest/.weknora-patched")" = "$anydoc_patch_id" ] && [ -f "$dest/Cargo.toml" ]; then
+  if [ -f "$dest/.knowledge-one-patched" ] && [ "$(cat "$dest/.knowledge-one-patched")" = "$anydoc_patch_id" ] && [ -f "$dest/Cargo.toml" ]; then
     return
   fi
 
@@ -112,7 +112,7 @@ prepare_patched_anydoc() {
     exit 1
   fi
   mv "$dest/Cargo.toml.tmp" "$dest/Cargo.toml"
-  printf '%s\n' "$anydoc_patch_id" > "$dest/.weknora-patched"
+  printf '%s\n' "$anydoc_patch_id" > "$dest/.knowledge-one-patched"
   rm -rf "$crate_dir/.anydoc-unpack" "$crate_dir/.anydoc-$anydoc_version.crate"
 }
 
@@ -121,7 +121,7 @@ prepare_patched_anydoc() {
 go_version=$(sed -n 's/^const Version = "\([^"]*\)".*/\1/p' "$crate_dir/version.go" | head -1)
 if [ "$go_version" != "$anydoc_version" ]; then
   echo "error: version.go says '$go_version' but Cargo.toml pins anydoc '$anydoc_version'." >&2
-  echo "Bump both: the Go constant is the version WeKnora records for parsed documents." >&2
+  echo "Bump both: the Go constant is the version Hermon Knowledge One records for parsed documents." >&2
   exit 1
 fi
 
@@ -159,4 +159,4 @@ cp "$crate_dir/target/$target/release/$lib_name" "$dest/$lib_name"
 strip_llvm_lto_sections "$dest/$lib_name"
 
 echo "Wrote $dest/$lib_name"
-echo "Build WeKnora with the archive: go build -tags anydoc ./cmd/server"
+echo "Build Hermon Knowledge One with the archive: go build -tags anydoc ./cmd/server"

@@ -6,7 +6,7 @@ import struct
 import subprocess
 
 OUT = Path(__file__).resolve().parent.parent / "out/release-film"
-movie = OUT / "weknora-v0.9.0-narrated-en.mp4"
+movie = OUT / "knowledge-one-v0.9.0-narrated-en.mp4"
 ffmpeg, ffprobe = "/opt/homebrew/bin/ffmpeg", "/opt/homebrew/bin/ffprobe"
 probe = json.loads(subprocess.check_output([ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(movie)]))
 video = next(x for x in probe['streams'] if x['codec_type'] == 'video')

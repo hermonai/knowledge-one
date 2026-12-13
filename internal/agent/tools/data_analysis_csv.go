@@ -5,7 +5,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/hermonai/knowledge-one/internal/utils/textencoding"
+	"github.com/hermon/knowledge-one/internal/utils/textencoding"
 )
 
 // Keep stored uploads intact, as with prepareExcelForDuckDB. UTF-8 files use
@@ -24,7 +24,7 @@ func prepareCSVForDuckDB(ctx context.Context, filename string) (string, func(), 
 	if !converted {
 		return filename, noop, nil
 	}
-	output, err := os.CreateTemp("", "weknora-csv-*.csv")
+	output, err := os.CreateTemp("", "knowledge-one-csv-*.csv")
 	if err != nil {
 		return "", noop, err
 	}

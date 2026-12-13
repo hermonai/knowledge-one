@@ -10,33 +10,33 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/common/redislock"
-	"github.com/hermonai/knowledge-one/internal/sandbox/admission"
-	"github.com/hermonai/knowledge-one/internal/sandbox/allocation"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/common/redislock"
+	"github.com/hermon/knowledge-one/internal/sandbox/admission"
+	"github.com/hermon/knowledge-one/internal/sandbox/allocation"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 const (
-	remoteMetadataTenantID       = "weknora_tenant_id"
-	remoteMetadataSessionID      = "weknora_session_id"
-	remoteMetadataBindingVersion = "weknora_binding_version"
-	remoteMetadataProvider       = "weknora_provider"
+	remoteMetadataTenantID       = "knowledge_one_tenant_id"
+	remoteMetadataSessionID      = "knowledge_one_session_id"
+	remoteMetadataBindingVersion = "knowledge_one_binding_version"
+	remoteMetadataProvider       = "knowledge_one_provider"
 
 	// remoteMetadataConfigID records which sandbox config created the sandbox.
 	// Two configs in one workspace may share a provider account, so cleanup
 	// must filter by config as well as tenant/session ownership.
-	remoteMetadataConfigID = "weknora_sandbox_config_id"
+	remoteMetadataConfigID = "knowledge_one_sandbox_config_id"
 
 	// User machines are identified by their allocation digest, never by a
-	// session. weknora_tenant_id on a user machine is the CONFIG owner, so
+	// session. knowledge_one_tenant_id on a user machine is the CONFIG owner, so
 	// the config inventory and the credential-change sweep include every
 	// borrower's machine; the owner tenant is recorded separately.
-	remoteMetadataOwnerTenantID = "weknora_owner_tenant_id"
-	remoteMetadataMachineDigest = "weknora_machine_digest"
-	remoteMetadataAllocation    = "weknora_allocation"
+	remoteMetadataOwnerTenantID = "knowledge_one_owner_tenant_id"
+	remoteMetadataMachineDigest = "knowledge_one_machine_digest"
+	remoteMetadataAllocation    = "knowledge_one_allocation"
 )
 
-// ErrSandboxSessionDeleted reports that the owning WeKnora session no longer
+// ErrSandboxSessionDeleted reports that the owning Hermon Knowledge One session no longer
 // exists. Callers must not execute work with the returned nil handle.
 var ErrSandboxSessionDeleted = errors.New("sandbox session no longer exists")
 

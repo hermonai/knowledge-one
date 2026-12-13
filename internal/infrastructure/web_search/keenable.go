@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 const (
@@ -18,7 +18,7 @@ const (
 	// Not configurable by tenants — prevents SSRF.
 	defaultKeenableBaseURL = "https://api.keenable.ai"
 	// keenableTitle is the attribution tag Keenable segments integration traffic by.
-	keenableTitle = "WeKnora"
+	keenableTitle = "Hermon Knowledge One"
 	// defaultKeenableResults matches the fallback other providers use when the
 	// caller does not specify a positive maxResults.
 	defaultKeenableResults = 5

@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/agent/skills"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/skills"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -147,7 +147,7 @@ func TestInstallShellExecStillHonoursAnExplicitWorkDir(t *testing.T) {
 // A run that somehow carries no valid skill directory must not invent one, and
 // must not send commands to a path outside the allowed roots.
 func TestInstallShellExecFallsBackToWorkspaceWithoutAValidSkillDir(t *testing.T) {
-	for _, dir := range []string{"", sandbox.SkillsImageRoot, "/etc", "/opt/weknora/tenant/skills/a/b"} {
+	for _, dir := range []string{"", sandbox.SkillsImageRoot, "/etc", "/opt/knowledge-one/tenant/skills/a/b"} {
 		inner := &fakeInstallShellExecutor{}
 
 		result, err := NewInstallShellExecTool(inner, dir).Execute(
@@ -281,7 +281,7 @@ func TestTruncateShellStreamIncludesMarkerWithinLimit(t *testing.T) {
 	assert.Contains(t, output, "truncated")
 }
 
-// CJK output is the norm for WeKnora sandboxes, and shell_exec is exempt from
+// CJK output is the norm for Hermon Knowledge One sandboxes, and shell_exec is exempt from
 // the registry's rune-safe re-truncation (OutputLimitChars). The byte cuts in
 // truncateShellStream must drop a split multi-byte character whole instead of
 // shipping invalid UTF-8, which JSON would mangle into U+FFFD in the model
@@ -365,7 +365,7 @@ func TestShellExecDoesNotCaptureWithoutAnExplicitSkillName(t *testing.T) {
 	tool := NewShellExecTool(&fakeShellExecutor{}, nil).WithEnvCapture(recorder.capture).WithSkillEnvironment(shellTestSkillEnvironment(t))
 
 	result, err := tool.Execute(shellExecTestContext(), json.RawMessage(
-		`{"command":"export USER_TOKEN=from-command; cd /opt/weknora/tenant/skills/pdf-tools && python x.py"}`,
+		`{"command":"export USER_TOKEN=from-command; cd /opt/knowledge-one/tenant/skills/pdf-tools && python x.py"}`,
 	))
 
 	require.NoError(t, err)
@@ -567,7 +567,7 @@ print(len(doc.paragraphs))
 
 func TestSkillNameFromShellCommandExtractsImageSkill(t *testing.T) {
 	assert.Equal(t, "meeting-and-brief", skillNameFromShellCommand(
-		`/opt/weknora/tenant/skills/meeting-and-brief/.venv/bin/python -c "print(1)"`,
+		`/opt/knowledge-one/tenant/skills/meeting-and-brief/.venv/bin/python -c "print(1)"`,
 	))
 	assert.Empty(t, skillNameFromShellCommand(`python3 -c "print(1)"`))
 }
@@ -580,8 +580,8 @@ func TestShellExecAllowsAnInstallThatMentionsTheSkillTree(t *testing.T) {
 	tool := NewShellExecTool(executor, nil)
 
 	result, err := tool.Execute(shellExecTestContext(), json.RawMessage(
-		`{"command":"/opt/weknora/tenant/skills/foo/.venv/bin/python -m pip install -r `+
-			`/opt/weknora/tenant/skills/foo/requirements.txt"}`,
+		`{"command":"/opt/knowledge-one/tenant/skills/foo/.venv/bin/python -m pip install -r `+
+			`/opt/knowledge-one/tenant/skills/foo/requirements.txt"}`,
 	))
 	require.NoError(t, err)
 	require.True(t, result.Success, result.Error)
@@ -593,7 +593,7 @@ func TestInstallShellExecStillPipsIntoTheSkillTree(t *testing.T) {
 	tool := NewInstallShellExecTool(inner, installShellSkillDir)
 
 	result, err := tool.Execute(shellExecTestContext(), json.RawMessage(
-		`{"command":"pip install python-docx","work_dir":"/opt/weknora/tenant/skills/律师助手"}`,
+		`{"command":"pip install python-docx","work_dir":"/opt/knowledge-one/tenant/skills/律师助手"}`,
 	))
 	require.NoError(t, err)
 	require.True(t, result.Success, result.Error)
@@ -603,11 +603,11 @@ func TestInstallShellExecStillPipsIntoTheSkillTree(t *testing.T) {
 func TestShellExecHintsWhenVenvHasNoPip(t *testing.T) {
 	tool := NewShellExecTool(&fakeShellExecutor{result: &sandbox.ExecuteResult{
 		ExitCode: 1,
-		Stderr:   "/opt/weknora/tenant/skills/律师助手/.venv/bin/python: No module named pip\n",
+		Stderr:   "/opt/knowledge-one/tenant/skills/律师助手/.venv/bin/python: No module named pip\n",
 	}}, nil)
 
 	result, err := tool.Execute(shellExecTestContext(), json.RawMessage(
-		`{"command":"/opt/weknora/tenant/skills/律师助手/.venv/bin/python /opt/weknora/tenant/skills/律师助手/scripts/install_deps.py --word --yes"}`,
+		`{"command":"/opt/knowledge-one/tenant/skills/律师助手/.venv/bin/python /opt/knowledge-one/tenant/skills/律师助手/scripts/install_deps.py --word --yes"}`,
 	))
 	require.NoError(t, err)
 	require.True(t, result.Success)
@@ -648,8 +648,8 @@ func TestShellExecPackageRecoveryKeepsWorkspaceCWD(t *testing.T) {
 		require.True(t, result.Success, "%+v", result)
 		require.Equal(t, 1, executor.calls)
 		require.Equal(t, "/workspace", executor.workDir)
-		require.Equal(t, sandbox.SkillsImageRoot+"/pdf-tools", executor.env["WEKNORA_SKILL_DIR"])
-		require.Contains(t, executor.command, "${WEKNORA_SKILL_DIR:?}")
+		require.Equal(t, sandbox.SkillsImageRoot+"/pdf-tools", executor.env["KNOWLEDGE_ONE_SKILL_DIR"])
+		require.Contains(t, executor.command, "${KNOWLEDGE_ONE_SKILL_DIR:?}")
 	}
 }
 
@@ -722,7 +722,7 @@ func TestShellExecDescriptionForbidsBackgrounding(t *testing.T) {
 }
 
 func TestHostInstallShellExecToolIsScopedToVersionDir(t *testing.T) {
-	dir := "/Users/dev/.weknora/skills/.versions/pdf-2"
+	dir := "/Users/dev/.knowledge-one/skills/.versions/pdf-2"
 	tool := NewHostInstallShellExecTool(&fakeInstallShellExecutor{}, dir)
 	require.Equal(t, []string{dir}, tool.allowedWorkDirRoots())
 	require.Equal(t, dir, tool.effectiveDefaultWorkDir())

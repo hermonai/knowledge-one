@@ -30,23 +30,23 @@ const (
 	BuiltinWikiFixerID = "builtin-wiki-fixer"
 	// BuiltinSkillInstallerID is the ID for the built-in skill installer agent
 	BuiltinSkillInstallerID = "builtin-skill-installer"
-	// BuiltinWeKnoraAssistantID is the built-in assistant that manages
-	// WeKnora itself (documents, parsing, Wiki health) for the signed-in user.
-	BuiltinWeKnoraAssistantID = "builtin-weknora-assistant"
+	// BuiltinKnowledgeOneAssistantID is the built-in assistant that manages
+	// Hermon Knowledge One itself (documents, parsing, Wiki health) for the signed-in user.
+	BuiltinKnowledgeOneAssistantID = "builtin-knowledge-one-assistant"
 )
 
-// GrantsOperationCatalog reports whether agent may run WeKnora management
+// GrantsOperationCatalog reports whether agent may run Hermon Knowledge One management
 // operations. Only the built-in assistant does; the ID alone is not enough,
 // since it must come from the built-in registry rather than a stored record.
 func GrantsOperationCatalog(agent *CustomAgent) bool {
-	return agent != nil && agent.IsBuiltin && agent.ID == BuiltinWeKnoraAssistantID
+	return agent != nil && agent.IsBuiltin && agent.ID == BuiltinKnowledgeOneAssistantID
 }
 
-// GrantsProductDocs reports whether agent may read the WeKnora documentation
+// GrantsProductDocs reports whether agent may read the Hermon Knowledge One documentation
 // bundled with the server. The docs are public, so unlike operations this
 // needs no signed-in user; it is still limited to the built-in assistant.
 func GrantsProductDocs(agent *CustomAgent) bool {
-	return agent != nil && agent.IsBuiltin && agent.ID == BuiltinWeKnoraAssistantID
+	return agent != nil && agent.IsBuiltin && agent.ID == BuiltinKnowledgeOneAssistantID
 }
 
 // UsesWorkspaceModelFallback reports whether a built-in agent runs without
@@ -56,7 +56,7 @@ func GrantsProductDocs(agent *CustomAgent) bool {
 // rerank model from the workspace.
 func UsesWorkspaceModelFallback(agent *CustomAgent) bool {
 	return agent != nil && agent.IsBuiltin &&
-		(agent.ID == BuiltinWikiFixerID || agent.ID == BuiltinWeKnoraAssistantID)
+		(agent.ID == BuiltinWikiFixerID || agent.ID == BuiltinKnowledgeOneAssistantID)
 }
 
 // RunsInSharedKBWorkspace reports whether a built-in agent opened on one
@@ -64,7 +64,7 @@ func UsesWorkspaceModelFallback(agent *CustomAgent) bool {
 // may edit it, so KB-scoped models and Wiki tools resolve there.
 func RunsInSharedKBWorkspace(agent *CustomAgent) bool {
 	return agent != nil && agent.IsBuiltin &&
-		(agent.ID == BuiltinWikiFixerID || agent.ID == BuiltinWeKnoraAssistantID)
+		(agent.ID == BuiltinWikiFixerID || agent.ID == BuiltinKnowledgeOneAssistantID)
 }
 
 // AgentMode constants for agent running mode
@@ -214,7 +214,7 @@ type CustomAgentConfig struct {
 	MCPAuthWaitTimeout int `yaml:"mcp_auth_wait_timeout,omitempty" json:"mcp_auth_wait_timeout,omitempty"`
 	// AccessLevel is the highest access level a run of this agent gets: how
 	// far it may change data (MCP tools, Wiki writes) without asking. Empty
-	// means auto_write. The WeKnora assistant uses the workspace's assistant
+	// means auto_write. The Hermon Knowledge One assistant uses the workspace's assistant
 	// ceiling instead.
 	AccessLevel AssistantAccessLevel `yaml:"access_level,omitempty" json:"access_level,omitempty"`
 
@@ -278,13 +278,13 @@ type CustomAgentConfig struct {
 	AttachmentImageUnderstanding bool `yaml:"attachment_image_understanding" json:"attachment_image_understanding"`
 	// AttachmentOCRMaxPages caps how many pages of a scanned / image-only
 	// document this agent sends to the VLM for OCR. 0 falls back to the global
-	// default (WEKNORA_CHAT_ATTACHMENT_OCR_MAX_PAGES). More pages means higher
+	// default (KNOWLEDGE_ONE_CHAT_ATTACHMENT_OCR_MAX_PAGES). More pages means higher
 	// coverage but slower parsing and more VLM cost.
 	AttachmentOCRMaxPages int `yaml:"attachment_ocr_max_pages" json:"attachment_ocr_max_pages,omitempty"`
 	// AttachmentParseWaitTimeoutSec bounds, in seconds, how long a chat turn
 	// waits for this agent's still-parsing attachments before proceeding with
 	// only the finished ones. 0 falls back to the global default
-	// (WEKNORA_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC).
+	// (KNOWLEDGE_ONE_CHAT_ATTACHMENT_WAIT_TIMEOUT_SEC).
 	AttachmentParseWaitTimeoutSec int `yaml:"attachment_parse_wait_timeout_sec" json:"attachment_parse_wait_timeout_sec,omitempty"`
 
 	// ===== Data Analysis Settings =====
@@ -700,7 +700,7 @@ var BuiltinAgentRegistry = map[string]func(uint64) *CustomAgent{}
 // that are exposed in the user-facing agent list (ListAgents).
 //
 // NOTE: BuiltinWikiFixerID, BuiltinSkillInstallerID and
-// BuiltinWeKnoraAssistantID are intentionally excluded here. They are internal
+// BuiltinKnowledgeOneAssistantID are intentionally excluded here. They are internal
 // agents opened from a specific surface — the wiki fixer from the Wiki editor,
 // the skill installer from the sandbox-config skill upload flow, the assistant
 // from its global drawer — and should not clutter the tenant's agent picker. They remain

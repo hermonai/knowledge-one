@@ -9,7 +9,7 @@
 //   - The api command additionally rejects --dry-run on GET (FlagError).
 //
 // Side-effect suppression: the dry-run path must NOT call the SDK, write
-// the keyring, write .weknora/project.yaml, or write download files.
+// the keyring, write .knowledge-one/project.yaml, or write download files.
 package cmdutil
 
 import (
@@ -20,8 +20,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	"github.com/hermonai/knowledge-one/cli/internal/output"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/output"
 )
 
 // DryRunPlan describes the would-be action for envelope meta.plan.

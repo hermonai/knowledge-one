@@ -11,8 +11,8 @@ package service
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // EvaluateImagePipelineRules walks a pipeline's rules and reports every one its

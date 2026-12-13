@@ -8,15 +8,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/compaction"
-	agenttoken "github.com/hermonai/knowledge-one/internal/agent/token"
-	agenttools "github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/common"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/modelcontext"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/agent/compaction"
+	agenttoken "github.com/hermon/knowledge-one/internal/agent/token"
+	agenttools "github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/common"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/modelcontext"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 const (
@@ -698,7 +698,7 @@ func writeQuestionOrigin(sb *strings.Builder, origin *QuestionOriginInfo) {
 	sb.WriteString("  </question_origin>\n")
 }
 
-// writePageContext tells the model which WeKnora page the user is looking at,
+// writePageContext tells the model which Hermon Knowledge One page the user is looking at,
 // so "this document", "this page" or "these issues" need no clarifying
 // question. It names what is open; it does not ask for any action.
 func writePageContext(sb *strings.Builder, page *PageContextInfo) {

@@ -10,7 +10,7 @@ import (
 )
 
 // PublicBaseURL is where the documentation site serves these pages.
-const PublicBaseURL = "https://weknora.weixin.qq.com/docs/"
+const PublicBaseURL = "https://github.com/hermon/knowledge-one/blob/main/website-docs/"
 
 // maxSectionLevel is the deepest heading that starts its own section; deeper
 // headings stay in their section's text. The site anchors every level, and
@@ -43,7 +43,7 @@ type Doc struct {
 }
 
 // URL is the page's public address.
-func (d *Doc) URL() string { return PublicBaseURL + d.Path }
+func (d *Doc) URL() string { return PublicBaseURL + d.Path + ".md" }
 
 // Span returns the section at anchor followed by its subsections; "" is the
 // whole page.
@@ -288,15 +288,17 @@ func resolveLink(docPath, target string) string {
 		strings.HasPrefix(target, "mailto:"):
 		return target
 	case strings.HasPrefix(target, "#"):
-		return PublicBaseURL + docPath + target
+		return PublicBaseURL + docPath + ".md" + target
 	case strings.HasPrefix(target, "/"):
-		return PublicBaseURL + strings.TrimPrefix(target, "/")
+		target = strings.TrimPrefix(target, "/")
+		docPath = "index"
 	}
 	file, anchor, _ := strings.Cut(target, "#")
 	resolved := path.Clean(path.Join(path.Dir(docPath), strings.TrimSuffix(file, ".md")))
 	if strings.HasPrefix(resolved, "..") {
 		return target
 	}
+	resolved += ".md"
 	if anchor != "" {
 		resolved += "#" + anchor
 	}

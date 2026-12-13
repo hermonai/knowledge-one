@@ -3,7 +3,7 @@ package embedding
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/models/limiter"
+	"github.com/hermon/knowledge-one/internal/models/limiter"
 )
 
 // Embedding is the highest-volume background model call: document ingestion

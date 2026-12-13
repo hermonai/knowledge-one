@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func (t *ReadFileTool) readWebPage(ctx context.Context, input ReadFileInput) *types.ToolResult {

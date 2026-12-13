@@ -3,7 +3,7 @@ package asr
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
 )
 
 // langfuseASR wraps an ASR implementation and reports each Transcribe call

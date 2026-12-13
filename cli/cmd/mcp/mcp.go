@@ -4,7 +4,7 @@
 // the JSON-RPC 2.0 wire protocol agentic IDEs use to call external tools.
 // `kni mcp serve` exposes a curated subset of the CLI as MCP tools so
 // an IDE-side agent can list / view / search / chat against the user's
-// active Knowledge One profile without shelling out to the CLI per call. Most
+// active Hermon Knowledge One profile without shelling out to the CLI per call. Most
 // tools are read-only; chat and session_ask create conversation/message
 // records.
 //
@@ -16,7 +16,7 @@ package mcpcmd
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
 )
 
 // NewCmd builds the `kni mcp` parent. Called from cli/cmd/root.go.

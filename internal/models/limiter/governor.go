@@ -5,7 +5,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // The concurrency governor is process-wide, shared by every model-client layer

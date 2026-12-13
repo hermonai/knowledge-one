@@ -3,7 +3,7 @@ package compaction
 import (
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/models/chat"
 )
 
 const fallbackOmission = "[Earlier context omitted to keep the fallback summary within its token budget.]"

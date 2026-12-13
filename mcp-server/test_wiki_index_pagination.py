@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-import weknora_mcp_server as srv
+import knowledge_one_mcp_server as srv
 
 
 class WikiIndexPaginationTest(unittest.TestCase):

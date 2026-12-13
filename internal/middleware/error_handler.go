@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/hermonai/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/errors"
 )
 
 // ErrorHandler 是一个处理应用错误的中间件

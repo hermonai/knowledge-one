@@ -10,8 +10,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hermonai/knowledge-one/internal/localsandbox/core"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/localsandbox/core"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // New reports Windows as unavailable rather than running unsandboxed.

@@ -10,19 +10,19 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 
-	"github.com/hermonai/knowledge-one/internal/models/utils"
-	"github.com/hermonai/knowledge-one/internal/types"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/models/utils"
+	"github.com/hermon/knowledge-one/internal/types"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/google/uuid"
 )
 
 const (
 	weKnoraCloudReaderBaseURL = "https://weknora.weixin.qq.com/api/v1/doc"
 	// defaultWeKnoraCloudPollTimeout bounds how long one async task is polled;
-	// WEKNORA_WEKNORACLOUD_TIMEOUT overrides it. It must stay below
-	// WEKNORA_DOCREADER_CALL_TIMEOUT (default 30m) or the hardcoded value, not
+	// KNOWLEDGE_ONE_WEKNORACLOUD_TIMEOUT overrides it. It must stay below
+	// KNOWLEDGE_ONE_DOCREADER_CALL_TIMEOUT (default 30m) or the hardcoded value, not
 	// the configured one, is what fails a slow parse.
 	defaultWeKnoraCloudPollTimeout = 20 * time.Minute
 )
@@ -51,7 +51,7 @@ func NewWeKnoraCloudSignedDocumentReader(appID, apiKey string) (*WeKnoraCloudSig
 		apiKey:              apiKey,
 		initialPollInterval: 500 * time.Millisecond,
 		maxPollInterval:     10 * time.Second,
-		pollTimeout:         requestTimeoutFromEnv("WEKNORA_WEKNORACLOUD_TIMEOUT", defaultWeKnoraCloudPollTimeout),
+		pollTimeout:         requestTimeoutFromEnv("KNOWLEDGE_ONE_WEKNORACLOUD_TIMEOUT", defaultWeKnoraCloudPollTimeout),
 		client:              secutils.NewSSRFSafeHTTPClient(clientCfg),
 	}, nil
 }

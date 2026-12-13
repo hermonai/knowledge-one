@@ -3,7 +3,7 @@ package service
 import (
 	"fmt"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // DecideOCR is a pure function: no ctx, no repo, no model. Input the observed

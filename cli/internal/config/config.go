@@ -1,7 +1,7 @@
 // Package config reads and writes the user-level config at
 // $XDG_CONFIG_HOME/kni/config.yaml. yaml.v3 directly; viper is
 // intentionally not used. Multi-host profile map lives here;
-// the per-project link (.weknora/project.yaml) is handled by the
+// the per-project link (.knowledge-one/project.yaml) is handled by the
 // projectlink package.
 package config
 
@@ -12,7 +12,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/hermonai/knowledge-one/cli/internal/xdg"
+	"github.com/hermon/knowledge-one/cli/internal/xdg"
 )
 
 // Config is the on-disk schema. Empty zero-value is valid (returned when the

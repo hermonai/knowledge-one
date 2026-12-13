@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func TestThinkingPlaceholder(t *testing.T) {
-	t.Setenv("WEKNORA_LANGUAGE", "en-US")
+	t.Setenv("KNOWLEDGE_ONE_LANGUAGE", "en-US")
 	for _, tt := range []struct {
 		name   string
 		locale string

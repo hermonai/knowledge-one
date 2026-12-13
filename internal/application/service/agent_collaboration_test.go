@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	"github.com/hermonai/knowledge-one/internal/agent/collaboration"
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/agent/collaboration"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
@@ -140,12 +140,12 @@ func TestCollaborationRegistrationOnlyOffersRootSixAndChildMessage(t *testing.T)
 		cfg  *types.AgentConfig
 		want int
 	}{
-		{"assistant", &types.AgentConfig{OperationsAgentID: types.BuiltinWeKnoraAssistantID}, 6},
+		{"assistant", &types.AgentConfig{OperationsAgentID: types.BuiltinKnowledgeOneAssistantID}, 6},
 		{"ordinary", &types.AgentConfig{}, 6},
 		{
 			"shared",
 			&types.AgentConfig{
-				OperationsAgentID:   types.BuiltinWeKnoraAssistantID,
+				OperationsAgentID:   types.BuiltinKnowledgeOneAssistantID,
 				SharedAgentReadOnly: true,
 			},
 			0,

@@ -15,7 +15,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/utils"
 )
 
 // TestMain whitelists loopback for SSRF so the httptest servers are reachable.

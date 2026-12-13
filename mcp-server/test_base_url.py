@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 from urllib.parse import urlsplit
 
-import weknora_mcp_server as srv
+import knowledge_one_mcp_server as srv
 
 
 class BaseURLTest(unittest.TestCase):
@@ -22,7 +22,7 @@ class BaseURLTest(unittest.TestCase):
             'data: {"response_type":"complete"}\n\n'
         ).encode()
         routes = {}
-        for prefix in ("/api/v1", "/weknora/api/v1"):
+        for prefix in ("/api/v1", "/knowledge-one/api/v1"):
             routes[("GET", prefix + "/agents")] = (
                 "application/json", json.dumps(listing).encode()
             )
@@ -67,10 +67,10 @@ class BaseURLTest(unittest.TestCase):
                         "no_proxy": "127.0.0.1",
                     },
                 ):
-                    for prefix in ("/api/v1", "/weknora/api/v1"):
+                    for prefix in ("/api/v1", "/knowledge-one/api/v1"):
                         for suffix in ("", "/"):
                             base_url = f"http://127.0.0.1:{server.server_port}{prefix}{suffix}"
-                            client = srv.WeKnoraClient(base_url, "test-key")
+                            client = srv.KnowledgeOneClient(base_url, "test-key")
                             try:
                                 with self.subTest(prefix=prefix, suffix=suffix, api="list"):
                                     self.assertEqual(client.list_agents(), listing)

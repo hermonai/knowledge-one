@@ -9,28 +9,28 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/agent"
-	"github.com/hermonai/knowledge-one/internal/agent/approval"
-	"github.com/hermonai/knowledge-one/internal/agent/hostreview"
-	"github.com/hermonai/knowledge-one/internal/agent/operations"
-	"github.com/hermonai/knowledge-one/internal/agent/skills"
-	"github.com/hermonai/knowledge-one/internal/agent/tools"
-	"github.com/hermonai/knowledge-one/internal/application/access"
-	"github.com/hermonai/knowledge-one/internal/application/attachment"
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/background"
-	"github.com/hermonai/knowledge-one/internal/browserskill"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/event"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/mcp"
-	"github.com/hermonai/knowledge-one/internal/models/chat"
-	"github.com/hermonai/knowledge-one/internal/models/rerank"
-	"github.com/hermonai/knowledge-one/internal/productdocs"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/agent"
+	"github.com/hermon/knowledge-one/internal/agent/approval"
+	"github.com/hermon/knowledge-one/internal/agent/hostreview"
+	"github.com/hermon/knowledge-one/internal/agent/operations"
+	"github.com/hermon/knowledge-one/internal/agent/skills"
+	"github.com/hermon/knowledge-one/internal/agent/tools"
+	"github.com/hermon/knowledge-one/internal/application/access"
+	"github.com/hermon/knowledge-one/internal/application/attachment"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/background"
+	"github.com/hermon/knowledge-one/internal/browserskill"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/event"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/mcp"
+	"github.com/hermon/knowledge-one/internal/models/chat"
+	"github.com/hermon/knowledge-one/internal/models/rerank"
+	"github.com/hermon/knowledge-one/internal/productdocs"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"gorm.io/gorm"
 )
 
@@ -672,8 +672,8 @@ func (s *agentService) hostApprovals(chatModel chat.Chat) tools.HostApprovals {
 // manager advertises a SessionFileStore.
 //
 // The skill installer is the exception: write_sandbox_file only accepts
-// /workspace, the installer must write .weknora/requirements.json under
-// /opt/weknora/tenant/skills, and its prompt forbids touching /workspace
+// /workspace, the installer must write .knowledge-one/requirements.json under
+// /opt/knowledge-one/tenant/skills, and its prompt forbids touching /workspace
 // (that tree is wiped before the snapshot). Offering the file tools made
 // the first write of every install fail, then fall back to a shell heredoc.
 // Install mode gets write_skill_file / edit_skill_file instead, which write
@@ -738,14 +738,14 @@ func registerProductDocTools(ctx context.Context, toolRegistry *tools.ToolRegist
 	}
 	lib, err := productdocs.Default()
 	if lib == nil {
-		logger.Warnf(ctx, "WeKnora documentation tools withheld: %v", err)
+		logger.Warnf(ctx, "Hermon Knowledge One documentation tools withheld: %v", err)
 		return
 	}
 	if err != nil {
-		logger.Warnf(ctx, "WeKnora documentation pages left out: %v", err)
+		logger.Warnf(ctx, "Hermon Knowledge One documentation pages left out: %v", err)
 	}
-	toolRegistry.RegisterTool(tools.NewSearchWeKnoraDocsTool(lib))
-	toolRegistry.RegisterTool(tools.NewReadWeKnoraDocTool(lib))
+	toolRegistry.RegisterTool(tools.NewSearchKnowledgeOneDocsTool(lib))
+	toolRegistry.RegisterTool(tools.NewReadKnowledgeOneDocTool(lib))
 }
 
 func (s *agentService) registerSandboxFileTools(
@@ -1714,7 +1714,7 @@ func (s *agentService) registerTools(
 	return nil
 }
 
-// assistantWriteToolRisk are the direct tools of the WeKnora assistant that
+// assistantWriteToolRisk are the direct tools of the Hermon Knowledge One assistant that
 // change data outside the operation catalog. Its access level decides which
 // of them ask the user first, as it does for catalog operations.
 var assistantWriteToolRisk = map[string]operations.Risk{

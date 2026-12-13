@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/mcp"
+	"github.com/hermon/knowledge-one/internal/mcp"
 )
 
 // testBase64PNG is a minimal valid base64-encoded 1x1 red PNG for testing.

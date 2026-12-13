@@ -28,11 +28,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/tracing/langfuse"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/google/uuid"
 )
 
@@ -68,7 +68,7 @@ type ArtifactCollectorConfig struct {
 
 	// MaxFileBytes is the largest single file that will be persisted.
 	// Files larger than this are logged and skipped so a runaway skill
-	// cannot exhaust the WeKnora process's memory.
+	// cannot exhaust the Hermon Knowledge One process's memory.
 	MaxFileBytes int64
 }
 

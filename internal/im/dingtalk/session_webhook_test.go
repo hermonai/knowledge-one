@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/im"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/stretchr/testify/require"
 )
 

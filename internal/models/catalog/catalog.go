@@ -4,9 +4,9 @@ package catalog
 import (
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/models"
-	"github.com/hermonai/knowledge-one/internal/models/internal/configcopy"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models"
+	"github.com/hermon/knowledge-one/internal/models/internal/configcopy"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Catalog is an immutable model index for one provider. Queries return owned copies.

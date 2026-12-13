@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/cli/internal/xdg"
+	"github.com/hermon/knowledge-one/cli/internal/xdg"
 )
 
 func TestPath_HonorsEnv(t *testing.T) {

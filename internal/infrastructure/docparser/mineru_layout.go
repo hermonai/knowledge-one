@@ -11,8 +11,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/sourceloc"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sourceloc"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // minerUBBoxScale is the coordinate range of content_list bounding boxes:

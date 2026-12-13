@@ -9,9 +9,9 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/sandbox"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/sandbox"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 const userEnvTenantID = uint64(7)
@@ -305,7 +305,7 @@ func TestSetMineRejectsUnusableNames(t *testing.T) {
 	svc, repo := newUserEnvFixture(t)
 	ctx := userEnvCtx(userEnvTenantID, "alice")
 
-	for _, name := range []string{"PATH", "WEKNORA_SKILL_OUTPUT_DIR", "lower_case", "HAS SPACE", ""} {
+	for _, name := range []string{"PATH", "KNOWLEDGE_ONE_SKILL_OUTPUT_DIR", "lower_case", "HAS SPACE", ""} {
 		t.Run(name, func(t *testing.T) {
 			require.Error(t, svc.SetMineSandbox(ctx, "cfg-1", name, "whatever"))
 		})
@@ -469,7 +469,7 @@ func TestCaptureSkillEnvSkipsUndeclaredAndReservedNames(t *testing.T) {
 			"USER_TOKEN":        "keep-me",
 			"INVENTED":          "no",
 			"PATH":              "/bin",
-			"WEKNORA_SKILL_DIR": "no",
+			"KNOWLEDGE_ONE_SKILL_DIR": "no",
 		}))
 
 	require.Len(t, repo.userEnvs, 1)

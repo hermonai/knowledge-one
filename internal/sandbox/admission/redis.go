@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/common/redislock"
+	"github.com/hermon/knowledge-one/internal/common/redislock"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -63,7 +63,7 @@ type RedisRegistry struct {
 }
 
 // NewRedis builds a registry whose keys start with keyPrefix, e.g.
-// "weknora:sandbox:user:", matching the user binding keys.
+// "knowledge-one:sandbox:user:", matching the user binding keys.
 func NewRedis(client redis.UniversalClient, keyPrefix string) *RedisRegistry {
 	return &RedisRegistry{client: client, prefix: keyPrefix}
 }

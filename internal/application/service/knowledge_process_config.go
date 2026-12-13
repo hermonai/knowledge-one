@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"strings"
 
-	werrors "github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	werrors "github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 const xlsxFirstRowAsHeaderOverride = "xlsx_first_row_as_header"

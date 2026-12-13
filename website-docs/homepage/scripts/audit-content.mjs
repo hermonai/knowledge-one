@@ -12,16 +12,8 @@ for (const term of ['帮你找到答案', '并将知识付诸实践', 'v0.9.1', 
 for (const term of ['三套', '方案选择', '历史 Demo', '18K+', '成为行动力', '从零散文档', '到鲜活知识', '模型接入与目录管理']) {
   assert.ok(!visible.includes(term), `Retired content still visible: ${term}`);
 }
-const films = html.match(/<figure id="demo"[\s\S]*?<\/figure>/)?.[0];
-assert.ok(films, 'Keep the product film on the homepage');
-assert.equal((films.match(/<video\b/g) || []).length, 1, 'Films must share one player');
-const selectedFilm = films.match(/<button[^>]*aria-pressed="true"[^>]*>([\s\S]*?)<\/button>/)?.[1];
-assert.ok(selectedFilm?.includes('v0.9.0 发布'), 'Keep the v0.9.0 product film selected');
-assert.ok(films.includes('Knowledge One 产品全览'), 'Keep the previous product film selectable');
-assert.match(films, /poster="\/docs\/videos\/weknora-v0.9.0-poster.png"/, 'Use the approved release cover');
-assert.match(films, /https:\/\/github.com\/user-attachments\/assets\/de0e490a-e738-405e-bb3a-64b63edd7278/, 'Link to the v0.9.0 film in the README');
-assert.match(films, /<video[^>]+preload="none"/, 'Video should not load before user interaction');
-assert.ok(!/<video[^>]+(?:autoplay|\bsrc=)/i.test(films), 'Load the selected film only after playback is requested');
+assert.ok(visible.includes('Hermon Knowledge One'));
+assert.ok(!html.includes('id="adopters"') && !html.includes('<video'));
 const capabilities = html.match(/<section id="capabilities"[\s\S]*?<\/section>/)?.[0];
 assert.ok(capabilities && !capabilities.includes('画廊') && !capabilities.includes('继续了解'), 'Keep gallery and cross-topic links out of the RAG, Agent and Wiki overview');
 const gallery = html.match(/<section id="knowledge-gallery"[\s\S]*?<\/section>/)?.[0];
@@ -42,7 +34,7 @@ for (const shot of ['release-v091-voice', 'release-v091-dictation', 'release-v09
   assert.ok(release.includes(`src="/docs/_home/product/${shot}.png"`), `Missing release screenshot: ${shot}`);
 }
 for (const { id, guides, images } of [
-  { id: 'work-assistant', guides: ['26-weknora-assistant.html', '26-weknora-assistant.html#collaboration'], images: ['assistant-overview', 'assistant-release-guide', 'agent-collaboration'] },
+  { id: 'work-assistant', guides: ['26-knowledge-one-assistant.html', '26-knowledge-one-assistant.html#collaboration'], images: ['assistant-overview', 'assistant-release-guide', 'agent-collaboration'] },
   { id: 'automations', guides: ['27-automations.html', '28-agent-permissions.html'], images: ['automation-conversation', 'automation-setup', 'assistant-permissions'] },
 ]) {
   const section = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`))?.[0];
@@ -74,5 +66,5 @@ const pendingShots = [...html.matchAll(/website-docs\/homepage\/public(\/docs\/_
 for (const [, image] of html.matchAll(/\\?"image\\?":\\?"([\w-]+)\\?"[^{}]*?\\?"available\\?":false/g)) pendingShots.push(`/docs/_home/product/${image}.png`);
 if (pendingShots.length) console.warn(`Product screenshots still pending (placeholder shown): ${[...new Set(pendingShots)].join(', ')}`);
 assert.match(html, /aria-controls="main-navigation"/);
-assert.match(html, /aria-label="播放 v0.9.0 工作助手视频/);
-console.log(`Homepage audit passed: product content, release-first video selection, navigation anchors, ${assets.size} local assets, and retired design choices.`);
+assert.match(html, /aria-label="Hermon Knowledge One 首页"/);
+console.log(`Homepage audit passed: product content, Hermon branding, navigation anchors, ${assets.size} local assets, and retired design choices.`);

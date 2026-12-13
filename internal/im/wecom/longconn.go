@@ -20,9 +20,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/im"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/im"
+	"github.com/hermon/knowledge-one/internal/logger"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	ws "github.com/gorilla/websocket"
 )
 
@@ -784,7 +784,7 @@ func stripAtMentionBasic(content string) string {
 }
 
 // stripAtMention removes the leading "@BotName" prefix from group chat messages.
-// Bot names may contain spaces (e.g., "WeKnora Bot"), so this adds two strategies
+// Bot names may contain spaces (e.g., "Hermon Knowledge One Bot"), so this adds two strategies
 // on top of stripAtMentionBasic: (1) double-space split with bot-name learning,
 // (2) cached/configured bot name prefix match.
 // Concurrent calls are safe; atomic.Value races are benign (same bot name).

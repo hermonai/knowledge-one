@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -62,7 +62,7 @@ func TestPostJSONWithRetrySucceedsAfterATransportFailure(t *testing.T) {
 	assert.Equal(t, 2, attempts)
 	for _, h := range headers {
 		assert.Equal(t, "retry-session", h.Get("X-Conversation-ID"))
-		assert.Equal(t, "WeKnora", h.Get("User-Agent"))
+		assert.Equal(t, "Hermon Knowledge One", h.Get("User-Agent"))
 	}
 }
 

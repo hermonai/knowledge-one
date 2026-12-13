@@ -12,8 +12,8 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/hermonai/knowledge-one/internal/application/service"
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/application/service"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // terminalBridge owns one upgraded terminal connection. Exactly one of the
@@ -331,7 +331,7 @@ func (b *terminalBridge) heartbeat(done chan struct{}) {
 // session slot. Callers must go through teardownWith so the reason is logged.
 func (b *terminalBridge) teardownLocked() {
 	b.cancel()
-	// On Cube/E2B Close only disconnects WeKnora from the PTY and the shell
+	// On Cube/E2B Close only disconnects Hermon Knowledge One from the PTY and the shell
 	// stays reattachable; Docker cannot reattach, so its Close ends the shell.
 	if err := b.terminal.Session.Close(); err != nil {
 		logger.Debugf(b.ctx, "[sandbox-terminal] close failed session=%s: %v",

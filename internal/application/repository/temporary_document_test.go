@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/postgres"
 	"gorm.io/driver/sqlite"
@@ -20,9 +20,9 @@ func TestExpiredDocumentsKeepLiveConversationReferences(t *testing.T) {
 		t.Run(backend, func(t *testing.T) {
 			dialect := sqlite.Open(":memory:")
 			if backend == "postgres" {
-				dsn := os.Getenv("WEKNORA_REPOSITORY_TEST_POSTGRES_DSN")
+				dsn := os.Getenv("KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN")
 				if dsn == "" {
-					t.Skip("set WEKNORA_REPOSITORY_TEST_POSTGRES_DSN for PostgreSQL attachment retention tests")
+					t.Skip("set KNOWLEDGE_ONE_REPOSITORY_TEST_POSTGRES_DSN for PostgreSQL attachment retention tests")
 				}
 				dialect = postgres.Open(dsn)
 			}

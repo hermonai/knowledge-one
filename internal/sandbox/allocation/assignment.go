@@ -3,7 +3,7 @@ package allocation
 import (
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/sandbox/workspace"
+	"github.com/hermon/knowledge-one/internal/sandbox/workspace"
 )
 
 // Assignment is the persisted placement of one session. Only the config

@@ -1,6 +1,6 @@
 package api
 
-import "github.com/hermonai/knowledge-one/internal/types"
+import "github.com/hermon/knowledge-one/internal/types"
 
 // OpenAIUsage is the superset of the usage shapes OpenAI-compatible
 // endpoints return. Vendors disagree on where cache counters live:

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/sourceloc"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/sourceloc"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 func TestParentChildTableSourceOffsets(t *testing.T) {

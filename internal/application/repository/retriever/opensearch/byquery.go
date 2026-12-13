@@ -7,7 +7,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/logger"
 )
 
 // inspectByQueryResponse parses an _update_by_query / _delete_by_query

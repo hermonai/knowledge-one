@@ -3,8 +3,8 @@ package interfaces
 import (
 	"context"
 
-	"github.com/hermonai/knowledge-one/internal/models/embedding"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/models/embedding"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // RetrieveEngine defines the retrieve engine interface

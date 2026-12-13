@@ -3,7 +3,7 @@ package access
 import (
 	"errors"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 var (

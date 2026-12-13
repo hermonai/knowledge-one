@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/cli/internal/compat"
+	"github.com/hermon/knowledge-one/cli/internal/compat"
 )
 
 func TestCache_RoundTrip(t *testing.T) {

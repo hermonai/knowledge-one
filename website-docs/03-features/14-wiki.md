@@ -280,7 +280,7 @@ TypeWikiFinalize = "wiki:finalize"
 | Reduce：页面合并 | `wiki:ingest` | 按 slug 增量更新或合并页面，输出 `SUMMARY: ...` + Markdown 正文；严格接地、禁止幻觉、去重、禁止自链接 | `WikiPageModifySystemPrompt` + `WikiPageModifyUserPrompt` |
 | Finalize：收尾 | `wiki:finalize` | 重建索引页、清理死链、补交叉链接、目录修剪——纯 SQL/图算法，**不调用 LLM** | — |
 
-部署方可设置 `WEKNORA_WIKI_REWRITE_MAX_INPUT_BYTES`，限制每次页面改写请求的消息正文合计 UTF-8 字节数，续写时计入前文。默认 `0`，保持现有调用方式。超过限制时会记录实际字节数和配置上限，保留已有页面及原始证据，跳过该次模型调用。
+部署方可设置 `KNOWLEDGE_ONE_WIKI_REWRITE_MAX_INPUT_BYTES`，限制每次页面改写请求的消息正文合计 UTF-8 字节数，续写时计入前文。默认 `0`，保持现有调用方式。超过限制时会记录实际字节数和配置上限，保留已有页面及原始证据，跳过该次模型调用。
 
 字节限制用于本地检查，模型服务仍按自己的上下文窗口计算。排查超限更新时，可检查页面与来源材料的大小，使用能容纳完整输入的模型，或通过保留内容的页面拆分减小后续单页更新范围。
 

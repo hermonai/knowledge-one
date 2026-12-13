@@ -4,8 +4,8 @@ import (
 	"context"
 	"sort"
 
-	"github.com/hermonai/knowledge-one/internal/searchutil"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/searchutil"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // PluginFilterTopK is a plugin that filters search results to keep only the top K items

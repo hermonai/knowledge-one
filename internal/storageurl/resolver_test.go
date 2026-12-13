@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 	"github.com/stretchr/testify/require"
 )
 
@@ -108,7 +108,7 @@ func TestResourceURLsUseBoundStorageDespiteGlobalDefault(t *testing.T) {
 }
 
 func TestResourceURLsUseOwnerTenantAndPreserveShortLinks(t *testing.T) {
-	for _, externalURL := range []string{"", "https://weknora.example"} {
+	for _, externalURL := range []string{"", "https://knowledge-one.example"} {
 		t.Run(externalURL, func(t *testing.T) {
 			t.Setenv("APP_EXTERNAL_URL", externalURL)
 			const ref = "resource://AbCdEfGhIjKlMnOpQrStUv"

@@ -7,7 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 )
 
 // uploadEnvelopeSlack is the multipart framing allowed on top of the file

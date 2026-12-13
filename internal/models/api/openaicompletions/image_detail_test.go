@@ -3,7 +3,7 @@ package openaicompletions
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/models/api"
+	"github.com/hermon/knowledge-one/internal/models/api"
 )
 
 // image_url.detail must stay unset unless the caller chose one (#3451):

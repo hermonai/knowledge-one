@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"sync"
 
-	apprepo "github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/types"
+	apprepo "github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // wikiProgressPublisher 在一次领取内共享发布结果；持久回执的版本约束负责跨领取恢复时的保护。

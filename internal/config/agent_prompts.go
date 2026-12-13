@@ -1,7 +1,7 @@
-// Package config loads WeKnora runtime configuration.
+// Package config loads Hermon Knowledge One runtime configuration.
 package config
 
-import "github.com/hermonai/knowledge-one/internal/types"
+import "github.com/hermon/knowledge-one/internal/types"
 
 // ResolveCustomAgentPrompts resolves inherited references at request time. Explicit
 // text always wins, including legacy saved prompts; never rewrite user content.

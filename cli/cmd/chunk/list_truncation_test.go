@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hermonai/knowledge-one/cli/cmd"
-	"github.com/hermonai/knowledge-one/cli/internal/cmdutil"
-	"github.com/hermonai/knowledge-one/cli/internal/iostreams"
-	sdk "github.com/hermonai/knowledge-one/client"
+	"github.com/hermon/knowledge-one/cli/cmd"
+	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
+	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	sdk "github.com/hermon/knowledge-one/client"
 )
 
 func TestChunkList_HasMoreReportsActualLimitTruncation(t *testing.T) {
@@ -58,7 +58,7 @@ func TestChunkList_HasMoreReportsActualLimitTruncation(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			t.Setenv("WEKNORA_PROFILE", "")
+			t.Setenv("KNOWLEDGE_ONE_PROFILE", "")
 			out, _ := iostreams.SetForTest(t)
 			var requests atomic.Int32
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
-	"github.com/hermonai/knowledge-one/internal/datasource/connector/feishu/core"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/datasource/connector/feishu/core"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Connector implements the datasource.Connector interface for Feishu and, with
@@ -69,7 +69,7 @@ func (c *Connector) Validate(ctx context.Context, config *types.DataSourceConfig
 //   - parentID == "spaceID:nodeToken" → list the direct children of that node.
 //
 // Eagerly recursing the whole tree here used to time out for large wikis
-// (Tencent/WeKnora#1672); the recursive walk now happens only at sync time.
+// (hermon/knowledge-one#1672); the recursive walk now happens only at sync time.
 func (c *Connector) ListResources(
 	ctx context.Context, config *types.DataSourceConfig, parentID string,
 ) ([]types.Resource, error) {
@@ -230,7 +230,7 @@ func (c *Connector) FetchIncremental(ctx context.Context, config *types.DataSour
 // and incremental paths: with cursor == nil it fetches everything, and with a
 // cursor it skips nodes whose recorded edit time is unchanged - the same
 // mechanism that lets a sync which timed out mid-traversal resume from the last
-// checkpoint instead of restarting (Tencent/WeKnora#2136).
+// checkpoint instead of restarting (hermon/knowledge-one#2136).
 //
 // The per-node loop lives in the shared engine (engine.go); this shell only
 // wires the wiki NodeOps adapter.

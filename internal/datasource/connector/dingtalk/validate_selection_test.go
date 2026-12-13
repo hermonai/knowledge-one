@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/datasource"
+	"github.com/hermon/knowledge-one/internal/datasource"
 )
 
 // A data source that names resources syncs those resources, so Validate has to

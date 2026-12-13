@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // persistStripFields lists bulky Data keys to drop before SSE replay / DB storage.

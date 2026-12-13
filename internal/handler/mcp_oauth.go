@@ -8,14 +8,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hermonai/knowledge-one/internal/agent/approval"
-	"github.com/hermonai/knowledge-one/internal/config"
-	"github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/mcp"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
-	secutils "github.com/hermonai/knowledge-one/internal/utils"
+	"github.com/hermon/knowledge-one/internal/agent/approval"
+	"github.com/hermon/knowledge-one/internal/config"
+	"github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/mcp"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
+	secutils "github.com/hermon/knowledge-one/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -173,7 +173,7 @@ type mcpOAuthAssertionRequest struct {
 
 // AssertionGrant obtains the current user's token with the JWT bearer grant
 // (RFC 7523) instead of the browser authorization code flow. It is for
-// applications that run WeKnora behind their own sign-in and call it for
+// applications that run Hermon Knowledge One behind their own sign-in and call it for
 // their users, where no browser can follow an authorization redirect. The
 // grant uses the OAuth client already registered for the service, and the
 // token is stored exactly like one obtained through the callback.

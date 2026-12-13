@@ -3,7 +3,7 @@ package im
 import (
 	"testing"
 
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types"
 )
 
 // Files uploaded through an IM channel are tagged with a knowledge Channel.

@@ -7,10 +7,10 @@ import (
 	"os"
 	"strings"
 
-	filesvc "github.com/hermonai/knowledge-one/internal/application/service/file"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	filesvc "github.com/hermon/knowledge-one/internal/application/service/file"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 type kbDeleteFileTarget struct {
@@ -511,7 +511,7 @@ func (s *knowledgeBaseService) collectKBDeleteFileTargets(
 }
 
 // isExternalHTTPURL reports whether p is a third-party HTTP(S) URL (such as a
-// whitelisted KeepOriginalURL remote image) rather than a WeKnora-managed
+// whitelisted KeepOriginalURL remote image) rather than a knowledge-one-managed
 // storage object. Legacy COS URLs are recognized by InferStorageFromFilePath
 // and return false so they continue to be cleaned up.
 func isExternalHTTPURL(p string) bool {

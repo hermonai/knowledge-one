@@ -13,10 +13,10 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/hermonai/knowledge-one/internal/errors"
-	"github.com/hermonai/knowledge-one/internal/filetransport"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/errors"
+	"github.com/hermon/knowledge-one/internal/filetransport"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
 	"github.com/gin-gonic/gin"
 )
 
@@ -116,7 +116,7 @@ func (h *KnowledgeHandler) BatchDownloadKnowledge(c *gin.Context) {
 	defer releaseBatchDownloadSlot()
 
 	// 先在临时文件中完整生成压缩包，避免读取失败时向用户返回残缺 ZIP。
-	archive, err := os.CreateTemp("", "weknora-download-*.zip")
+	archive, err := os.CreateTemp("", "knowledge-one-download-*.zip")
 	if err != nil {
 		_ = c.Error(errors.NewInternalServerError("无法创建下载压缩包，请稍后重试"))
 		return

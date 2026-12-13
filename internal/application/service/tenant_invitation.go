@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	apprepo "github.com/hermonai/knowledge-one/internal/application/repository"
-	"github.com/hermonai/knowledge-one/internal/logger"
-	"github.com/hermonai/knowledge-one/internal/types"
-	"github.com/hermonai/knowledge-one/internal/types/interfaces"
+	apprepo "github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/logger"
+	"github.com/hermon/knowledge-one/internal/types"
+	"github.com/hermon/knowledge-one/internal/types/interfaces"
 )
 
 // Sentinel errors returned by tenantInvitationService. Callers compare
@@ -58,7 +58,7 @@ var (
 
 // defaultInvitationTTL is the lifetime of a pending invitation before
 // the lazy sweep transitions it to expired. Operator override is via
-// the WEKNORA_INVITATION_TTL env var (Go duration: "168h", "7d-ish");
+// the KNOWLEDGE_ONE_INVITATION_TTL env var (Go duration: "168h", "7d-ish");
 // keeping this out of TenantConfig avoids a yaml migration for a knob
 // that almost nobody is going to tweak.
 const defaultInvitationTTL = 7 * 24 * time.Hour
@@ -68,7 +68,7 @@ const defaultInvitationTTL = 7 * 24 * time.Hour
 // once per call; cost is negligible and beats a goroutine watching the
 // environment.
 func invitationTTL() time.Duration {
-	raw := os.Getenv("WEKNORA_INVITATION_TTL")
+	raw := os.Getenv("KNOWLEDGE_ONE_INVITATION_TTL")
 	if raw == "" {
 		return defaultInvitationTTL
 	}

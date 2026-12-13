@@ -4,12 +4,12 @@
 import unittest
 from unittest import mock
 
-import weknora_mcp_server as srv
+import knowledge_one_mcp_server as srv
 
 
 class WikiGraphClientTest(unittest.TestCase):
     def test_forwards_ego_params(self):
-        client = srv.WeKnoraClient("http://localhost:8080/api/v1", "k")
+        client = srv.KnowledgeOneClient("http://localhost:8080/api/v1", "k")
         with mock.patch.object(client, "_request", return_value={"nodes": []}) as req:
             client.wiki_graph(
                 "kb-1",
@@ -31,7 +31,7 @@ class WikiGraphClientTest(unittest.TestCase):
         self.assertEqual(params["types"], "entity,concept")
 
     def test_omits_empty_center_and_types(self):
-        client = srv.WeKnoraClient("http://localhost:8080/api/v1", "k")
+        client = srv.KnowledgeOneClient("http://localhost:8080/api/v1", "k")
         with mock.patch.object(client, "_request", return_value={"nodes": []}) as req:
             client.wiki_graph("kb-1")
         params = req.call_args.kwargs["params"]
