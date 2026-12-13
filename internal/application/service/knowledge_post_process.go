@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/hermon/knowledge-one/internal/application/access"
+	"github.com/hermon/knowledge-one/internal/application/repository"
 	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
 	"github.com/hermon/knowledge-one/internal/logger"
 	"github.com/hermon/knowledge-one/internal/tracing/langfuse"
@@ -127,6 +128,12 @@ func (s *KnowledgePostProcessService) Handle(ctx context.Context, task *asynq.Ta
 	attempt := payload.Attempt
 	if attempt <= 0 {
 		attempt = s.tracker().LatestAttempt(ctx, payload.KnowledgeID)
+		if store, ok := s.knowledgeRepo.(repository.KnowledgeIndexStore); ok && attempt > 0 {
+			allowed, err := store.AllowLegacyPostProcess(ctx, payload.KnowledgeID, attempt)
+			if err != nil || !allowed {
+				return err
+			}
+		}
 	} else if attemptSuperseded(ctx, s.tracker(), payload.KnowledgeID, attempt) {
 		// A reparse started after this run. Entering finalizing here would
 		// seed the counter for subtasks that all drop themselves as
@@ -301,7 +308,7 @@ func (s *KnowledgePostProcessService) Handle(ctx context.Context, task *asynq.Ta
 			}, "", "")
 		return nil
 	case expectedSubtasks == 0:
-		completed, err := s.knowledgeRepo.CompleteProcessingWithoutSubtasks(ctx, payload.KnowledgeID)
+		completed, err := s.knowledgeRepo.CompleteProcessingWithoutSubtasks(ctx, payload.KnowledgeID, attempt)
 		if err != nil {
 			s.tracker().FailSpanRetryable(ctx, postSpan, "COMPLETION_FAILED", err.Error(), err)
 			return fmt.Errorf("complete knowledge without enrichment: %w", err)
@@ -329,11 +336,11 @@ func (s *KnowledgePostProcessService) Handle(ctx context.Context, task *asynq.Ta
 				return buildErr
 			}
 			promoted, err = seeder.SeedKnowledgeFinalizingWithPendingOp(
-				ctx, payload.KnowledgeID, expectedSubtasks, pendingOp,
+				ctx, payload.KnowledgeID, expectedSubtasks, attempt, pendingOp,
 			)
 			wikiSlotOwned = promoted
 		} else {
-			promoted, err = s.knowledgeRepo.SetFinalizing(ctx, payload.KnowledgeID, expectedSubtasks)
+			promoted, err = s.knowledgeRepo.SetFinalizing(ctx, payload.KnowledgeID, expectedSubtasks, attempt)
 		}
 		if err != nil {
 			// Acking here would read as "no longer processing" below and
