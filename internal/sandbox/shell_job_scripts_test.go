@@ -99,10 +99,10 @@ func TestMarkerFilterHoldsPartialPrefixAcrossChunks(t *testing.T) {
 
 func TestMarkerFilterHoldsOnlyPrefixLengthTail(t *testing.T) {
 	s := NewShellJobMarkerStream(shellJobMarkerPrefix + "_xyz__")
-	body, tail := s.Feed([]byte("keep__WEK"))
+	body, tail := s.Feed([]byte("keep__KNO"))
 	require.Equal(t, "keep", string(body))
-	require.Equal(t, "__WEK", string(tail))
-	body, tail = s.Feed([]byte("NORA_SJ"))
+	require.Equal(t, "__KNO", string(tail))
+	body, tail = s.Feed([]byte("WLEDGE_ONE_SJ"))
 	require.Equal(t, "__KNOWLEDGE_ONE_SJ", string(tail), "非标记前缀最终全部放行")
 	require.Empty(t, body)
 }
