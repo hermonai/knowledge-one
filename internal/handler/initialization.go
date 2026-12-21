@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/hermon/knowledge-one/internal/application/repository"
+	"github.com/hermon/knowledge-one/internal/application/service"
 	chatpipeline "github.com/hermon/knowledge-one/internal/application/service/chat_pipeline"
 	"github.com/hermon/knowledge-one/internal/assets"
 	"github.com/hermon/knowledge-one/internal/config"
@@ -274,6 +275,13 @@ func (h *InitializationHandler) UpdateKBConfig(c *gin.Context) {
 	if err != nil {
 		_ = c.Error(err)
 		return
+	}
+
+	if size := req.DocumentSplitting.ChunkSize; size != nil {
+		if err := service.ValidateChunkSize(*size); err != nil {
+			_ = c.Error(err)
+			return
+		}
 	}
 
 	questionModelID, err := h.resolveQuestionGenerationModel(

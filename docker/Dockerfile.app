@@ -110,7 +110,7 @@ ARG APK_MIRROR_ARG
 
 # Pairing derives the gateway URL from the user's page origin by default.
 ENV BROWSERSKILL_BINARY=/opt/knowledge-one/browserskill/bsk \
-    BROWSERSKILL_EXTENSION_PATH=/opt/knowledge-one/browserskill/browser-skill-knowledge-one-0.4.1.zip
+    BROWSERSKILL_EXTENSION_PATH=/opt/knowledge-one/browserskill/browser-skill-knowledge-one-0.6.0.zip
 COPY --from=browserskill /opt/knowledge-one/browserskill /opt/knowledge-one/browserskill
 
 # Create a non-root user first
