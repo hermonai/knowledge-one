@@ -1138,6 +1138,93 @@ definitions:
       tier:
         $ref: '#/definitions/github_com_hermon_knowledge-one_internal_infrastructure_chunker.StrategyTier'
     type: object
+  github_com_hermon_knowledge-one_internal_intelligence.Citation:
+    properties:
+      chunk_id:
+        type: string
+      end_byte:
+        type: integer
+      quote:
+        type: string
+      start_byte:
+        type: integer
+    type: object
+  github_com_hermon_knowledge-one_internal_intelligence.CompareRequest:
+    properties:
+      chunk_ids:
+        items:
+          type: string
+        type: array
+      expected_snapshot:
+        type: string
+      fields:
+        items:
+          type: string
+        type: array
+    required:
+    - chunk_ids
+    - fields
+    type: object
+  github_com_hermon_knowledge-one_internal_intelligence.Finding:
+    properties:
+      field:
+        type: string
+      observations:
+        items:
+          $ref: '#/definitions/github_com_hermon_knowledge-one_internal_intelligence.Observation'
+        type: array
+      status:
+        enum:
+        - missing
+        - observed
+        - potential_conflict
+        type: string
+      unmatched_chunk_ids:
+        items:
+          type: string
+        type: array
+    type: object
+  github_com_hermon_knowledge-one_internal_intelligence.Observation:
+    properties:
+      citations:
+        items:
+          $ref: '#/definitions/github_com_hermon_knowledge-one_internal_intelligence.Citation'
+        type: array
+      document_count:
+        type: integer
+      value:
+        type: string
+    type: object
+  github_com_hermon_knowledge-one_internal_intelligence.Report:
+    properties:
+      findings:
+        items:
+          $ref: '#/definitions/github_com_hermon_knowledge-one_internal_intelligence.Finding'
+        type: array
+      knowledge_base_id:
+        type: string
+      method:
+        type: string
+      snapshot:
+        type: string
+      sources:
+        items:
+          $ref: '#/definitions/github_com_hermon_knowledge-one_internal_intelligence.Source'
+        type: array
+      trust:
+        type: string
+    type: object
+  github_com_hermon_knowledge-one_internal_intelligence.Source:
+    properties:
+      chunk_id:
+        type: string
+      content_revision:
+        type: integer
+      knowledge_id:
+        type: string
+      sha256:
+        type: string
+    type: object
   github_com_hermon_knowledge-one_internal_mcp.OAuthAuthorizationStatus:
     properties:
       authorized:
@@ -19864,6 +19951,66 @@ paths:
         Does NOT copy documents, FAQ, chunks, indexes, wiki, sharing or pins. To copy
         content use knowledge_base.copy instead. Rename the new knowledge_base_id
         with knowledge_base.update if needed.
+  /knowledge-bases/{id}/evidence/compare:
+    post:
+      consumes:
+      - application/json
+      description: Exact field labels and literal values. Differences are candidates
+        for review. No automatic verification.
+      parameters:
+      - description: Knowledge base ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Selected sources and labels
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_hermon_knowledge-one_internal_intelligence.CompareRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_handler.DataResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_hermon_knowledge-one_internal_intelligence.Report'
+              type: object
+        "400":
+          description: Invalid or excessive selection
+          schema:
+            $ref: '#/definitions/github_com_hermon_knowledge-one_internal_errors.AppError'
+        "401":
+          description: Authentication required
+          schema:
+            $ref: '#/definitions/github_com_hermon_knowledge-one_internal_errors.AppError'
+        "403":
+          description: Access denied
+          schema:
+            $ref: '#/definitions/github_com_hermon_knowledge-one_internal_errors.AppError'
+        "404":
+          description: Unavailable evidence
+          schema:
+            $ref: '#/definitions/github_com_hermon_knowledge-one_internal_errors.AppError'
+        "409":
+          description: Changed or oversized evidence
+          schema:
+            $ref: '#/definitions/github_com_hermon_knowledge-one_internal_errors.AppError'
+        "503":
+          description: Storage unavailable
+          schema:
+            $ref: '#/definitions/github_com_hermon_knowledge-one_internal_errors.AppError'
+      security:
+      - Bearer: []
+      - ApiKeyAuth: []
+      summary: Compare explicit field values across live text chunks
+      tags:
+      - Knowledge Intelligence
   /knowledge-bases/{id}/faq/entries:
     delete:
       consumes:

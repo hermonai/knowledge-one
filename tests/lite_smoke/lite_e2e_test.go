@@ -240,6 +240,7 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 	// both sqlite-vec vector search and FTS5 bigram keyword search are exercised.
 	docContent := strings.Join([]string{
 		"# Aurora Borealis Deployment Guide",
+		"Storage limit: 40 C",
 		"",
 		"Codename **Helios-7492** configures the zero-dependency Lite retrieval engine.",
 		"离线单二进制架构内置 SQLite 向量检索与 FTS5 双字分词全文索引，无需外部容器依赖。",
@@ -366,12 +367,65 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 	}
 
 	extraID := uploadMarkdownDocument(
-		t, client, baseURL, token, kbID, "helios-appendix.md", "# Appendix\n\nExtra batch move item.",
+		t, client, baseURL, token, kbID, "helios-appendix.md", "# Appendix\n\nExtra batch move item.\nStorage limit: 50 C",
 	)
 	waitKnowledgeIndexed(t, client, baseURL, token, extraID, 45*time.Second)
 	moveIDs := []string{knowledgeID, extraID}
+	// Derive inputs from the public API. Compare before and after the move
+	// to prove a snapshot never extends access to moved source data.
+	var ids []string
+	for _, doc := range moveIDs {
+		var chunks struct {
+			Data []struct{ ID, Content string }
+		}
+		doJSON(t, client, http.MethodGet, baseURL+"/api/v1/chunks/"+doc, token, nil, 200, &chunks)
+		for _, row := range chunks.Data {
+			if strings.Contains(row.Content, "Storage limit:") {
+				ids = append(ids, row.ID)
+			}
+		}
+	}
+	require.Len(t, ids, 2)
+	endpoint := baseURL + "/api/v1/knowledge-bases/" + kbID + "/evidence/compare"
+	request := map[string]any{"chunk_ids": ids, "fields": []string{"Storage limit", "Approved by"}}
+	var report struct {
+		Data struct {
+			Snapshot, Trust string
+			Findings        []struct {
+				Status       string
+				Observations []struct {
+					Value     string
+					Citations []struct{ Quote string }
+				}
+			}
+		}
+	}
+	doJSON(t, client, http.MethodPost, endpoint, "", request, 401, nil)
+	request["tenant_id"] = 99
+	doJSON(t, client, http.MethodPost, endpoint, token, request, 400, nil)
+	delete(request, "tenant_id")
+	request["expected_snapshot"] = strings.Repeat("0", 64)
+	doJSON(t, client, http.MethodPost, endpoint, token, request, 409, nil)
+	delete(request, "expected_snapshot")
+	doJSON(t, client, http.MethodPost, endpoint, token, request, 200, &report)
+	require.Len(t, report.Data.Snapshot, 64)
+	require.Equal(t, "extracted_unverified", report.Data.Trust)
+	require.Len(t, report.Data.Findings, 2)
+	require.Equal(t, "potential_conflict", report.Data.Findings[0].Status)
+	require.Equal(t, "missing", report.Data.Findings[1].Status)
+	var values []string
+	for _, obs := range report.Data.Findings[0].Observations {
+		values = append(values, obs.Value)
+		require.Len(t, obs.Citations, 1)
+		require.Equal(t, "Storage limit: "+obs.Value, obs.Citations[0].Quote)
+	}
+	require.ElementsMatch(t, []string{"40 C", "50 C"}, values)
+	request["expected_snapshot"] = report.Data.Snapshot
+	doJSON(t, client, http.MethodPost, endpoint, token, request, 200, nil)
+	doJSON(t, client, http.MethodPost, baseURL+"/api/v1/knowledge-bases/"+moveDstKBID+"/evidence/compare", token, request, 404, nil)
 
 	moveAndVerify(kbID, moveDstKBID, "reuse_vectors", moveIDs)
+	doJSON(t, client, http.MethodPost, endpoint, token, request, 404, nil)
 	doJSON(t, client, http.MethodPost, baseURL+"/api/v1/knowledge-search", token, map[string]any{
 		"query":              "Helios-7492",
 		"knowledge_base_ids": []string{moveDstKBID},

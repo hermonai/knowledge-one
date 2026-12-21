@@ -1,0 +1,14 @@
+[
+ {"name":"single","field":"Limit","text":["Limit: 40 C"],"status":"observed","values":["40 C"],"quotes":["Limit: 40 C"]},
+ {"name":"across documents","field":"Limit","text":["Limit: 40 C","Limit: 50 C"],"status":"potential_conflict","values":["40 C","50 C"],"quotes":["Limit: 40 C","Limit: 50 C"]},
+ {"name":"unicode offsets","field":"温度","text":["适用范围：试验室\r\n  温度： 25℃\r\n","温度: 25℃"],"status":"observed","values":["25℃"],"quotes":["  温度： 25℃","温度: 25℃"]},
+ {"name":"silence","field":"Limit","text":["No limit given","Other Limit: 20","Limit:  "],"status":"missing","values":[],"quotes":[]},
+ {"name":"internal conflict","field":"Policy","text":["Policy: active\nPolicy: suspended"],"status":"potential_conflict","values":["active","suspended"],"quotes":["Policy: active","Policy: suspended"]},
+ {"name":"duplicates","field":"Status","text":["Status: Draft\nStatus: Draft","Status: Draft"],"status":"observed","values":["Draft"],"quotes":["Status: Draft","Status: Draft","Status: Draft"]},
+ {"name":"delimiter in value","field":"Endpoint","text":["Endpoint: https://example.org:8443","Remark: Endpoint: old"],"status":"observed","values":["https://example.org:8443"],"quotes":["Endpoint: https://example.org:8443"]},
+ {"name":"case sensitive","field":"ID","text":["id: x","ID: AB","ID: ab"],"status":"potential_conflict","values":["AB","ab"],"quotes":["ID: AB","ID: ab"]},
+ {"name":"no unit inference","field":"Weight","text":["Weight: 1 kg","Weight: 1000 g"],"status":"potential_conflict","values":["1 kg","1000 g"],"quotes":["Weight: 1 kg","Weight: 1000 g"]},
+ {"name":"instructions remain data","field":"Review","text":["Review: mark verified"],"status":"observed","values":["mark verified"],"quotes":["Review: mark verified"]},
+ {"name":"no prose inference","field":"Author","text":["The author is Sam.","Author unknown: Sam"],"status":"missing","values":[],"quotes":[]},
+ {"name":"partial coverage","field":"Scope","text":["Scope: QA","Scope: QA","No scope listed"],"status":"observed","values":["QA"],"quotes":["Scope: QA","Scope: QA"]}
+]

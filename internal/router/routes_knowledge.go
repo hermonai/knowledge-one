@@ -404,3 +404,13 @@ func RegisterWikiPageRoutes(r *gin.RouterGroup, wikiHandler *handler.WikiPageHan
 		wikiSearch.POST("", wikiHandler.SearchPagesAcross)
 	}
 }
+
+// RegisterEvidenceRoutes keeps the content read behind the same capability,
+// role and KB grant as hybrid search, including when submitted by an agent.
+func RegisterEvidenceRoutes(r *gin.RouterGroup, h *handler.EvidenceHandler, g *rbacGuards) {
+	if h == nil {
+		return
+	}
+	g.apiKeyRoute(r, http.MethodPost, "/knowledge-bases/:id/evidence/compare",
+		apiKeyRetrieve(apiKeyFullAccess()), g.Viewer(), g.KBAccessRead("id"), h.Compare)
+}

@@ -89,6 +89,7 @@ import (
 	"github.com/hermon/knowledge-one/internal/im/yunzhijia"
 	"github.com/hermon/knowledge-one/internal/infrastructure/docparser"
 	infra_web_search "github.com/hermon/knowledge-one/internal/infrastructure/web_search"
+	"github.com/hermon/knowledge-one/internal/intelligence"
 	"github.com/hermon/knowledge-one/internal/logger"
 	"github.com/hermon/knowledge-one/internal/mcp"
 	"github.com/hermon/knowledge-one/internal/mcpserver"
@@ -710,6 +711,8 @@ func BuildContainer(container *dig.Container) *dig.Container {
 	must(container.Provide(handler.NewAuditLogHandler))
 	must(container.Provide(handler.NewKnowledgeBaseHandler))
 	must(container.Provide(handler.NewGraphSearchHandler))
+	must(container.Provide(intelligence.New))
+	must(container.Provide(handler.NewEvidenceHandler))
 	must(container.Provide(handler.NewKnowledgeHandler))
 	must(container.Provide(handler.NewChunkHandler))
 	must(container.Provide(handler.NewFAQHandler))
