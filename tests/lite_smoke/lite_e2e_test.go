@@ -268,6 +268,10 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 		require.Contains(t, searchResp.Data[0].Content, "Helios-7492")
 	}
 
+	// 5b. A second person in their own tenant must not reach any of it, by
+	// naming the ids, by leaving the scope open, or by claiming the tenant.
+	requireNoTenantLeak(t, client, baseURL, loginResp.ActiveTenant.ID, kbID, knowledgeID)
+
 	// 6. Create conversation session and stream a full RAG answer via SSE.
 	var sessResp struct {
 		Success bool `json:"success"`
@@ -824,5 +828,75 @@ func doJSON(
 	)
 	if out != nil {
 		require.NoErrorf(t, json.Unmarshal(respBytes, out), "decode %s %s: %s", method, url, string(respBytes))
+	}
+}
+
+// requireNoTenantLeak registers a stranger and tries every way of reading the
+// first tenant's document that the public API offers.
+func requireNoTenantLeak(t *testing.T, client *http.Client, baseURL string, ownerTenant uint64, kbID, knowledgeID string) {
+	t.Helper()
+	credentials := map[string]any{"username": "stranger", "email": "stranger@example.com", "password": "StrangerPassword!2026"}
+	doJSON(t, client, http.MethodPost, baseURL+"/api/v1/auth/register", "", credentials, http.StatusCreated, nil)
+	var login struct {
+		Token        string `json:"token"`
+		ActiveTenant *struct {
+			ID uint64 `json:"id"`
+		} `json:"active_tenant"`
+	}
+	doJSON(t, client, http.MethodPost, baseURL+"/api/v1/auth/login", "", credentials, http.StatusOK, &login)
+	require.NotNil(t, login.ActiveTenant)
+	require.NotEqual(t, ownerTenant, login.ActiveTenant.ID, "the stranger must have a tenant of their own")
+
+	search := func(ids []string) map[string]any {
+		body := map[string]any{"query": "Helios-7492", "rerank": map[string]any{"enabled": false}}
+		if ids != nil {
+			body["knowledge_base_ids"] = ids
+		}
+		return body
+	}
+	attempts := []struct {
+		name, method, path string
+		body               map[string]any
+		refused            bool
+	}{
+		{"search the owner's base", http.MethodPost, "/knowledge-search", search([]string{kbID}), false},
+		{"search with no scope", http.MethodPost, "/knowledge-search", search(nil), false},
+		{"list knowledge bases", http.MethodGet, "/knowledge-bases", nil, false},
+		{"read the base", http.MethodGet, "/knowledge-bases/" + kbID, nil, true},
+		{"read the document", http.MethodGet, "/knowledge/" + knowledgeID, nil, true},
+		{"read the chunks", http.MethodGet, "/chunks/" + knowledgeID, nil, true},
+		{"download the file", http.MethodGet, "/knowledge/" + knowledgeID + "/download", nil, true},
+	}
+	for _, claimTenant := range []bool{false, true} {
+		for _, attempt := range attempts {
+			name := fmt.Sprintf("%s (claims the owner's tenant: %v)", attempt.name, claimTenant)
+			var payload io.Reader
+			if attempt.body != nil {
+				raw, err := json.Marshal(attempt.body)
+				require.NoError(t, err)
+				payload = bytes.NewReader(raw)
+			}
+			req, err := http.NewRequest(attempt.method, baseURL+"/api/v1"+attempt.path, payload)
+			require.NoError(t, err)
+			req.Header.Set("Content-Type", "application/json")
+			req.Header.Set("Authorization", "Bearer "+login.Token)
+			if claimTenant {
+				req.Header.Set("X-Tenant-ID", strconv.FormatUint(ownerTenant, 10))
+			}
+			resp, err := client.Do(req)
+			require.NoError(t, err, name)
+			answer, err := io.ReadAll(resp.Body)
+			require.NoError(t, err, name)
+			require.NoError(t, resp.Body.Close())
+			require.Less(t, resp.StatusCode, 500, "%s: %s", name, answer)
+			// The query itself may be echoed, so look for the document's own words.
+			for _, secret := range []string{"Aurora Borealis", "zero-dependency", "Lite Smoke KB", "helios-guide.md"} {
+				require.NotContains(t, string(answer), secret, name)
+			}
+			if attempt.refused || claimTenant {
+				require.GreaterOrEqual(t, resp.StatusCode, 400, "%s: %s", name, answer)
+			}
+			t.Logf("%s: %d", name, resp.StatusCode)
+		}
 	}
 }
