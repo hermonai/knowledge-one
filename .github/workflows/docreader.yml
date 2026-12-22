@@ -30,7 +30,7 @@ permissions:
   contents: read
 
 env:
-  PYTHON_VERSION: "3.10.18"
+  PYTHON_VERSION: "3.12"
   GO_VERSION: "1.26"
   GOPROXY: https://proxy.golang.org,direct
 
@@ -111,3 +111,27 @@ jobs:
           if [ -f /tmp/docreader.pid ]; then
             kill "$(cat /tmp/docreader.pid)" 2>/dev/null || true
           fi
+
+  image:
+    name: Server image builds and starts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+
+      # Builds only. Publishing is a release decision (docker-image.yml).
+      - name: Build the image
+        run: docker build -f docker/Dockerfile.docreader -t knowledge-one-docreader:ci .
+
+      - name: Start the server
+        run: |
+          docker run -d --name docreader -e GRPC_AUTH_TOKEN="$(openssl rand -hex 32)" knowledge-one-docreader:ci
+          for _ in $(seq 1 60); do
+            if docker exec docreader /app/.venv/bin/python -c "import socket; socket.create_connection(('127.0.0.1', 50051), 1)" 2>/dev/null; then
+              docker exec docreader /app/.venv/bin/python -c "import sys, PIL; print(sys.version, 'Pillow', PIL.__version__)"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs docreader
+          exit 1
