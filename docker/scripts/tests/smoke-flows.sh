@@ -25,7 +25,7 @@ docker rm -f "$C" >/dev/null 2>&1
 docker run -d --name "$C" --entrypoint sleep "$IMG" infinity >/dev/null
 trap 'docker rm -f "$C" >/dev/null 2>&1' EXIT
 
-root() { echo "/var/lib/knowledge-one/sessions/$1.browser"; }
+root() { echo "/var/lib/knowledge-one/sessions/$1.web"; }
 ab() { local s=$1; shift; docker exec -e KNOWLEDGE_ONE_SESSION_ID="$s" -e KNOWLEDGE_ONE_BROWSER_ROOT="$(root "$s")" "$C" agent-browser "$@"; }
 dx() { docker exec "$C" sh -c "$1"; }
 say() { echo; echo "===== $1"; }
@@ -61,7 +61,7 @@ dxin /tmp/wk-daemon.sh <<'HELPER'
 # usage: wk-daemon.sh <sid> -> agent-browser-l if that session's daemon is alive
 for p in $(ls /proc | grep -E '^[0-9]+$'); do
   [ -r "/proc/$p/environ" ] || continue
-  tr '\0' '\n' < "/proc/$p/environ" 2>/dev/null | grep -qx "HOME=/var/lib/knowledge-one/sessions/$1.browser/home" || continue
+  tr '\0' '\n' < "/proc/$p/environ" 2>/dev/null | grep -qx "HOME=/var/lib/knowledge-one/sessions/$1.web/home" || continue
   tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null | grep -q agent-browser-linux && { echo agent-browser-l; exit 0; }
 done
 echo none

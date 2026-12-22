@@ -37,7 +37,7 @@ EOF
   : > "$CHROME_WK_LOG"; : > "$AB_LOG"
   export WK_SESSIONS_ROOT="$TMP/sessions"
   # The session root the launcher expects exists only for sess-3.
-  mkdir -p "$TMP/sessions/sess-3.browser"
+  mkdir -p "$TMP/sessions/sess-3.web"
 }
 
 t_a_seat_with_a_session_opens_the_session_browser() {
@@ -74,11 +74,11 @@ t_free_seat_falls_back_to_chrome_wk() {
 
 t_a_seat_before_any_agent_browser_still_opens_the_session_browser() {
   setup_wk_chrome
-  rm -rf "$WK_SESSIONS_ROOT/sess-3.browser"
+  rm -rf "$WK_SESSIONS_ROOT/sess-3.web"
   DISPLAY=:3 "$WKCHROME" https://x.example
   assert_eq "no plain Chrome" "" "$(cat "$CHROME_WK_LOG")"
   assert_contains "the shared-machine root of the session" \
-    "root=$WK_SESSIONS_ROOT/sess-3.browser" "$(cat "$AB_LOG")"
+    "root=$WK_SESSIONS_ROOT/sess-3.web" "$(cat "$AB_LOG")"
   teardown
 }
 
@@ -109,9 +109,9 @@ EOF
 t_the_recorded_root_wins_over_the_guess() {
   setup_wk_chrome
   rm -rf "$WK_SESSIONS_ROOT"   # the guess would fall back to the single-session root
-  RECORDED_ROOT="$TMP/recorded/sess-3.browser" DISPLAY=:3 "$WKCHROME" https://x.example
+  RECORDED_ROOT="$TMP/recorded/sess-3.web" DISPLAY=:3 "$WKCHROME" https://x.example
   assert_contains "the root the session's claim recorded" \
-    "root=$TMP/recorded/sess-3.browser" "$(cat "$AB_LOG")"
+    "root=$TMP/recorded/sess-3.web" "$(cat "$AB_LOG")"
   teardown
 }
 

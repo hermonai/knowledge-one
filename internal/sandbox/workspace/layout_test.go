@@ -69,7 +69,7 @@ func TestBrowserRootLivesOutsideTheCheckpointedWorkTree(t *testing.T) {
 
 	user, err := UserSession(browserTestSessionID)
 	require.NoError(t, err)
-	require.Equal(t, "/var/lib/knowledge-one/sessions/"+browserTestSessionID+".browser", user.BrowserRoot)
+	require.Equal(t, "/var/lib/knowledge-one/sessions/"+browserTestSessionID+".web", user.BrowserRoot)
 	require.False(t, IsUnder(user.BrowserRoot, Root), "checkpoint work tree is git add -A")
 	require.False(t, IsUnder(user.BrowserRoot, user.Root))
 }

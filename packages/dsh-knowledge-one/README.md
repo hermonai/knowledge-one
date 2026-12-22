@@ -137,7 +137,7 @@ The shipped configuration layer also reads `KNOWLEDGE_ONE_RESOURCE_URLS` (`publi
 | `requestTimeoutMs` | `30000` | Retrieval and document reads |
 | `chatTimeoutMs` | `300000` | `knowledge_one_ask`, which waits on Hermon Knowledge One's own model calls |
 | `resourceUrls` | `public` | `public` returns directly loadable file URLs; `handle` keeps internal `resource://` refs. A knowledge-base-restricted API key is retried as `handle`. Override with `KNOWLEDGE_ONE_RESOURCE_URLS`. |
-| `toolPrefix` | `kni` | Tool-name prefix, `^[a-z][a-z0-9_]*$` |
+| `toolPrefix` | `knowledge_one` | Tool-name prefix, `^[a-z][a-z0-9_]*$` |
 | `tools.*` | all `true` | Register fewer tools to spend fewer prompt tokens |
 
 ## Development

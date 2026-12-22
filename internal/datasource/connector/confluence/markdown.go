@@ -78,7 +78,7 @@ func convertPageHTML(content string) (string, error) {
 			continue
 		}
 
-		marker := fmt.Sprintf("KNOWLEDGE_ONECONFLUENCETABLE%dEND", len(tables))
+		marker := fmt.Sprintf("KNOWLEDGEONECONFLUENCETABLE%dEND", len(tables))
 		for strings.Contains(content, marker) {
 			marker += "X"
 		}

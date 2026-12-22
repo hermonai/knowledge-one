@@ -101,7 +101,7 @@ func TestResolveSessionWorkspaceSitsDirectlyUnderSessionRoot(t *testing.T) {
 func TestResolveSessionWorkspaceHasNoSpacesInCreatedNames(t *testing.T) {
 	base := t.TempDir()
 	r := NewWorkspaceResolver(DirLayout{
-		SessionRoot: filepath.Join(base, "Documents", "Hermon Knowledge One"),
+		SessionRoot: filepath.Join(base, "Documents", "knowledge-one"),
 	}, fakeProjects{})
 
 	ws, err := r.Resolve(context.Background(), "session-abcdef123456")

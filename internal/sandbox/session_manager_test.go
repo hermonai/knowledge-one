@@ -293,7 +293,7 @@ func TestExecShellCommandKeepsOrdinaryRemoteRequest(t *testing.T) {
 		Command: "echo hi",
 		Shell:   true,
 		Env: map[string]string{
-			"A":                    "B",
+			"A":                          "B",
 			"KNOWLEDGE_ONE_SESSION_ID":   "sess-1",
 			"KNOWLEDGE_ONE_BROWSER_ROOT": "/var/lib/knowledge-one/browser/session",
 		},
@@ -1869,7 +1869,7 @@ func TestWithBrowserEnvOverridesCallerValues(t *testing.T) {
 	in := map[string]string{
 		"KNOWLEDGE_ONE_SESSION_ID":   "spoofed",
 		"KNOWLEDGE_ONE_BROWSER_ROOT": "/tmp/spoofed",
-		"KEEP":                 "1",
+		"KEEP":                       "1",
 	}
 	out := withBrowserEnv(in, "sid-1", RemoteWorkspaceLayout())
 	require.Equal(t, "sid-1", out["KNOWLEDGE_ONE_SESSION_ID"])
@@ -1892,7 +1892,7 @@ func TestUserSessionExecGetsItsOwnBrowserEnv(t *testing.T) {
 	require.NoError(t, err)
 	req := lastExecRequest(t, h.client)
 	require.Equal(t, userSessionB, req.Env["KNOWLEDGE_ONE_SESSION_ID"])
-	require.Equal(t, "/var/lib/knowledge-one/sessions/"+userSessionB+".browser", req.Env["KNOWLEDGE_ONE_BROWSER_ROOT"])
+	require.Equal(t, "/var/lib/knowledge-one/sessions/"+userSessionB+".web", req.Env["KNOWLEDGE_ONE_BROWSER_ROOT"])
 }
 
 func TestDesktopEnsureStyleExecCarriesTheSessionIdentity(t *testing.T) {

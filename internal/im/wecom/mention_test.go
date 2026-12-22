@@ -149,7 +149,7 @@ func TestLongConnClient_StripAtMention(t *testing.T) {
 	t.Run("cold start all-ascii content falls back to first word", func(t *testing.T) {
 		c := &LongConnClient{}
 		// No cached name, all ASCII → heuristic can't find boundary, strips first @word
-		got := c.stripAtMention("@Hermon Knowledge One Bot hello")
+		got := c.stripAtMention("@Hermon Bot hello")
 		if got != "Bot hello" {
 			t.Errorf("got %q, want %q", got, "Bot hello")
 		}

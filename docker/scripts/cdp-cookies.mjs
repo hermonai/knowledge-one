@@ -13,7 +13,7 @@ export function discoverBrowserEndpoints({
   const roots = new Set([resolve(sharedRoot)]);
   try {
     for (const name of readdirSync(sessionsDir)) {
-      if (name.endsWith(".browser")) roots.add(resolve(sessionsDir, name));
+      if (name.endsWith(".web")) roots.add(resolve(sessionsDir, name));
     }
   } catch (error) {
     if (error.code !== "ENOENT") onUnreadable(error);

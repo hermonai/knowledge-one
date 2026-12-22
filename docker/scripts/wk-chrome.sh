@@ -47,7 +47,7 @@ esac
 # session's first browser, the sessions directory may not exist yet.
 root="$("$DISPLAY_CMD" browser-root "$sid" 2>/dev/null)" || root=""
 if [ -z "$root" ]; then
-  root="$SESSIONS_ROOT/$sid.browser"
+  root="$SESSIONS_ROOT/$sid.web"
   [ -d "$root" ] || [ -d "$SESSIONS_ROOT" ] || root="$SINGLE_ROOT"
 fi
 

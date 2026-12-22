@@ -127,7 +127,7 @@ handle 模式，之后也一直用 handle。
 | `requestTimeoutMs` | `30000` | 检索与读文档 |
 | `chatTimeoutMs` | `300000` | `knowledge_one_ask`，要等 Hermon Knowledge One 自己的模型调用 |
 | `resourceUrls` | `public` | `public` 返回可直接加载的文件直链；`handle` 保留内部 `resource://` 引用。限定知识库的 API Key 会自动回退到 `handle`。可用 `KNOWLEDGE_ONE_RESOURCE_URLS` 覆盖。 |
-| `toolPrefix` | `kni` | 工具名前缀，需匹配 `^[a-z][a-z0-9_]*$` |
+| `toolPrefix` | `knowledge_one` | 工具名前缀，需匹配 `^[a-z][a-z0-9_]*$` |
 | `tools.*` | 全部 `true` | 少注册几个工具就少占几分 prompt |
 
 ## 开发

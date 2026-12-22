@@ -17,7 +17,7 @@ docker rm -f "$C" >/dev/null 2>&1
 docker run -d --name "$C" --entrypoint sleep "$IMG" infinity >/dev/null
 trap 'docker rm -f "$C" >/dev/null 2>&1' EXIT
 
-root() { echo "/var/lib/knowledge-one/sessions/$1.browser"; }
+root() { echo "/var/lib/knowledge-one/sessions/$1.web"; }
 ab() { local s=$1; shift; docker exec -e KNOWLEDGE_ONE_SESSION_ID="$s" -e KNOWLEDGE_ONE_BROWSER_ROOT="$(root "$s")" "$C" agent-browser "$@"; }
 dx() { docker exec "$C" sh -c "$1"; }
 
@@ -65,7 +65,7 @@ assert_contains "B owns a seat" "$B" "$LIST"
 
 # Count daemon socket path bytes without a trailing newline. Linux sun_path
 # is 108 bytes; keep paths within the wrapper's 104-byte budget.
-SOCK="$(dx 'for f in /var/lib/knowledge-one/sessions/*.browser/home/.agent-browser/*.sock; do [ -e "$f" ] && printf "%s\n" "$(printf %s "$f" | wc -c)"; done')"
+SOCK="$(dx 'for f in /var/lib/knowledge-one/sessions/*.web/home/.agent-browser/*.sock; do [ -e "$f" ] && printf "%s\n" "$(printf %s "$f" | wc -c)"; done')"
 assert_eq "one daemon socket per session" 2 "$(echo "$SOCK" | grep -c '[0-9]')"
 for n in $SOCK; do
   if [ "$n" -le 104 ]; then pass "socket path length $n"; else fail "socket path too long: $n"; fi

@@ -28,7 +28,7 @@ func markTaskItems(content string) (string, func(string) string) {
 	if !strings.Contains(content, "inline-task-list") {
 		return content, identity
 	}
-	done, todo := "KNOWLEDGE_ONECONFLUENCETASKDONE", "KNOWLEDGE_ONECONFLUENCETASKTODO"
+	done, todo := "KNOWLEDGEONECONFLUENCETASKDONE", "KNOWLEDGEONECONFLUENCETASKTODO"
 	for strings.Contains(content, done) || strings.Contains(content, todo) {
 		done, todo = done+"X", todo+"X"
 	}

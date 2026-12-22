@@ -153,7 +153,7 @@ func UserSession(sessionID string) (Layout, error) {
 		OutputDir:   output,
 		Hint:        root,
 		GitDir:      path.Join(UserGitRoot, name+".git"),
-		BrowserRoot: path.Join(UserGitRoot, sessionID+".browser"),
+		BrowserRoot: path.Join(UserGitRoot, sessionID+".web"),
 	}, nil
 }
 

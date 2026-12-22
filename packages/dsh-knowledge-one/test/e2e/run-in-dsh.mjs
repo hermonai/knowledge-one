@@ -120,9 +120,9 @@ function modelPatchRows(modelUrl) {
  * model, and the printed answer is grounded in them.
  */
 async function scenario(options) {
-  const { label, dsh, home, env, patch, prefix, knowledge-one, autoScope = false } = options
+  const { label, dsh, home, env, patch, prefix, knowledgeOne, autoScope = false } = options
   const model = await startFakeModel({ searchTool: `${prefix}_search`, readTool: `${prefix}_read_document` })
-  const requestsBefore = knowledge-one.requests.length
+  const requestsBefore = knowledgeOne.requests.length
   try {
     await writeFile(
       join(home, 'profiles', 'headless', 'cordis.patch.yml'),
@@ -131,7 +131,7 @@ async function scenario(options) {
 
     const dump = await run(dsh, ['--profile', 'headless', '--dump-config'], { env })
     assert.equal(dump.code, 0, `--dump-config must succeed:\n${dump.stderr}`)
-    assert.match(dump.stdout, /name: ["']?@wxg-prc-cpg\/dsh-knowledge-one/, 'the composed tree must mount the plugin')
+    assert.match(dump.stdout, /name: ["']?@hermon\/dsh-knowledge-one/, 'the composed tree must mount the plugin')
 
     log(`\n=== ${label} ===`)
     log(`$ dsh --profile headless "${QUESTION}"`)
@@ -146,7 +146,7 @@ async function scenario(options) {
       assert.ok(offered.includes(`${prefix}_${suffix}`), `${prefix}_${suffix} must appear in the model's tool schemas`)
     }
 
-    const calls = knowledge-one.requests.slice(requestsBefore)
+    const calls = knowledgeOne.requests.slice(requestsBefore)
     const paths = calls.map(request => request.path)
     log(`# Hermon Knowledge One received: ${paths.join(', ')}`)
     assert.ok(paths.includes('/api/v1/knowledge-search'), 'search must reach the retrieval endpoint')
@@ -168,7 +168,7 @@ async function scenario(options) {
     }
     assert.ok(paths.some(path => path.startsWith('/api/v1/chunks/')), 'read_document must reach the chunk endpoint')
     assert.equal(
-      knowledge-one.requests.slice(requestsBefore).every(request => request.headers['x-api-key'] === API_KEY),
+      knowledgeOne.requests.slice(requestsBefore).every(request => request.headers['x-api-key'] === API_KEY),
       true,
       'every call must carry the configured API key',
     )
@@ -190,18 +190,20 @@ async function main() {
     throw new Error('build the package first: npm run build')
   }
 
-  const knowledge-one = await startMockKnowledgeOne({ apiKey: API_KEY })
+  const knowledgeOne = await startMockKnowledgeOne({ apiKey: API_KEY })
   const home = await mkdtemp(join(tmpdir(), 'dsh-knowledge-one-home-'))
   const dsh = await resolveDsh()
   const env = {
     DSH_HOME: home,
+    // Wish keeps its own home variable. Without it a Wish launcher would use the real one.
+    WISH_HOME: home,
     KNOWLEDGE_ONE_E2E_MODEL_KEY: 'not-a-real-key',
-    KNOWLEDGE_ONE_BASE_URL: knowledge-one.url,
+    KNOWLEDGE_ONE_BASE_URL: knowledgeOne.url,
     KNOWLEDGE_ONE_API_KEY: API_KEY,
     KNOWLEDGE_ONE_KNOWLEDGE_BASE_IDS: 'kb-product',
   }
 
-  log(`# mock Hermon Knowledge One   ${knowledge-one.url}`)
+  log(`# mock Hermon Knowledge One   ${knowledgeOne.url}`)
   log(`# DSH_HOME       ${home}`)
   log(`# dsh launcher   ${dsh}`)
 
@@ -219,7 +221,7 @@ async function main() {
     )
 
     // A. The shipped bundle patch, configured only by environment variables.
-    await scenario({ label: 'A · shipped bundle defaults from env', dsh, home, env, knowledge-one, patch: [], prefix: 'knowledge-one' })
+    await scenario({ label: 'A · shipped bundle defaults from env', dsh, home, env, knowledgeOne, patch: [], prefix: 'knowledge_one' })
 
     // B. A profile override, which also renames the tools.
     await scenario({
@@ -227,12 +229,12 @@ async function main() {
       dsh,
       home,
       env,
-      knowledge-one,
+      knowledgeOne,
       prefix: 'kb',
       patch: [{
         id: 'knowledge-one',
         config: {
-          baseUrl: knowledge-one.url,
+          baseUrl: knowledgeOne.url,
           apiKey: API_KEY,
           knowledgeBaseIds: ['kb-product'],
           toolPrefix: 'kb',
@@ -249,18 +251,18 @@ async function main() {
       dsh,
       home,
       env,
-      knowledge-one,
-      prefix: 'knowledge-one',
+      knowledgeOne,
+      prefix: 'knowledge_one',
       autoScope: true,
       patch: [{
         id: 'knowledge-one',
-        config: { baseUrl: knowledge-one.url, apiKey: API_KEY },
+        config: { baseUrl: knowledgeOne.url, apiKey: API_KEY },
       }],
     })
 
     log('\n# ALL SCENARIOS PASSED')
   } finally {
-    await knowledge-one.close()
+    await knowledgeOne.close()
     const logPath = process.env.DSH_E2E_LOG
     if (logPath !== undefined) await writeFile(logPath, `${transcript.join('\n')}\n`)
     if (process.env.DSH_E2E_KEEP_HOME === undefined) await rm(home, { recursive: true, force: true })
