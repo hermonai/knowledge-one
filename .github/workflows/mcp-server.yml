@@ -4,13 +4,11 @@ name: Build & Publish (mcp-server)
 # Publishing uses PyPI Trusted Publishing (OIDC) — no API token required,
 # only the GitHub→PyPI OIDC trust configured on the repo.
 #
-# Release policy: publishing does NOT depend on tags. Bump the version in
-# mcp-server/pyproject.toml (and the synced version strings in setup.py,
-# __init__.py, knowledge_one_mcp_server.py server_version, main.py --version),
-# merge to main, and the pipeline builds + publishes automatically.
-# A pre-publish check queries PyPI and skips upload if that version is
-# already published, so re-running on an unchanged version stays green.
-# Releases also still trigger on mcp-server-v* tags (back-compat).
+# Release policy: a merge to main tests and builds, and never publishes. To
+# release, bump the version in mcp-server/pyproject.toml (and the synced version
+# strings in setup.py, __init__.py, knowledge_one_mcp_server.py server_version,
+# main.py --version), merge, then push an mcp-server-v* tag or start this
+# workflow by hand on main. A version that PyPI already has is skipped.
 
 on:
   push:
@@ -97,10 +95,10 @@ jobs:
     name: Publish to PyPI
     needs: build
     runs-on: ubuntu-latest
-    # Publish on push to main, manual runs (main/tags only), and release tags — never on PRs.
+    # Publish on release tags and manual runs on main only, never on a merge or a PR.
     if: >-
-      github.event_name != 'pull_request' &&
-      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/mcp-server-v'))
+      startsWith(github.ref, 'refs/tags/mcp-server-v') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     permissions:
       id-token: write
     environment:

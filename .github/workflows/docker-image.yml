@@ -1,10 +1,11 @@
 name: Build and Push Docker Image
+# Publishing is a release decision: a version tag or a manual start, never a
+# plain merge. Needs the DOCKERHUB_USERNAME and DOCKERHUB_PASSWORD secrets.
 on:
   push:
     tags:
       - "v*"
-    branches:
-      - main
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
