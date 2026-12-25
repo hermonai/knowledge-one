@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"slices"
 	"strings"
 	"time"
 
@@ -112,10 +113,24 @@ func (e *OllamaEmbedder) BatchEmbed(ctx context.Context, texts []string) ([][]fl
 		}
 	}
 
-	// Create request
+	// Collapse exact repeats within this request only. No text or vectors
+	// survive in a shared cache across callers or knowledge bases.
+	inputs := texts
+	var index map[string]int
+	if e.ollamaService.NativeOnly() && len(texts) > 1 {
+		inputs = make([]string, 0, len(texts))
+		index = make(map[string]int, len(texts))
+		for _, text := range texts {
+			if _, seen := index[text]; !seen {
+				index[text] = len(inputs)
+				inputs = append(inputs, text)
+			}
+		}
+	}
+
 	req := &ollamaapi.EmbedRequest{
 		Model:     e.modelName,
-		Input:     texts,
+		Input:     inputs,
 		KeepAlive: e.keepAlive,
 		Options:   make(map[string]interface{}),
 	}
@@ -141,13 +156,23 @@ func (e *OllamaEmbedder) BatchEmbed(ctx context.Context, texts []string) ([][]fl
 
 	// Send request
 	startTime := time.Now()
-	resp, err := api.RunBatch(ctx, "", texts, 0, func(sub context.Context) (*ollamaapi.EmbedResponse, error) {
+	resp, err := api.RunBatch(ctx, "", inputs, 0, func(sub context.Context) (*ollamaapi.EmbedResponse, error) {
 		answer, err := e.ollamaService.Embeddings(sub, req)
 		if answer != nil {
 			api.EmbeddingUsage{Prompt: answer.PromptEvalCount}.Record(sub)
 		}
 		if err == nil {
-			err = validateLocalBatch(answer, len(texts), e.dimensions)
+			err = validateLocalBatch(answer, len(inputs), e.dimensions)
+			if err == nil && e.ollamaService.NativeOnly() {
+				if answer.Model != e.modelName {
+					return nil, fmt.Errorf("native embedding response has an unexpected model")
+				}
+				for i, row := range answer.Embeddings {
+					if !slices.ContainsFunc(row, func(v float32) bool { return v != 0 }) {
+						return nil, fmt.Errorf("native embedding %d has zero norm", i)
+					}
+				}
+			}
 		}
 		return answer, err
 	})
@@ -159,7 +184,16 @@ func (e *OllamaEmbedder) BatchEmbed(ctx context.Context, texts []string) ([][]fl
 		return nil, fmt.Errorf("embedding batch did not run")
 	}
 	logger.GetLogger(ctx).Debugf("Embedding vector retrieval took: %v", time.Since(startTime))
-	return resp.Embeddings, nil
+	if len(inputs) == len(texts) {
+		return resp.Embeddings, nil
+	}
+	rows := make([][]float32, len(texts))
+	for i, text := range texts {
+		// Index writers may mutate vectors in place. Repeated chunks need
+		// their own backing storage even when their embeddings are identical.
+		rows[i] = slices.Clone(resp.Embeddings[index[text]])
+	}
+	return rows, nil
 }
 
 // Each position is bound to a source chunk. Reject the whole result before a

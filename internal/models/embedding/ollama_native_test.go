@@ -28,7 +28,7 @@ func TestNativeEmbeddingCallsOnlyTheInstalledModel(t *testing.T) {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"embeddings":[[1,0],[0,1]]}`))
+		_, _ = w.Write([]byte(`{"model":"local","embeddings":[[1,0],[0,1]]}`))
 	}))
 	defer srv.Close()
 	t.Setenv("OLLAMA_BASE_URL", srv.URL+"/native/")
@@ -40,9 +40,11 @@ func TestNativeEmbeddingCallsOnlyTheInstalledModel(t *testing.T) {
 	empty, err := e.BatchEmbed(ctx, nil)
 	require.NoError(t, err)
 	require.Empty(t, empty)
-	rows, err := e.BatchEmbed(ctx, []string{"one", "two"})
+	rows, err := e.BatchEmbed(ctx, []string{"one", "two", "one"})
 	require.NoError(t, err)
-	require.Equal(t, [][]float32{{1, 0}, {0, 1}}, rows)
+	require.Equal(t, [][]float32{{1, 0}, {0, 1}, {1, 0}}, rows)
+	rows[0][0] = 0
+	require.Equal(t, float32(1), rows[2][0])
 	require.Error(t, svc.PullModel(ctx, "absent"))
 	require.Equal(t, int32(1), calls.Load())
 }
@@ -59,4 +61,26 @@ func TestNativeEmbeddingLimits(t *testing.T) {
 		require.Error(t, validateLocalBatch(&ollamaapi.EmbedResponse{Embeddings: rows}, 2, 0))
 	}
 	require.Error(t, validateLocalBatch(&ollamaapi.EmbedResponse{Embeddings: [][]float32{{1}}}, 1, 2))
+}
+
+func TestNativeEmbeddingRejectsMislabelledOrEmptyVectors(t *testing.T) {
+	for _, body := range []string{
+		`{"model":"wrong","embeddings":[[1,0]]}`,
+		`{"embeddings":[[1,0]]}`,
+		`{"model":"local","embeddings":[[0,0]]}`,
+	} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(body))
+		}))
+		t.Setenv("OLLAMA_BASE_URL", srv.URL+"/native")
+		svc, err := ollama.GetOllamaService()
+		require.NoError(t, err)
+		e, err := NewOllamaEmbedder("", "local", 0, 2, "", nil, svc)
+		require.NoError(t, err)
+		rows, err := e.BatchEmbed(context.Background(), []string{"x", "x"})
+		srv.Close()
+		require.Error(t, err)
+		require.Nil(t, rows)
+	}
 }

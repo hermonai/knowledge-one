@@ -71,7 +71,7 @@ docker compose up -d --build    # Start core services
 Then open **http://localhost** and follow the onboarding guide. A walkthrough with sample data is in the [Quickstart](https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/03-quickstart.md).
 
 > [!TIP]
-> For native Hermon embeddings on the same host, set `OLLAMA_BASE_URL=http://127.0.0.1:11435/native` and use the exact installed alias. The local chat and embedding clients share this setting. Native inference requires a loopback service in the same network namespace and never pulls missing models. Each embedding batch uses one request. A missing vector or inconsistent width fails the entire batch.
+> For native Hermon embeddings on the same host, set `OLLAMA_BASE_URL=http://127.0.0.1:11435/native` and use the exact installed alias. The local chat and embedding clients share this setting. Native inference requires a loopback service in the same network namespace and never pulls missing models. Each native batch embeds identical strings once, then restores the original order with independent vectors. A different model alias, missing vector, zero norm or inconsistent width fails the entire batch. For a dedicated English encoder use an installed `all-minilm` alias and a separate 384-dimensional index. Re-embed documents when changing models, even if the width stays the same.
 >
 > To use a local Ollama model, run `ollama serve > /dev/null 2>&1 &` first. For the Ollama embedding model name, `OLLAMA_BASE_URL`, and RAM notes, see [Configuration](https://github.com/hermon/knowledge-one/blob/main/website-docs/01-getting-started/04-configuration.md).
 

@@ -48,3 +48,40 @@ func TestLiveOllamaEmbeddingWarmBudget(t *testing.T) {
 		t.Logf("warm request %d: %s", i+1, elapsed)
 	}
 }
+
+// TestLiveNativeRowOrder exercises both real tokenization and per-request
+// deduplication. Only a configured native loopback endpoint may run this test.
+func TestLiveNativeRowOrder(t *testing.T) {
+	base := os.Getenv("KNOWLEDGE_ONE_OLLAMA_TEST_URL")
+	model := os.Getenv("KNOWLEDGE_ONE_OLLAMA_TEST_MODEL")
+	if base == "" || model == "" {
+		t.Skip("set KNOWLEDGE_ONE_OLLAMA_TEST_URL and KNOWLEDGE_ONE_OLLAMA_TEST_MODEL")
+	}
+	t.Setenv("OLLAMA_BASE_URL", base)
+	svc, err := ollama.GetOllamaService()
+	require.NoError(t, err)
+	if !svc.NativeOnly() {
+		t.Skip("requires a native Hermon server")
+	}
+	e, err := NewOllamaEmbedder("", model, 0, 0, "", nil, svc)
+	require.NoError(t, err)
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	texts := []string{"Freight due on Friday", "Lease for a warehouse", "Freight due on Friday"}
+	rows, err := e.BatchEmbed(ctx, texts)
+	require.NoError(t, err)
+	require.Len(t, rows, len(texts))
+	require.Equal(t, rows[0], rows[2])
+	require.NotEqual(t, rows[0], rows[1])
+	for i, text := range texts[:2] {
+		single, err := e.Embed(ctx, text)
+		require.NoError(t, err)
+		require.Len(t, single, len(rows[i]))
+		var dot float64
+		for j, v := range single {
+			dot += float64(v) * float64(rows[i][j])
+		}
+		// The native contract returns unit vectors.
+		require.InDelta(t, 1, dot, 0.001)
+	}
+}
