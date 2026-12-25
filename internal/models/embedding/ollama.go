@@ -3,6 +3,7 @@ package embedding
 import (
 	"context"
 	"fmt"
+	"math"
 	"strings"
 	"time"
 
@@ -94,18 +95,21 @@ func (e *OllamaEmbedder) Embed(ctx context.Context, text string) ([]float32, err
 		return nil, fmt.Errorf("failed to embed text: %w", err)
 	}
 
-	if len(embedding) == 0 {
-		return nil, fmt.Errorf("failed to embed text: %w", err)
-	}
-
 	return embedding[0], nil
 }
 
 // BatchEmbed converts multiple texts to vectors in batch
 func (e *OllamaEmbedder) BatchEmbed(ctx context.Context, texts []string) ([][]float32, error) {
-	// Ensure model is available
-	if err := e.ensureModelAvailable(ctx); err != nil {
+	if err := ctx.Err(); err != nil {
 		return nil, err
+	}
+	if len(texts) == 0 {
+		return [][]float32{}, nil
+	}
+	if !e.ollamaService.NativeOnly() {
+		if err := e.ensureModelAvailable(ctx); err != nil {
+			return nil, err
+		}
 	}
 
 	// Create request
@@ -142,14 +146,42 @@ func (e *OllamaEmbedder) BatchEmbed(ctx context.Context, texts []string) ([][]fl
 		if answer != nil {
 			api.EmbeddingUsage{Prompt: answer.PromptEvalCount}.Record(sub)
 		}
+		if err == nil {
+			err = validateLocalBatch(answer, len(texts), e.dimensions)
+		}
 		return answer, err
 	})
 	if err != nil {
 		return nil, fmt.Errorf("failed to get embedding vectors: %w", err)
 	}
 
+	if resp == nil {
+		return nil, fmt.Errorf("embedding batch did not run")
+	}
 	logger.GetLogger(ctx).Debugf("Embedding vector retrieval took: %v", time.Since(startTime))
 	return resp.Embeddings, nil
+}
+
+// Each position is bound to a source chunk. Reject the whole result before a
+// missing row or a changed model width can misalign the vector index.
+func validateLocalBatch(resp *ollamaapi.EmbedResponse, count, width int) error {
+	if resp == nil || len(resp.Embeddings) != count {
+		return fmt.Errorf("expected one vector per input (%d)", count)
+	}
+	for i, row := range resp.Embeddings {
+		if width <= 0 {
+			width = len(row)
+		}
+		if len(row) == 0 || len(row) != width {
+			return fmt.Errorf("embedding %d has width %d, expected %d nonempty values", i, len(row), width)
+		}
+		for _, value := range row {
+			if math.IsNaN(float64(value)) || math.IsInf(float64(value), 0) {
+				return fmt.Errorf("embedding %d contains a non-finite value", i)
+			}
+		}
+	}
+	return nil
 }
 
 // GetModelName returns the model name

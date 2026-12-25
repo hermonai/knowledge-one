@@ -22,6 +22,7 @@ import (
 type OllamaService struct {
 	client      *api.Client
 	baseURL     string
+	nativeOnly  bool
 	mu          sync.Mutex
 	isAvailable bool
 	isOptional  bool // Added: marks if Ollama service is optional
@@ -54,6 +55,15 @@ func GetOllamaService() (*OllamaService, error) {
 			MaxIdleConns:        10,
 		},
 	}
+	// Hermon's /native surface is deliberately local and read-only. A missing
+	// model must not be installed, and requests must stay on this endpoint.
+	nativeOnly := strings.TrimSuffix(parsedURL.Path, "/") == "/native"
+	if nativeOnly {
+		if host := parsedURL.Hostname(); !strings.EqualFold(host, "localhost") && !net.ParseIP(host).IsLoopback() {
+			return nil, fmt.Errorf("native inference requires a loopback server")
+		}
+		ollamaHTTPClient.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	}
 	client := api.NewClient(parsedURL, ollamaHTTPClient)
 
 	// Check if Ollama is set as optional
@@ -66,6 +76,7 @@ func GetOllamaService() (*OllamaService, error) {
 	service := &OllamaService{
 		client:     client,
 		baseURL:    baseURL,
+		nativeOnly: nativeOnly,
 		isOptional: isOptional,
 	}
 
@@ -123,7 +134,7 @@ func (s *OllamaService) IsModelAvailable(ctx context.Context, modelName string) 
 
 	// If no version is specified for the model, add ":latest" by default
 	checkModelName := modelName
-	if !strings.Contains(modelName, ":") {
+	if !s.nativeOnly && !strings.Contains(modelName, ":") {
 		checkModelName = modelName + ":latest"
 	}
 	// Check if model is in the list
@@ -138,6 +149,9 @@ func (s *OllamaService) IsModelAvailable(ctx context.Context, modelName string) 
 
 // PullModel pulls a model
 func (s *OllamaService) PullModel(ctx context.Context, modelName string) error {
+	if s.nativeOnly {
+		return fmt.Errorf("install the model in Hermon before using the native endpoint")
+	}
 	// First check if the service is available
 	if err := s.StartService(ctx); err != nil {
 		return err
@@ -356,13 +370,18 @@ func (s *OllamaService) Chat(ctx context.Context, req *api.ChatRequest, fn api.C
 	return nil
 }
 
+// NativeOnly reports whether the configured server only accepts installed aliases.
+func (s *OllamaService) NativeOnly() bool { return s.nativeOnly }
+
 // Embeddings gets text embedding vectors
 func (s *OllamaService) Embeddings(ctx context.Context, req *api.EmbedRequest) (*api.EmbedResponse, error) {
-	// First check if service is available
-	if err := s.StartService(ctx); err != nil {
-		return nil, err
+	// Native embedding is a single request. The endpoint verifies the alias
+	// while resolving the request, so no separate heartbeat or tag scan is needed.
+	if !s.nativeOnly {
+		if err := s.StartService(ctx); err != nil {
+			return nil, err
+		}
 	}
-	// Use official client Embed method
 	return s.client.Embed(ctx, req)
 }
 

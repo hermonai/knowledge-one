@@ -222,6 +222,8 @@ AWS S3 的 `S3_ACCESS_KEY` / `S3_SECRET_KEY` 可以**同时留空**，此时走 
 | `MODELS_CONFIG` | config/models.json | 模型厂商目录的部署叠加文件路径（补充厂商、覆盖地址或模型参数），格式见[模型管理](../03-features/06-models.md) |
 | `KNOWLEDGE_ONE_LLM_STREAM_RAW_DUMP` / `_DIR` | 空 | LLM 流原始转储（排障用） |
 
+如需在同一台主机上使用 Hermon 原生推理，请将 `OLLAMA_BASE_URL` 设为 `http://127.0.0.1:11435/native`，并填写已安装模型的准确别名。该地址仅适用于服务与模型位于同一网络命名空间的部署。容器中的 `127.0.0.1` 指向容器自身。原生模式不会下载模型。每批文本只发送一次向量请求。返回条数、向量维度或数值无效时，系统会拒绝整批结果。
+
 向量模型名不由环境变量决定。在模型记录里把 `type=Embedding`、`source=local` 的 `name` 设为 Ollama 模型名（CLI 示例 `nomic-embed-text`，维度 768；快速开始用 `bge-m3`，维度 1024）。名为空时本地 embedder 回退到 `nomic-embed-text`。`EMBEDDING_MODEL_NAME` 只在 `builtin_models.yaml` 引用 `${EMBEDDING_MODEL_NAME}` 时生效（见下文「config/builtin_models.yaml.example：声明式内置模型」与仓库 `config/builtin_models.yaml.example`）。安装文档的 8GB 起点不含 Ollama 权重；Neo4j 默认关闭（`neo4j` profile）。
 
 ### 认证、租户与安全
