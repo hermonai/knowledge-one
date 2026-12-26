@@ -214,6 +214,25 @@ func TestBuildClient_MissingHost(t *testing.T) {
 	assert.Equal(t, CodeLocalConfigCorrupt, typed.Code)
 }
 
+func TestBuildClientRejectsStoredAPIBase(t *testing.T) {
+	t.Setenv("KNOWLEDGE_ONE_HOST", "")
+	t.Setenv("KNOWLEDGE_ONE_TOKEN", "")
+	f := &Factory{Config: func() (*config.Config, error) {
+		return &config.Config{
+			CurrentProfile: "p",
+			Profiles:       map[string]config.Profile{"p": {Host: "https://kb.example.com/api/v1/"}},
+		}, nil
+	}, Secrets: memSecretsFn(secrets.NewMemStore())}
+	for _, apiKey := range []string{"", "test-key"} {
+		t.Setenv("KNOWLEDGE_ONE_API_KEY", apiKey)
+		_, err := buildClient(f)
+		var typed *Error
+		require.ErrorAs(t, err, &typed)
+		assert.Equal(t, CodeInputInvalidArgument, typed.Code)
+		assert.Contains(t, typed.Message, `profile "p" host`)
+	}
+}
+
 func TestBuildClient_HappyPath(t *testing.T) {
 	store := secrets.NewMemStore()
 	require.NoError(t, store.Set("p", "access", "jwt"))
@@ -445,6 +464,20 @@ func TestBuildClientFromEnv(t *testing.T) {
 		assert.True(t, handled)
 		require.NoError(t, err)
 		assert.NotNil(t, c)
+	})
+
+	t.Run("KNOWLEDGE_ONE_HOST carrying the API base is rejected", func(t *testing.T) {
+		t.Setenv("KNOWLEDGE_ONE_TOKEN", "")
+		t.Setenv("KNOWLEDGE_ONE_API_KEY", "sk-test")
+		t.Setenv("KNOWLEDGE_ONE_HOST", "https://kb.example.com/api/v1")
+		c, handled, err := buildClientFromEnv(emptyCfg)
+		assert.True(t, handled)
+		assert.Nil(t, c)
+		var ce *Error
+		require.ErrorAs(t, err, &ce)
+		assert.Equal(t, CodeInputInvalidArgument, ce.Code)
+		assert.Contains(t, ce.Message, "KNOWLEDGE_ONE_HOST")
+		assert.Contains(t, ce.Hint, "/api/v1")
 	})
 
 	t.Run("token set but no host is a typed input error", func(t *testing.T) {

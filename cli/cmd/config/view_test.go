@@ -10,8 +10,16 @@ import (
 	"github.com/hermon/knowledge-one/cli/internal/cmdutil"
 	"github.com/hermon/knowledge-one/cli/internal/config"
 	"github.com/hermon/knowledge-one/cli/internal/iostreams"
+	"github.com/hermon/knowledge-one/cli/internal/secrets"
 	sdk "github.com/hermon/knowledge-one/client"
 )
+
+func TestResolveSecretsProbeTimeoutDoesNotReportFileFallback(t *testing.T) {
+	f := &cmdutil.Factory{Secrets: func() (secrets.Store, error) {
+		return nil, secrets.ErrKeyringProbeTimeout
+	}}
+	require.Equal(t, "keyring (availability probe timed out)", resolveSecrets(f))
+}
 
 type viewEnvelope struct {
 	OK   bool `json:"ok"`

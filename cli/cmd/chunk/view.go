@@ -54,8 +54,8 @@ Typed exit codes:
   resource.not_found    no chunk with the given id (exit 4)`
 
 const chunkViewExample = `  kni chunk view chunk_abc
-  kni chunk view chunk_abc --format json | jq '.content'
-  kni chunk view chunk_abc --format json --jq '{id, chunk_index, is_enabled}'`
+  kni chunk view chunk_abc --format json | jq '.data.content'
+  kni chunk view chunk_abc --format json --jq '.data | {id, chunk_index, is_enabled}'`
 
 // NewCmdView builds `kni chunk view <chunk-id>`.
 func NewCmdView(f *cmdutil.Factory) *cobra.Command {
