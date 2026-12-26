@@ -53,7 +53,11 @@ func TestComparisonCorpus(t *testing.T) {
 
 func TestSelectionBounds(t *testing.T) {
 	for _, r := range []CompareRequest{
-		{}, {ChunkIDs: []string{"a"}, Fields: []string{"X", "X"}},
+		{},
+		{KnowledgeIDs: []string{"a"}, ChunkIDs: []string{"b"}, Fields: []string{"X"}},
+		{KnowledgeIDs: []string{"a", "a"}, Fields: []string{"X"}},
+		{KnowledgeIDs: make([]string, 9), Fields: []string{"X"}},
+		{ChunkIDs: []string{"a"}, Fields: []string{"X", "X"}},
 		{ChunkIDs: []string{"a", "a"}, Fields: []string{"X"}},
 		{ChunkIDs: []string{"a"}, Fields: []string{"X:"}},
 		{ChunkIDs: []string{"a"}, Fields: []string{"X"}, ExpectedSnapshot: "untrusted"},
@@ -70,13 +74,18 @@ func TestSelectionBounds(t *testing.T) {
 }
 
 func BenchmarkComparison(b *testing.B) {
-	for _, n := range []int{2, 32} {
+	for _, n := range []int{2, maxChunks, maxDocumentChunks} {
 		b.Run(fmt.Sprintf("%d-chunks", n), func(b *testing.B) {
 			rows := make([]chunk, n)
 			for i := range rows {
-				rows[i] = chunk{ID: fmt.Sprint(i), KnowledgeID: fmt.Sprint(i / 2), Content: strings.Repeat("Detail: text\n", 300) + "Limit: 40 C\nStatus: draft"}
+				rows[i] = chunk{ID: fmt.Sprint(i), KnowledgeID: fmt.Sprint(i % maxDocuments), Content: strings.Repeat("Detail: text\n", 300) + "Limit: 40 C\nStatus: draft"}
 			}
 			req := CompareRequest{Fields: []string{"Limit", "Status", "Unknown"}}
+			if n == maxDocumentChunks {
+				for i := range maxDocuments {
+					req.KnowledgeIDs = append(req.KnowledgeIDs, fmt.Sprint(i))
+				}
+			}
 			b.ReportAllocs()
 			b.SetBytes(int64(n * len(rows[0].Content)))
 			for b.Loop() {

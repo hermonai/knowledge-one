@@ -37,22 +37,46 @@ func (s *Service) Compare(ctx context.Context, kb *types.KnowledgeBase, req Comp
 	if s.db.Dialector.Name() == "sqlite" {
 		// SQLite text substr stops at embedded NUL. Bound by bytes instead
 		// so the digest covers the entire chunk, including text after NUL.
-		query = query.Select("c.id, c.knowledge_id, c.content_revision, SUBSTR(CAST(c.content AS BLOB),1,?) AS content", maxRunes*4+1)
+		query = query.Select("c.id, c.knowledge_id, c.content_revision, c.index_status, SUBSTR(CAST(c.content AS BLOB),1,?) AS content", maxRunes*4+1)
 	} else {
-		query = query.Select("c.id, c.knowledge_id, c.content_revision, SUBSTR(c.content,1,?) AS content", maxRunes+1)
+		query = query.Select("c.id, c.knowledge_id, c.content_revision, c.index_status, SUBSTR(c.content,1,?) AS content", maxRunes+1)
 	}
-	err := query.
+	query = query.
 		Joins(`JOIN knowledges AS k ON k.id=c.knowledge_id AND k.tenant_id=c.tenant_id
  AND k.knowledge_base_id=c.knowledge_base_id`).
-		Where("c.tenant_id=? AND c.knowledge_base_id=? AND c.id IN ?", kb.TenantID, kb.ID, req.ChunkIDs).
+		Where("c.tenant_id=? AND c.knowledge_base_id=?", kb.TenantID, kb.ID).
 		Where("c.deleted_at IS NULL AND k.deleted_at IS NULL AND c.is_enabled=?", true).
-		Where("c.chunk_type=? AND c.index_status=?", types.ChunkTypeText, "ready").
-		Where("k.enable_status=? AND k.parse_status=?", "enabled", types.ParseStatusCompleted).
-		Scan(&rows).Error
-	if err != nil {
+		Where("c.chunk_type=?", types.ChunkTypeText).
+		Where("k.enable_status=? AND k.parse_status=?", "enabled", types.ParseStatusCompleted)
+	ids := req.ChunkIDs
+	if req.KnowledgeIDs != nil {
+		ids = req.KnowledgeIDs
+		query = query.Where("c.knowledge_id IN ?", req.KnowledgeIDs).Limit(maxDocumentChunks + 1)
+	} else {
+		query = query.Where("c.id IN ?", req.ChunkIDs)
+	}
+	if err := query.Scan(&rows).Error; err != nil {
 		return nil, apierr.NewServiceUnavailableError("Evidence lookup unavailable")
 	}
-	if len(rows) != len(req.ChunkIDs) {
+	if len(rows) > maxDocumentChunks {
+		return nil, apierr.NewBadRequestError("Over 128 text chunks. Narrow the selection")
+	}
+	// A still-indexing chunk must block the comparison, not disappear from it.
+	remaining := make(map[string]bool)
+	for _, id := range ids {
+		remaining[id] = true
+	}
+	for _, row := range rows {
+		if row.IndexStatus != "ready" {
+			return nil, apierr.NewNotFoundError("Evidence selection unavailable")
+		}
+		id := row.ID
+		if req.KnowledgeIDs != nil {
+			id = row.KnowledgeID
+		}
+		delete(remaining, id)
+	}
+	if len(remaining) != 0 {
 		return nil, apierr.NewNotFoundError("Evidence selection unavailable")
 	}
 	// Sort independently of the database collation for portable snapshots.

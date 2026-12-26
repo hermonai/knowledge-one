@@ -47,6 +47,7 @@ import { knowledgeSpansPayloadHasTrace } from '@/utils/knowledgeTrace';
 import FAQEntryManager from './components/FAQEntryManager.vue';
 import DocumentListView from './components/DocumentListView.vue';
 import DocumentCardView from './components/DocumentCardView.vue';
+import CompareFields from './components/CompareFields.vue';
 import DocumentBatchBar from './components/DocumentBatchBar.vue';
 import AssistantActionsButton from '@/components/assistant/AssistantActionsButton.vue';
 import KbUploadSourceDropdown from './components/KbUploadSourceDropdown.vue';
@@ -493,6 +494,9 @@ watch(viewMode, (v) => {
 // Multi-select state — shared between grid and list views.
 // Vue 3.5 tracks Set#add/delete natively, so direct mutation is reactive.
 const selectedIds = ref<Set<string>>(new Set());
+const comparisonDocuments = computed(() => (cardList.value || [])
+  .filter(item => selectedIds.value.has(item.id))
+  .map(item => ({ id: item.id, name: item.file_name || item.title || item.id })));
 const selectedDocumentAssistantActions = computed(() => {
   const scope = { kb: kbId.value, ids: JSON.stringify([...selectedIds.value]) };
   return [
@@ -2884,6 +2888,9 @@ const handleKBEditorSuccess = (kbIdValue: string) => {
                   @batch-tag="handleBatchTag" @download="handleBatchDownload" @select-loaded="toggleSelectAll(true)"
                   @move-to-folder="(path: string) => moveKnowledgeIntoFolder(Array.from(selectedIds), path)">
                   <template #assistant>
+                    <CompareFields v-if="selectedIds.size >= 2 && comparisonDocuments.length === selectedIds.size"
+                      :kb-id="kbId" :documents="comparisonDocuments" @open="openSourceDoc"
+                      :disabled="batchDeleting || batchReparsing || batchTagging || batchDownloading" />
                     <AssistantActionsButton v-if="selectedIds.size" :label="$t('assistant.actions.processSelected')"
                       :actions="selectedDocumentAssistantActions"
                       :disabled="batchDeleting || batchReparsing || batchTagging || batchDownloading" />

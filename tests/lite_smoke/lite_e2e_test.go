@@ -392,7 +392,7 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 	require.Len(t, ids, 2)
 	endpoint := baseURL + "/api/v1/knowledge-bases/" + kbID + "/evidence/compare"
 	request := map[string]any{"chunk_ids": ids, "fields": []string{"Storage limit", "Approved by"}}
-	var report struct {
+	type comparisonResponse struct {
 		Data struct {
 			Snapshot, Trust string
 			Findings        []struct {
@@ -404,6 +404,7 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 			}
 		}
 	}
+	var report comparisonResponse
 	doJSON(t, client, http.MethodPost, endpoint, "", request, 401, nil)
 	request["tenant_id"] = 99
 	doJSON(t, client, http.MethodPost, endpoint, token, request, 400, nil)
@@ -428,7 +429,16 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 	doJSON(t, client, http.MethodPost, endpoint, token, request, 200, nil)
 	doJSON(t, client, http.MethodPost, baseURL+"/api/v1/knowledge-bases/"+moveDstKBID+"/evidence/compare", token, request, 404, nil)
 
+	documents := map[string]any{"knowledge_ids": moveIDs, "fields": request["fields"]}
+	var byDocument comparisonResponse
+	doJSON(t, client, http.MethodPost, endpoint, token, documents, 200, &byDocument)
+	require.Equal(t, report.Data.Findings, byDocument.Data.Findings)
+	require.Len(t, byDocument.Data.Snapshot, 64)
+	documents["expected_snapshot"] = byDocument.Data.Snapshot
+	documents["knowledge_ids"] = []string{extraID, knowledgeID}
+	doJSON(t, client, http.MethodPost, endpoint, token, documents, 200, nil)
 	moveAndVerify(kbID, moveDstKBID, "reuse_vectors", moveIDs)
+	doJSON(t, client, http.MethodPost, endpoint, token, documents, 404, nil)
 	doJSON(t, client, http.MethodPost, endpoint, token, request, 404, nil)
 	doJSON(t, client, http.MethodPost, baseURL+"/api/v1/knowledge-search", token, map[string]any{
 		"query":              "Helios-7492",
@@ -442,6 +452,7 @@ func TestLiteEditionEndToEndSmoke(t *testing.T) {
 		waitKnowledgeIndexed(t, client, baseURL, token, id, 45*time.Second)
 	}
 	moveAndVerify(kbID, moveDstKBID, "reuse_vectors", moveIDs)
+	doJSON(t, client, http.MethodPost, endpoint, token, documents, 404, nil)
 
 	// 9. Graceful shutdown on SIGTERM must exit cleanly (code 0).
 	require.NoError(t, srvCmd.Process.Signal(syscall.SIGTERM))
@@ -862,6 +873,8 @@ func requireNoTenantLeak(t *testing.T, client *http.Client, baseURL string, owne
 		{"search the owner's base", http.MethodPost, "/knowledge-search", search([]string{kbID}), false},
 		{"search with no scope", http.MethodPost, "/knowledge-search", search(nil), false},
 		{"list knowledge bases", http.MethodGet, "/knowledge-bases", nil, false},
+		{"compare the owner's document", http.MethodPost, "/knowledge-bases/" + kbID + "/evidence/compare",
+			map[string]any{"knowledge_ids": []string{knowledgeID}, "fields": []string{"Storage limit"}}, true},
 		{"read the base", http.MethodGet, "/knowledge-bases/" + kbID, nil, true},
 		{"read the document", http.MethodGet, "/knowledge/" + knowledgeID, nil, true},
 		{"read the chunks", http.MethodGet, "/chunks/" + knowledgeID, nil, true},

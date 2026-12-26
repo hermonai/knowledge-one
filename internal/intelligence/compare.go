@@ -15,15 +15,20 @@ import (
 )
 
 const (
-	method     = "explicit-field/v1"
-	maxChunks  = 32
-	maxFields  = 8
-	maxRunes   = 8192
-	maxMatches = 256
+	method            = "explicit-field/v1"
+	maxChunks         = 32
+	maxDocuments      = 8
+	maxDocumentChunks = 128
+	maxFields         = 8
+	maxRunes          = 8192
+	maxMatches        = 256
 )
 
 type CompareRequest struct {
-	ChunkIDs         []string `json:"chunk_ids" binding:"required" minItems:"1" maxItems:"32"`
+	// Select either chunks or documents in the current knowledge base.
+	ChunkIDs []string `json:"chunk_ids,omitempty" minItems:"1" maxItems:"32"`
+	// Includes all enabled text chunks of the documents, up to 128 in total.
+	KnowledgeIDs     []string `json:"knowledge_ids,omitempty" minItems:"1" maxItems:"8"`
 	Fields           []string `json:"fields" binding:"required" minItems:"1" maxItems:"8"`
 	ExpectedSnapshot string   `json:"expected_snapshot,omitempty"`
 }
@@ -66,12 +71,19 @@ type Report struct {
 }
 
 func (r CompareRequest) validate() error {
-	if len(r.ChunkIDs) == 0 || len(r.ChunkIDs) > maxChunks || len(r.Fields) == 0 || len(r.Fields) > maxFields {
-		return apierr.NewBadRequestError("Select 1–32 chunks and 1–8 fields")
+	if (r.ChunkIDs != nil) == (r.KnowledgeIDs != nil) {
+		return apierr.NewBadRequestError("Specify either chunk_ids or knowledge_ids")
 	}
-	for i, id := range r.ChunkIDs {
-		if id == "" || len(id) > 128 || strings.TrimSpace(id) != id || strings.IndexFunc(id, unicode.IsControl) >= 0 || slices.Contains(r.ChunkIDs[:i], id) {
-			return apierr.NewBadRequestError("Invalid or duplicate chunk ID")
+	ids, limit := r.ChunkIDs, maxChunks
+	if r.KnowledgeIDs != nil {
+		ids, limit = r.KnowledgeIDs, maxDocuments
+	}
+	if len(ids) == 0 || len(ids) > limit || len(r.Fields) == 0 || len(r.Fields) > maxFields {
+		return apierr.NewBadRequestError("Select 1–32 chunks or 1–8 documents, and 1–8 fields")
+	}
+	for i, id := range ids {
+		if id == "" || len(id) > 128 || strings.TrimSpace(id) != id || strings.IndexFunc(id, unicode.IsControl) >= 0 || slices.Contains(ids[:i], id) {
+			return apierr.NewBadRequestError("Invalid or duplicate source ID")
 		}
 	}
 	for i, label := range r.Fields {
@@ -92,6 +104,7 @@ type chunk struct {
 	ID              string
 	KnowledgeID     string
 	ContentRevision int
+	IndexStatus     string
 	Content         string
 }
 
@@ -110,7 +123,13 @@ func compare(kbID string, req CompareRequest, rows []chunk) (*Report, error) {
 		}
 		out.Sources = append(out.Sources, Source{r.ID, r.KnowledgeID, r.ContentRevision, digest([]byte(r.Content))})
 	}
-	manifest, err := json.Marshal([]any{method, kbID, req.Fields, out.Sources})
+	// Preserve v1 chunk snapshots. Document selections also bind the mode,
+	// since a chunk replay would miss newly added chunks in those documents.
+	parts := []any{method, kbID, req.Fields, out.Sources}
+	if req.KnowledgeIDs != nil {
+		parts = append(parts, "documents")
+	}
+	manifest, err := json.Marshal(parts)
 	if err != nil {
 		return nil, err
 	}

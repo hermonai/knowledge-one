@@ -22,8 +22,8 @@ func NewEvidenceHandler(kb *KnowledgeBaseHandler, service *intelligence.Service)
 }
 
 // Compare godoc
-// @Summary Compare explicit field values across live text chunks
-// @Description Exact field labels and literal values. Differences are candidates for review. No automatic verification.
+// @Summary Compare explicit field values across live documents or text chunks
+// @Description Pass either knowledge_ids (1–8 documents, up to 128 enabled text chunks) or chunk_ids (1–32). Exact field labels and literal values. Differences are candidates for review. No automatic verification.
 // @Tags Knowledge Intelligence
 // @Accept json
 // @Produce json
@@ -56,7 +56,7 @@ func (h *EvidenceHandler) Compare(c *gin.Context) {
 	ctx := c.Request.Context()
 	start := time.Now()
 	result, err := h.service.Compare(ctx, kb, req)
-	logger.Infof(ctx, "evidence.compare chunks=%d fields=%d elapsed_ms=%d success=%t", len(req.ChunkIDs), len(req.Fields), time.Since(start).Milliseconds(), err == nil)
+	logger.Infof(ctx, "evidence.compare chunks=%d documents=%d fields=%d elapsed_ms=%d success=%t", len(req.ChunkIDs), len(req.KnowledgeIDs), len(req.Fields), time.Since(start).Milliseconds(), err == nil)
 	if err != nil {
 		_ = c.Error(err)
 		return

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## Hermon main
+
+- [Compare fields](./docs/intelligence/README.md) in two to eight documents. Review differences and missing fields, open the sources and check for changes. API clients can send `knowledge_ids` or continue sending `chunk_ids`.
+- **Agent upgrades**. The `database_query` tool has been retired. Review custom agents and remove instructions that depend on it. The previous `data_analysis` selection maps to `query_table`. For spreadsheets, call `data_schema` first, then send structured fields, filters and aggregates for one authorized document. Update integrations that supplied raw SQL.
+- Heavy document parsers now queue per engine and endpoint. MCP services can use built-in caller information in dynamic headers. The CLI rejects host settings with a trailing `/api/v1` and limits keyring diagnostics to two seconds.
+
 ## [0.9.1] - Unreleased
 
 Changes since v0.9.0. [Release and upgrade guide](./website-docs/07-releases/v0.9.1.md)

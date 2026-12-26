@@ -2,6 +2,7 @@ package intelligence
 
 import (
 	"context"
+	"fmt"
 	"testing"
 	"time"
 
@@ -81,12 +82,26 @@ func TestLiveComparison(t *testing.T) {
 		r := req
 		r.ChunkIDs = []string{"a", id}
 		check(ctx, r, 404)
+		check(ctx, CompareRequest{KnowledgeIDs: r.ChunkIDs, Fields: r.Fields}, 404)
 	}
 	ctx = types.WithTenantAPIKeyScope(ctx, types.TenantAPIKeyScope{Capabilities: types.StringArray{"retrieve"}, KnowledgeBaseIDs: types.StringArray{"kb"}})
 	first, err := service.Compare(ctx, kb, req)
 	require.NoError(t, err)
 	require.Equal(t, 1, first.Findings[0].Observations[0].DocumentCount)
 	require.Equal(t, []string{"b"}, first.Findings[1].UnmatchedChunkIDs)
+	docs := CompareRequest{KnowledgeIDs: []string{"a"}, Fields: req.Fields}
+	full, err := service.Compare(ctx, kb, docs)
+	require.NoError(t, err)
+	require.Equal(t, first.Sources, full.Sources)
+	require.Equal(t, first.Findings, full.Findings)
+	require.NotEqual(t, first.Snapshot, full.Snapshot)
+	docs.ExpectedSnapshot = full.Snapshot
+	extra := types.Chunk{ID: "new", KnowledgeID: "a", TenantID: 7, KnowledgeBaseID: "kb", Content: "Other: silent", ChunkType: "text", IsEnabled: true, IndexStatus: "pending"}
+	require.NoError(t, db.Create(&extra).Error)
+	check(ctx, docs, 404)
+	require.NoError(t, db.Model(&extra).UpdateColumn("index_status", "ready").Error)
+	check(ctx, docs, 409)
+	// Explicit chunk selection still covers only the specified rows.
 	req.ExpectedSnapshot = first.Snapshot
 	req.ChunkIDs = []string{"a", "b"}
 	replay, err := service.Compare(ctx, kb, req)
@@ -102,4 +117,16 @@ func TestLiveComparison(t *testing.T) {
 	check(ctx, req, 409)
 	require.NoError(t, db.Model(&types.Chunk{}).Where("id=?", "b").UpdateColumn("is_enabled", false).Error)
 	check(ctx, req, 404)
+	docs.ExpectedSnapshot = ""
+	var more []types.Chunk
+	for i := 2; i < maxDocumentChunks; i++ {
+		more = append(more, types.Chunk{ID: fmt.Sprint(i), KnowledgeID: "a", TenantID: 7, KnowledgeBaseID: "kb",
+			Content: "silent", ChunkType: "text", IsEnabled: true, IndexStatus: "ready"})
+	}
+	require.NoError(t, db.CreateInBatches(more, 10).Error)
+	full, err = service.Compare(ctx, kb, docs)
+	require.NoError(t, err)
+	require.Len(t, full.Sources, maxDocumentChunks)
+	require.NoError(t, db.Model(&types.Chunk{}).Where("id=?", "b").UpdateColumn("is_enabled", true).Error)
+	check(ctx, docs, 400)
 }

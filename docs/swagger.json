@@ -6924,7 +6924,7 @@
         },
         "/knowledge-bases/{id}/evidence/compare": {
             "post": {
-                "description": "Exact field labels and literal values. Differences are candidates for review. No automatic verification.",
+                "description": "Pass either knowledge_ids (1–8 documents, up to 128 enabled text chunks) or chunk_ids (1–32). Exact field labels and literal values. Differences are candidates for review. No automatic verification.",
                 "consumes": [
                     "application/json"
                 ],
@@ -6934,7 +6934,7 @@
                 "tags": [
                     "Knowledge Intelligence"
                 ],
-                "summary": "Compare explicit field values across live text chunks",
+                "summary": "Compare explicit field values across live documents or text chunks",
                 "parameters": [
                     {
                         "type": "string",
@@ -27877,11 +27877,11 @@
         "github_com_hermon_knowledge-one_internal_intelligence.CompareRequest": {
             "type": "object",
             "required": [
-                "chunk_ids",
                 "fields"
             ],
             "properties": {
                 "chunk_ids": {
+                    "description": "Select either chunks or documents in the current knowledge base.",
                     "type": "array",
                     "items": {
                         "type": "string"
@@ -27891,6 +27891,13 @@
                     "type": "string"
                 },
                 "fields": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "knowledge_ids": {
+                    "description": "Includes all enabled text chunks of the documents, up to 128 in total.",
                     "type": "array",
                     "items": {
                         "type": "string"
